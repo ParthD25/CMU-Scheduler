@@ -1,0 +1,115 @@
+name: CI
+
+# Pull requests run CI here. Every branch push, main and testing included, runs it inside Push review
+# (push-review.yml calls this file), so CI has no push trigger of its own (2026-11-25): a push to main runs it once, and
+# a push to a pull request's branch runs it there and for the pull request.
+# A newer push to a pull request cancels its run still going; under Push review a push of a different commit cancels
+# nothing, so each review comment has every result.
+on:
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}${{ github.workflow == 'Push review' && format('-{0}', github.sha) || '' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    # pinned, not ubuntu-latest (moving to Ubuntu 26): the web job's Java 21 step reads that image's JAVA_HOME_21_X64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      # every version runs to the end, so a failure shows which versions break
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: requirements-ci.txt
+      # The hashed lock (security T1.4): every package, dependencies included, at an exact version with its sha256, for
+      # Python 3.11-3.13. uv (round 10: the default, like Vercel's build) refuses anything unhashed or whose download
+      # doesn't match. Vercel installs requirements.txt, compiled from this lock: the runtime's part of it, same versions
+      # and hashes. After changing requirements.in or requirements-dev.txt, run npm run lock:py (the commands in each
+      # file's header; src/lib/python-pins.test.mjs checks).
+      - id: python-deps
+        run: uv venv --python ${{ matrix.python-version }} && uv pip sync --require-hashes requirements-ci.txt
+      # Ruff at the version requirements-dev.txt pins, with the rules ruff.toml writes out (round 2: check only; the
+      # code was never Ruff-formatted, so there is no format check)
+      - run: .venv/bin/ruff check .
+      - if: ${{ !cancelled() && steps.python-deps.outcome == 'success' }}
+        run: .venv/bin/python -m pytest -q
+
+  web:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24 # the *.test.mjs files import .ts modules (type stripping needs Node >= 23.6)
+          cache: npm
+      - id: node-deps
+        run: npm ci
+      # Round 2: what ships has no known advisory. Only the runtime tree is gated. The full tree is also at zero since
+      # 2026-11-19 (the advisory's range was narrowed), but the minimatch 3.1.5 copies under ESLint 9 and its plugins have
+      # no upgrade, so a widened advisory would fail CI with nothing to install
+      # (docs/SECURITY_REMEDIATION.md, "Dependency follow-up").
+      - run: npm audit --omit=dev --audit-level=moderate
+      # Real people's addresses never go in committed files (round 6: no exceptions; src/lib/no-hardcoded-owner.test.mjs
+      # checks the same on every test run). Only git is needed, so it runs even when the install or the audit failed.
+      - name: No unexpected personal emails
+        if: ${{ !cancelled() }}
+        run: |
+          hits=$(git grep -nIiE '@(gmail|googlemail|yahoo|outlook|hotmail|icloud|proton)\.(com|me)' -- . ':!package-lock.json' || true)
+          hits=$(printf '%s\n' "$hits" | grep -v '^$' || true)
+          if [ -n "$hits" ]; then
+            echo "$hits"
+            exit 1
+          fi
+      - if: ${{ !cancelled() && steps.node-deps.outcome == 'success' }}
+        run: npm run typecheck
+      - if: ${{ !cancelled() && steps.node-deps.outcome == 'success' }}
+        run: npm run lint
+      - if: ${{ !cancelled() && steps.node-deps.outcome == 'success' }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - if: ${{ !cancelled() && steps.node-deps.outcome == 'success' }}
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: requirements-ci.txt
+      # the same hashed lock in .venv, where the node tests look for the Python that runs openpyxl
+      - id: python-deps
+        if: ${{ !cancelled() && steps.node-deps.outcome == 'success' }}
+        run: uv venv --python 3.13 && uv pip sync --require-hashes requirements-ci.txt
+      - if: ${{ !cancelled() && steps.python-deps.outcome == 'success' }}
+        run: node --test "src/**/*.test.mjs"
+      # The Ask spike's dry checks (2026-10-31, audit round 2 step 1): the references pass their own judge and the
+      # per-request and offer schemas, through the real route, with no GPU, on every regression set. accept1 (the
+      # frozen blind acceptance set) is left to the release measurement, so its cases are never printed before it.
+      # They need the npm install only (no Python), so a failed Python install does not skip them.
+      - if: ${{ !cancelled() && steps.node-deps.outcome == 'success' }}
+        run: for s in dev heldout heldout2 heldout3; do node scripts/webgpu-spike.mjs --dry --cases "$s" || exit 1; done
+      # The one Firestore rule a browser may use (its own access row) is proven narrow against the emulator. The
+      # Firestore emulator needs Java 21; the Ubuntu runner image ships it next to the default JDK.
+      - name: Firestore rules tests
+        if: ${{ !cancelled() && steps.node-deps.outcome == 'success' }}
+        run: |
+          if [ -n "${JAVA_HOME_21_X64:-}" ]; then export JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH"; fi
+          npm run test:rules
+      - if: ${{ !cancelled() && steps.node-deps.outcome == 'success' }}
+        run: npm run build

@@ -1,0 +1,127 @@
+/* /access page-local layout. Tokens and components live in globals.css / components.css. */
+
+.roles {
+  margin: 4px 0 6px;
+  padding-left: 18px;
+}
+
+/* email | name | role | Add, bottom-aligned so the button sits on the inputs' line */
+.addForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 160px auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.addForm > button {
+  margin-top: 22px;
+}
+
+/* compact role select inside a table row */
+.select {
+  width: auto;
+  min-width: 110px;
+  min-height: 0;
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+
+/* ---------- Advisors (brief 4) ---------- */
+
+/* email | name, then full-width term and program pickers, then end date | note, then the button */
+.advisorForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  align-items: start;
+}
+
+.span {
+  grid-column: 1 / -1;
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 4px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.check input {
+  margin: 0;
+}
+
+/* a table cell with a second, smaller line under the first */
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+/* an expired advisor stays listed for the record, greyed */
+.expired td {
+  color: var(--ink-3);
+}
+
+.expired td:first-child {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.wideDialog {
+  width: min(620px, calc(100vw - 32px));
+}
+
+@media (max-width: 720px) {
+  .addForm,
+  .advisorForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addForm > button {
+    margin-top: 0;
+    justify-self: start;
+  }
+}
+
+/* Round 6: the App owner line above the staff list (one record, not a row). */
+.ownerLine {
+  display: grid;
+  gap: 2px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* round 9 (QA S5): the access review's help line, under the panel's button */
+.reviewHelp {
+  margin: 0;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* round 9 (QA A9): a role's pill above its select, so Super admin and Admin never look alike */
+.rolePill {
+  display: inline-flex;
+}

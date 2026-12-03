@@ -1,0 +1,33 @@
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+  margin: auto;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(26 25 22 / 0.4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Skip sits on the left, Back and Next / Done on the right */
+.skip {
+  margin-right: auto;
+}

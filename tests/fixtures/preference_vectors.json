@@ -1,0 +1,472 @@
+{
+ "about": "Shared cases for scheduler/preferences.py apply_preferences / wished_sections and src/lib/preferences.ts applyPreferences / wishedSections. Synthetic ids only. 'use' false: the term's setting is off and nothing changes. A wish key is 'andrew_id|course'. 'extra_sections' (optional): sections added for one case, each [key, has a meeting time]. 'exempt_rules' (optional): the saved exempt answers per program and either-or cell written on the dataset (Dataset.exempt_rules / exemptRules).",
+ "base": {
+  "students": [
+   [
+    "s1",
+    "MSPPM"
+   ],
+   [
+    "s2",
+    "MSPPM"
+   ],
+   [
+    "s3",
+    "MSPPM"
+   ],
+   [
+    "s4",
+    "MSPPM"
+   ],
+   [
+    "s5",
+    "MSPPM"
+   ],
+   [
+    "s6",
+    "MSPPM"
+   ],
+   [
+    "s7",
+    "MS-DA"
+   ],
+   [
+    "s8",
+    "MSPPM"
+   ],
+   [
+    "s9",
+    "MSPPM"
+   ]
+  ],
+  "programs": {
+   "MSPPM": [
+    "90-707",
+    "90-711",
+    "90-777",
+    "90-710",
+    "90-709",
+    "94-700"
+   ],
+   "MS-DA": [
+    "90-777",
+    "94-700"
+   ]
+  },
+  "sections": [
+   "90-707 A",
+   "90-711 A",
+   "90-711 B",
+   "90-777 A",
+   "90-710 A",
+   "94-700 A",
+   "94-700 B"
+  ],
+  "placement_groups": [
+   {
+    "id": "choice_MSPPM_stats",
+    "courses": [
+     "90-707",
+     "90-711",
+     "90-777"
+    ],
+    "programs": [
+     "MSPPM",
+     "MS-DA"
+    ]
+   },
+   {
+    "id": "choice_MSPPM_econ",
+    "courses": [
+     "90-710",
+     "90-709"
+    ],
+    "programs": [
+     "MSPPM"
+    ]
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "the setting off changes nothing",
+   "use": false,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "s1": [
+     "90-707"
+    ]
+   },
+   "expect_placements": {},
+   "expect_wishes": {}
+  },
+  {
+   "name": "a course preference with nothing else deciding is written as a mark",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "s1": [
+     "90-707"
+    ]
+   },
+   "expect_placements": {
+    "s1": {
+     "course_90-707": "90-707"
+    }
+   },
+   "expect_wishes": {}
+  },
+  {
+   "name": "an exemption stands",
+   "use": true,
+   "locked": [],
+   "exemptions": {
+    "s2": [
+     "90-777"
+    ]
+   },
+   "placements": {},
+   "preferences": {
+    "s2": [
+     "90-707"
+    ]
+   },
+   "expect_placements": {},
+   "expect_wishes": {}
+  },
+  {
+   "name": "a Students tab letter stands",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {
+    "s3": {
+     "course_90-711": "90-711"
+    }
+   },
+   "preferences": {
+    "s3": [
+     "90-707"
+    ]
+   },
+   "expect_placements": {
+    "s3": {
+     "course_90-711": "90-711"
+    }
+   },
+   "expect_wishes": {}
+  },
+  {
+   "name": "an Upload answer written as a mark stands",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {
+    "s4": {
+     "course_90-777": "90-777"
+    }
+   },
+   "preferences": {
+    "s4": [
+     "90-711"
+    ]
+   },
+   "expect_placements": {
+    "s4": {
+     "course_90-777": "90-777"
+    }
+   },
+   "expect_wishes": {}
+  },
+  {
+   "name": "a locked row in the set stands",
+   "use": true,
+   "locked": [
+    [
+     "s5",
+     "90-711"
+    ]
+   ],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "s5": [
+     "90-707"
+    ]
+   },
+   "expect_placements": {},
+   "expect_wishes": {}
+  },
+  {
+   "name": "a section preference marks its course and is a wish",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "s6": [
+     "90-777 A"
+    ]
+   },
+   "expect_placements": {
+    "s6": {
+     "course_90-777": "90-777"
+    }
+   },
+   "expect_wishes": {
+    "s6|90-777": "90-777 A"
+   }
+  },
+  {
+   "name": "a program whose curriculum has no choice with the course",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "s7": [
+     "90-707"
+    ]
+   },
+   "expect_placements": {},
+   "expect_wishes": {}
+  },
+  {
+   "name": "a course with no sections this term",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "s8": [
+     "90-709"
+    ]
+   },
+   "expect_placements": {},
+   "expect_wishes": {}
+  },
+  {
+   "name": "an Andrew ID that is not a student is ignored",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "zz999": [
+     "90-707"
+    ]
+   },
+   "expect_placements": {},
+   "expect_wishes": {}
+  },
+  {
+   "name": "a section of a definite core is a wish only",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "s9": [
+     "94-700 B"
+    ]
+   },
+   "expect_placements": {},
+   "expect_wishes": {
+    "s9|94-700": "94-700 B"
+   }
+  },
+  {
+   "name": "a program pick on the group stands",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {
+    "s1": {
+     "choice_MSPPM_stats": "90-711"
+    }
+   },
+   "preferences": {
+    "s1": [
+     "90-707"
+    ]
+   },
+   "expect_placements": {
+    "s1": {
+     "choice_MSPPM_stats": "90-711"
+    }
+   },
+   "expect_wishes": {}
+  },
+  {
+   "name": "one course per requirement: the first value wins",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "s1": [
+     "90-707",
+     "90-711"
+    ]
+   },
+   "expect_placements": {
+    "s1": {
+     "course_90-707": "90-707"
+    }
+   },
+   "expect_wishes": {}
+  },
+  {
+   "name": "two requirements of one student",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "preferences": {
+    "s1": [
+     "90-711 B",
+     "90-710"
+    ]
+   },
+   "expect_placements": {
+    "s1": {
+     "course_90-711": "90-711",
+     "course_90-710": "90-710"
+    }
+   },
+   "expect_wishes": {
+    "s1|90-711": "90-711 B"
+   }
+  },
+  {
+   "name": "a course with only Z sections is never picked",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "extra_sections": [
+    [
+     "90-709 Z1",
+     true
+    ]
+   ],
+   "preferences": {
+    "s1": [
+     "90-709"
+    ]
+   },
+   "expect_placements": {},
+   "expect_wishes": {}
+  },
+  {
+   "name": "a course with only sections with no meeting time is never picked",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "extra_sections": [
+    [
+     "90-709 A",
+     false
+    ]
+   ],
+   "preferences": {
+    "s1": [
+     "90-709"
+    ]
+   },
+   "expect_placements": {},
+   "expect_wishes": {}
+  },
+  {
+   "name": "a course with a timed section besides a Z section is picked",
+   "use": true,
+   "locked": [],
+   "exemptions": {},
+   "placements": {},
+   "extra_sections": [
+    [
+     "90-709 Z1",
+     true
+    ],
+    [
+     "90-709 B",
+     false
+    ],
+    [
+     "90-709 A",
+     true
+    ]
+   ],
+   "preferences": {
+    "s1": [
+     "90-709"
+    ]
+   },
+   "expect_placements": {
+    "s1": {
+     "course_90-709": "90-709"
+    }
+   },
+   "expect_wishes": {}
+  },
+  {
+   "name": "a student moved off an exempt course (Just the named course) gets no mark: the engine tries the preference first",
+   "use": true,
+   "locked": [],
+   "exempt_rules": {
+    "MSPPM|90-707;90-711;90-777": "first_only"
+   },
+   "exemptions": {
+    "s1": [
+     "90-707"
+    ]
+   },
+   "placements": {
+    "s1": {
+     "course_90-707": "EXEMPT"
+    }
+   },
+   "preferences": {
+    "s1": [
+     "90-777"
+    ]
+   },
+   "expect_placements": {
+    "s1": {
+     "course_90-707": "EXEMPT"
+    }
+   },
+   "expect_wishes": {}
+  },
+  {
+   "name": "a preference for the course a moved student is exempt from, held only as a mark, never replaces the mark",
+   "use": true,
+   "locked": [],
+   "exempt_rules": {
+    "MSPPM|90-707;90-711;90-777": "first_only"
+   },
+   "exemptions": {},
+   "placements": {
+    "s1": {
+     "course_90-707": "EXEMPT"
+    }
+   },
+   "preferences": {
+    "s1": [
+     "90-707"
+    ]
+   },
+   "expect_placements": {
+    "s1": {
+     "course_90-707": "EXEMPT"
+    }
+   },
+   "expect_wishes": {}
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "op": "schedule",
+ "dataset": {
+  "v": 1,
+  "sections": [
+   {
+    "course": "90-701",
+    "section": "A",
+    "title": "90-701",
+    "units": 12,
+    "mini": "F",
+    "meetings": [
+     {
+      "days": "T",
+      "start": 480,
+      "end": 560
+     }
+    ],
+    "capacity": 1,
+    "enrolled": 0
+   },
+   {
+    "course": "90-701",
+    "section": "B",
+    "title": "90-701",
+    "units": 12,
+    "mini": "F",
+    "meetings": [
+     {
+      "days": "M",
+      "start": 480,
+      "end": 560
+     }
+    ],
+    "capacity": 1,
+    "enrolled": 0
+   },
+   {
+    "course": "90-702",
+    "section": "A",
+    "title": "90-702",
+    "units": 12,
+    "mini": "F",
+    "meetings": [
+     {
+      "days": "TR",
+      "start": 600,
+      "end": 680
+     }
+    ],
+    "capacity": 40,
+    "enrolled": 0
+   },
+   {
+    "course": "90-702",
+    "section": "B",
+    "title": "90-702",
+    "units": 12,
+    "mini": "F",
+    "meetings": [
+     {
+      "days": "TR",
+      "start": 600,
+      "end": 680
+     }
+    ],
+    "capacity": 40,
+    "enrolled": 40
+   },
+   {
+    "course": "90-703",
+    "section": "A",
+    "title": "90-703",
+    "units": 12,
+    "mini": "F",
+    "meetings": [
+     {
+      "days": "MW",
+      "start": 600,
+      "end": 680
+     }
+    ],
+    "capacity": 40,
+    "enrolled": 0
+   },
+   {
+    "course": "90-704",
+    "section": "A",
+    "title": "90-704",
+    "units": 12,
+    "mini": "F",
+    "meetings": [
+     {
+      "days": "T",
+      "start": 480,
+      "end": 560
+     }
+    ],
+    "capacity": 40,
+    "enrolled": 0
+   },
+   {
+    "course": "90-705",
+    "section": "A",
+    "title": "90-705",
+    "units": 12,
+    "mini": "F",
+    "meetings": [
+     {
+      "days": "M",
+      "start": 480,
+      "end": 560
+     }
+    ],
+    "capacity": 40,
+    "enrolled": 0
+   },
+   {
+    "course": "94-700",
+    "section": "A",
+    "title": "94-700",
+    "units": 12,
+    "mini": "F",
+    "meetings": [
+     {
+      "days": "M",
+      "start": 480,
+      "end": 560
+     }
+    ],
+    "capacity": 40,
+    "enrolled": 0
+   },
+   {
+    "course": "94-701",
+    "section": "A",
+    "title": "94-701",
+    "units": 12,
+    "mini": "F",
+    "meetings": [
+     {
+      "days": "TR",
+      "start": 600,
+      "end": 680
+     }
+    ],
+    "capacity": 1,
+    "enrolled": 1
+   }
+  ],
+  "students": [
+   {
+    "andrew_id": "s0",
+    "program": "P",
+    "name": ""
+   },
+   {
+    "andrew_id": "s1",
+    "program": "P",
+    "name": ""
+   },
+   {
+    "andrew_id": "s2",
+    "program": "P",
+    "name": ""
+   }
+  ],
+  "programs": [
+   {
+    "name": "P",
+    "core_courses": [
+     "90-701",
+     "90-702",
+     "90-703",
+     "90-704",
+     "90-705",
+     "94-700",
+     "94-701"
+    ],
+    "core_unit_target": 0,
+    "elective_units": 0,
+    "advisor_emails": "",
+    "director_emails": ""
+   }
+  ],
+  "exemptions": {
+   "s0": [
+    "90-703"
+   ]
+  },
+  "placements": {
+   "s0": {
+    "course_90-703": "EXEMPT",
+    "c2": "ANY"
+   },
+   "s1": {
+    "c1": "90-705"
+   }
+  },
+  "placement_groups": [
+   {
+    "id": "c0",
+    "courses": [
+     "90-703",
+     "90-702",
+     "90-701"
+    ],
+    "programs": [
+     "P"
+    ]
+   },
+   {
+    "id": "c1",
+    "courses": [
+     "90-705",
+     "90-704"
+    ],
+    "programs": [
+     "P"
+    ]
+   },
+   {
+    "id": "c2",
+    "courses": [
+     "90-704",
+     "90-701"
+    ],
+    "programs": []
+   }
+  ],
+  "exempt_rules": {
+   "P|90-703;90-702;90-701": "first_only"
+  }
+ },
+ "locks": "keep",
+ "settings": {
+  "place_tba": false
+ },
+ "programs": [],
+ "assignments": [
+  [
+   "s0",
+   "94-701",
+   "94-701 A",
+   true
+  ],
+  [
+   "s1",
+   "94-700",
+   "94-700 A",
+   true
+  ],
+  [
+   "s2",
+   "90-702",
+   "90-702 A",
+   true
+  ],
+  [
+   "s2",
+   "94-700",
+   "94-700 A",
+   false
+  ]
+ ],
+ "unplaced": []
+}

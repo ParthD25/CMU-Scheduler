@@ -1,0 +1,166 @@
+/* /run page-local layout. Tokens and primitives: globals.css + components.css. */
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.tile {
+  align-items: center;
+}
+
+.block {
+  display: block;
+}
+
+.empty {
+  padding: 24px 16px;
+  background: var(--texture-timetable);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* one policy row: switch | label, description below the label */
+.policy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.policy:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.policyText {
+  grid-column: 2;
+}
+
+/* 2026-11-20: the TBA question's row, a fieldset of two radios (Yes, No): one column, no fieldset frame */
+.tbaPolicy {
+  margin: 0;
+  min-inline-size: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+/* a floated legend sits inside the row, not on its top rule */
+.tbaPolicy legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+.tbaChoices {
+  clear: both;
+  display: flex;
+  gap: 16px;
+  padding: 4px 0 2px;
+}
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.slider:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.sliderHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.slider input[type="range"] {
+  width: 100%;
+  margin: 4px 0;
+}
+
+.kv {
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+}
+
+.kv dt label {
+  cursor: pointer;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.dialog {
+  width: min(520px, calc(100vw - 32px));
+  margin: auto;
+  padding: 20px 22px;
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--red);
+  border-radius: var(--radius);
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(26 25 22 / 0.45);
+}
+
+.dialogTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* round 9 (C3): the unit-target boxes under the program tiles */
+.targets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.targetRows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px 16px;
+}
+
+.targetRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

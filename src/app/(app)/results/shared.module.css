@@ -1,0 +1,119 @@
+.loading {
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skelBlock,
+.skelWide {
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--paper-2, #eee8dc) 25%, var(--paper, #f6f1e6) 50%, var(--paper-2, #eee8dc) 75%);
+  background-size: 200% 100%;
+  animation: skel 1.2s ease-in-out infinite;
+}
+
+.skelBlock {
+  width: min(280px, 70%);
+}
+
+.skelWide {
+  width: min(640px, 100%);
+  height: 72px;
+}
+
+@keyframes skel {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.programBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  background: var(--paper);
+  margin-bottom: 14px;
+}
+
+.programRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 24px;
+}
+
+.programPick {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 260px;
+  max-width: 420px;
+}
+
+
+
+.studentSearch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 220px;
+  max-width: 420px;
+}
+
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 40px 32px;
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
+  background: var(--texture-timetable), var(--paper-3);
+  color: var(--ink-2);
+}
+
+.empty h2 {
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.emptyBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 60ch;
+}
+
+.dialog {
+  width: min(480px, calc(100vw - 32px));
+  margin: auto;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(26 25 22 / 0.4);
+}
+
+.dialogTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}

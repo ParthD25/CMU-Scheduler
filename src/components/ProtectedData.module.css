@@ -1,0 +1,83 @@
+/* <ProtectedData> (round 5, §5): no selecting, the watermark, the hidden panel and the print notice. */
+
+/* Protection off: no box of its own, so the children lay out as if the wrapper weren't there. */
+.passthrough {
+  display: contents;
+}
+
+.protected {
+  position: relative;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Form fields inside stay usable (Safari won't take typing in a field under user-select: none). Copying from them is
+   still stopped, because they are inside the protected data. */
+.protected :is(input, textarea, select, [contenteditable="true"]) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Room for the notice when the data is only a line or two. */
+.protectedHidden {
+  min-height: 96px;
+}
+
+/* Its own stacking context, so z-indexes inside (sticky headers) stay under the panel and the watermark. */
+.content {
+  isolation: isolate;
+}
+
+.contentHidden {
+  visibility: hidden;
+}
+
+.blank {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.blankNotice {
+  position: sticky;
+  top: 40vh;
+  margin: 32px 16px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* Faint, tiled (the tile is an inline SVG background), and never in the way of a click. */
+.watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+.printNotice {
+  display: none;
+}
+
+@media print {
+  .content,
+  .blank,
+  .watermark {
+    display: none !important;
+  }
+
+  .printNotice {
+    display: block;
+    padding: 8px 0;
+    color: #000;
+    font-size: 11pt;
+  }
+}

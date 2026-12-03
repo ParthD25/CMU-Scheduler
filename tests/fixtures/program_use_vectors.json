@@ -1,0 +1,47 @@
+{
+  "_about": "Shared cases for 'a class the programs use' (scheduler/program_use.py, src/lib/program-use.ts). `expect` is the sorted course list, or null for every class. `sections` maps a section key to whether it is a program class.",
+  "cases": [
+    {
+      "name": "cores of every program",
+      "dataset": {"programs": [{"name": "MSIT", "coreCourses": ["95-703", "90-711"]}, {"name": "MSPPM", "coreCourses": ["90-717"]}]},
+      "rows": [],
+      "expect": ["90-711", "90-717", "95-703"],
+      "sections": {"95-703 A": true, "90-717 B2": true, "90-700 A": false}
+    },
+    {
+      "name": "either-or set members count, even for a program that lists one",
+      "dataset": {"programs": [{"name": "MSIT", "coreCourses": ["95-703"]}], "placementGroups": [{"id": "python", "courses": ["95-888", "90-819"], "programs": ["MSIT"]}]},
+      "rows": [],
+      "expect": ["90-819", "95-703", "95-888"],
+      "sections": {"90-819 A": true, "95-888 A1": true}
+    },
+    {
+      "name": "a placement cell into a course off the map counts (the 95-813 and 95-895 shape)",
+      "dataset": {"programs": [{"name": "MSIT", "coreCourses": ["95-703"]}], "placements": {"abc1": {"course_95-810": "95-813", "python": "95-895"}}},
+      "rows": [],
+      "expect": ["95-703", "95-813", "95-895"],
+      "sections": {"95-813 A": true, "95-895 A3": true, "95-810 A": false}
+    },
+    {
+      "name": "a course only marked EXEMPT is left out",
+      "dataset": {"programs": [{"name": "MSIT", "coreCourses": ["95-703"]}], "placements": {"abc1": {"course_90-898": "EXEMPT", "course_90-899": " exempt "}}},
+      "rows": [],
+      "expect": ["95-703"],
+      "sections": {"90-898 A": false, "90-899 A": false}
+    },
+    {
+      "name": "a row of the term adds its course",
+      "dataset": {"programs": [{"name": "MSIT", "coreCourses": ["95-703"]}]},
+      "rows": [["abc1", "94-700", "94-700 A1", true], ["abc2", "93-861", "no section"]],
+      "expect": ["93-861", "94-700", "95-703"],
+      "sections": {"94-700 A1": true, "93-861 A": true, "90-700 A": false}
+    },
+    {
+      "name": "no programs: every class",
+      "dataset": {"programs": [], "placementGroups": [{"id": "python", "courses": ["95-888"], "programs": []}]},
+      "rows": [["abc1", "94-700", "94-700 A1", true]],
+      "expect": null,
+      "sections": {"90-700 A": true, "94-700 A1": true}
+    }
+  ]
+}

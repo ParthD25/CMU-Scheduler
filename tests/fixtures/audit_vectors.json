@@ -1,0 +1,595 @@
+[
+  {
+    "name": "ascii_basic",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 42,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "data.export",
+      "actor": {
+        "email": "ann@example.edu",
+        "uid": "uid-ann",
+        "role": "admin",
+        "kind": "user"
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::abcd-1760000000000-0123456789ab",
+      "route": "/api/terms/t1/files/schedule.xlsx",
+      "method": "GET",
+      "target": {
+        "termId": "t1",
+        "runId": "r1",
+        "file": "schedule_Fall_2027_run3.xlsx"
+      },
+      "details": {
+        "op": "export",
+        "program": "BIDA"
+      },
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"ann@example.edu\",\"kind\":\"user\",\"role\":\"admin\",\"uid\":\"uid-ann\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"op\":\"export\",\"program\":\"BIDA\"},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k1\",\"method\":\"GET\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"iad1::abcd-1760000000000-0123456789ab\",\"route\":\"/api/terms/t1/files/schedule.xlsx\",\"seq\":42,\"target\":{\"file\":\"schedule_Fall_2027_run3.xlsx\",\"runId\":\"r1\",\"termId\":\"t1\"},\"type\":\"data.export\",\"v\":1}",
+    "hash": "9a76acaaae1e4634e7ee67192d60e73a30f4084bd23a04b40c10ec0d75de6442"
+  },
+  {
+    "name": "genesis",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "entry": {
+      "v": 1,
+      "seq": 1,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "owner.bootstrapped",
+      "actor": {
+        "email": "owner@example.edu",
+        "uid": "uid-owner",
+        "role": "superadmin",
+        "kind": "user",
+        "owner": true
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::abcd-1760000000000-0123456789ab",
+      "route": "/api/me",
+      "method": "GET",
+      "target": {
+        "email": "owner@example.edu"
+      },
+      "details": {
+        "uid": "uid-owner"
+      },
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"owner@example.edu\",\"kind\":\"user\",\"owner\":true,\"role\":\"superadmin\",\"uid\":\"uid-owner\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"uid\":\"uid-owner\"},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k1\",\"method\":\"GET\",\"prevHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"requestId\":\"iad1::abcd-1760000000000-0123456789ab\",\"route\":\"/api/me\",\"seq\":1,\"target\":{\"email\":\"owner@example.edu\"},\"type\":\"owner.bootstrapped\",\"v\":1}",
+    "hash": "d4d5e9a79b8b02be077ecf18ef90b49c487f74181e0b00e7a54b9f993ee67faf"
+  },
+  {
+    "name": "unicode_strings",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 42,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "schedule.override",
+      "actor": {
+        "email": "ann@example.edu",
+        "uid": "uid-ann",
+        "role": "admin",
+        "kind": "user"
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::abcd-1760000000000-0123456789ab",
+      "route": "/api/terms/t1/files/schedule.xlsx",
+      "method": "GET",
+      "target": {
+        "termId": "t1",
+        "student": "x00000001",
+        "program": "MISM"
+      },
+      "details": {
+        "note": "café — 中文 — 😀 — Ωmega",
+        "name": "José Ñandú",
+        "mixed": "aéb中c😀d",
+        "astral": "𝔘𝔫𝔦 👩‍💻 🇺🇸",
+        "hangul": "한글",
+        "rtl": "שלום"
+      },
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"ann@example.edu\",\"kind\":\"user\",\"role\":\"admin\",\"uid\":\"uid-ann\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"astral\":\"𝔘𝔫𝔦 👩‍💻 🇺🇸\",\"hangul\":\"한글\",\"mixed\":\"aéb中c😀d\",\"name\":\"José Ñandú\",\"note\":\"café — 中文 — 😀 — Ωmega\",\"rtl\":\"שלום\"},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k1\",\"method\":\"GET\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"iad1::abcd-1760000000000-0123456789ab\",\"route\":\"/api/terms/t1/files/schedule.xlsx\",\"seq\":42,\"target\":{\"program\":\"MISM\",\"student\":\"x00000001\",\"termId\":\"t1\"},\"type\":\"schedule.override\",\"v\":1}",
+    "hash": "641cd6b0b25aac0846cbddc764a36cb2c556d150a22d71a63029c499b4a65ffb"
+  },
+  {
+    "name": "nested_details",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 42,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "access.permissions_changed",
+      "actor": {
+        "email": "ann@example.edu",
+        "uid": "uid-ann",
+        "role": "admin",
+        "kind": "user"
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::abcd-1760000000000-0123456789ab",
+      "route": "/api/terms/t1/files/schedule.xlsx",
+      "method": "GET",
+      "target": {
+        "email": "advisor@example.edu"
+      },
+      "details": {
+        "before": {
+          "access": "read",
+          "download": false,
+          "nested": {
+            "deeper": {
+              "z": 1,
+              "a": [
+                1,
+                2,
+                {
+                  "b": null
+                }
+              ]
+            }
+          }
+        },
+        "after": {
+          "access": "edit",
+          "download": true,
+          "nested": {
+            "deeper": {
+              "a": [],
+              "z": 0
+            }
+          }
+        }
+      },
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"ann@example.edu\",\"kind\":\"user\",\"role\":\"admin\",\"uid\":\"uid-ann\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"after\":{\"access\":\"edit\",\"download\":true,\"nested\":{\"deeper\":{\"a\":[],\"z\":0}}},\"before\":{\"access\":\"read\",\"download\":false,\"nested\":{\"deeper\":{\"a\":[1,2,{\"b\":null}],\"z\":1}}}},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k1\",\"method\":\"GET\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"iad1::abcd-1760000000000-0123456789ab\",\"route\":\"/api/terms/t1/files/schedule.xlsx\",\"seq\":42,\"target\":{\"email\":\"advisor@example.edu\"},\"type\":\"access.permissions_changed\",\"v\":1}",
+    "hash": "205c06f34bd81205ccddfcc1cb8e8f446dc5bf70d4f5d500716205d972d18096"
+  },
+  {
+    "name": "arrays",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 42,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "schedule.batch",
+      "actor": {
+        "email": "ann@example.edu",
+        "uid": "uid-ann",
+        "role": "admin",
+        "kind": "user"
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::abcd-1760000000000-0123456789ab",
+      "route": "/api/terms/t1/files/schedule.xlsx",
+      "method": "GET",
+      "target": {
+        "termId": "t1",
+        "runId": "r1",
+        "file": "schedule_Fall_2027_run3.xlsx"
+      },
+      "details": {
+        "moves": [
+          [
+            "x00000001",
+            "95-703",
+            "95-703 A",
+            "95-703 B"
+          ],
+          [
+            "x00000002",
+            "95-891",
+            null,
+            "95-891 A"
+          ]
+        ],
+        "counts": [
+          0,
+          1,
+          -1,
+          9007199254740991,
+          -9007199254740991
+        ],
+        "flags": [
+          true,
+          false,
+          null
+        ],
+        "empty": [],
+        "objects": [
+          {
+            "b": 2,
+            "a": 1
+          },
+          {}
+        ]
+      },
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"ann@example.edu\",\"kind\":\"user\",\"role\":\"admin\",\"uid\":\"uid-ann\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"counts\":[0,1,-1,9007199254740991,-9007199254740991],\"empty\":[],\"flags\":[true,false,null],\"moves\":[[\"x00000001\",\"95-703\",\"95-703 A\",\"95-703 B\"],[\"x00000002\",\"95-891\",null,\"95-891 A\"]],\"objects\":[{\"a\":1,\"b\":2},{}]},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k1\",\"method\":\"GET\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"iad1::abcd-1760000000000-0123456789ab\",\"route\":\"/api/terms/t1/files/schedule.xlsx\",\"seq\":42,\"target\":{\"file\":\"schedule_Fall_2027_run3.xlsx\",\"runId\":\"r1\",\"termId\":\"t1\"},\"type\":\"schedule.batch\",\"v\":1}",
+    "hash": "663f916a7b8346f13611bfc393068c81d8b678cce187dc02c9cea589793c7389"
+  },
+  {
+    "name": "empty_details",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 42,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "auth.sign_in",
+      "actor": {
+        "email": "ann@example.edu",
+        "uid": "uid-ann",
+        "role": "admin",
+        "kind": "user"
+      },
+      "ip": null,
+      "ipSource": "missing",
+      "device": {
+        "id": null,
+        "idStatus": "missing",
+        "ua": "",
+        "browser": "unknown",
+        "browserVersion": "",
+        "os": "unknown",
+        "deviceType": "other"
+      },
+      "requestId": "s-0123456789ab",
+      "route": "/api/me",
+      "method": "GET",
+      "target": {},
+      "details": {},
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"ann@example.edu\",\"kind\":\"user\",\"role\":\"admin\",\"uid\":\"uid-ann\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{},\"device\":{\"browser\":\"unknown\",\"browserVersion\":\"\",\"deviceType\":\"other\",\"id\":null,\"idStatus\":\"missing\",\"os\":\"unknown\",\"ua\":\"\"},\"ip\":null,\"ipSource\":\"missing\",\"keyId\":\"k1\",\"method\":\"GET\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"s-0123456789ab\",\"route\":\"/api/me\",\"seq\":42,\"target\":{},\"type\":\"auth.sign_in\",\"v\":1}",
+    "hash": "37c4f90eeedb28826b4498629331bf13954d37175f11e1880155007faeb20255"
+  },
+  {
+    "name": "control_chars",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 42,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "data.export",
+      "actor": {
+        "email": "ann@example.edu",
+        "uid": "uid-ann",
+        "role": "admin",
+        "kind": "user"
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::abcd-1760000000000-0123456789ab",
+      "route": "/api/terms/t1/files/schedule.xlsx",
+      "method": "GET",
+      "target": {
+        "termId": "t1",
+        "runId": "r1",
+        "file": "schedule_Fall_2027_run3.xlsx"
+      },
+      "details": {
+        "text": "tab\tnewline\nreturn\r\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f\"\\/  ",
+        "invisible": "­​﻿‍�",
+        "emptyString": ""
+      },
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"ann@example.edu\",\"kind\":\"user\",\"role\":\"admin\",\"uid\":\"uid-ann\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"emptyString\":\"\",\"invisible\":\"­​﻿‍�\",\"text\":\"tab\\tnewline\\nreturn\\r\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\\u0018\\u0019\\u001a\\u001b\\u001c\\u001d\\u001e\\u001f\\\"\\\\/  \"},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k1\",\"method\":\"GET\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"iad1::abcd-1760000000000-0123456789ab\",\"route\":\"/api/terms/t1/files/schedule.xlsx\",\"seq\":42,\"target\":{\"file\":\"schedule_Fall_2027_run3.xlsx\",\"runId\":\"r1\",\"termId\":\"t1\"},\"type\":\"data.export\",\"v\":1}",
+    "hash": "0a7667105a45057ae105e3cb364ccfd7c155e66bcf2f20fd7826ea93c1202e3a"
+  },
+  {
+    "name": "long_string",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 42,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "request.created",
+      "actor": {
+        "email": "ann@example.edu",
+        "uid": "uid-ann",
+        "role": "admin",
+        "kind": "user"
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::abcd-1760000000000-0123456789ab",
+      "route": "/api/terms/t1/files/schedule.xlsx",
+      "method": "GET",
+      "target": {
+        "termId": "t1",
+        "runId": "r1",
+        "file": "schedule_Fall_2027_run3.xlsx"
+      },
+      "details": {
+        "reason": "The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. "
+      },
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"ann@example.edu\",\"kind\":\"user\",\"role\":\"admin\",\"uid\":\"uid-ann\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"reason\":\"The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. The schedule was exported for the advisors' meeting. \"},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k1\",\"method\":\"GET\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"iad1::abcd-1760000000000-0123456789ab\",\"route\":\"/api/terms/t1/files/schedule.xlsx\",\"seq\":42,\"target\":{\"file\":\"schedule_Fall_2027_run3.xlsx\",\"runId\":\"r1\",\"termId\":\"t1\"},\"type\":\"request.created\",\"v\":1}",
+    "hash": "feb0ebbdcf91dd43bc906ae80f1756b8cb4f64cf12207547da1371a512d0fccf"
+  },
+  {
+    "name": "rotated_key",
+    "key_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+    "key_id": "k2",
+    "prev_hash": "0011012d1e8a9185d54832a47a195d044e37502c675846808bebfb2d0a60013e",
+    "entry": {
+      "v": 1,
+      "seq": 43,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "data.export",
+      "actor": {
+        "email": "ann@example.edu",
+        "uid": "uid-ann",
+        "role": "admin",
+        "kind": "user"
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::abcd-1760000000000-0123456789ab",
+      "route": "/api/terms/t1/files/schedule.xlsx",
+      "method": "GET",
+      "target": {
+        "termId": "t1",
+        "runId": "r1",
+        "file": "schedule_Fall_2027_run3.xlsx"
+      },
+      "details": {
+        "op": "export",
+        "program": "BIDA"
+      },
+      "prevHash": "0011012d1e8a9185d54832a47a195d044e37502c675846808bebfb2d0a60013e",
+      "keyId": "k2"
+    },
+    "canonical": "{\"actor\":{\"email\":\"ann@example.edu\",\"kind\":\"user\",\"role\":\"admin\",\"uid\":\"uid-ann\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"op\":\"export\",\"program\":\"BIDA\"},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k2\",\"method\":\"GET\",\"prevHash\":\"0011012d1e8a9185d54832a47a195d044e37502c675846808bebfb2d0a60013e\",\"requestId\":\"iad1::abcd-1760000000000-0123456789ab\",\"route\":\"/api/terms/t1/files/schedule.xlsx\",\"seq\":43,\"target\":{\"file\":\"schedule_Fall_2027_run3.xlsx\",\"runId\":\"r1\",\"termId\":\"t1\"},\"type\":\"data.export\",\"v\":1}",
+    "hash": "c39b9c8cf80471e108b1ecea588a283f912ddc301b7ae8ab151d9940110330f5"
+  },
+  {
+    "name": "owner_actor_flag",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 42,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "settings.email",
+      "actor": {
+        "email": "owner@example.edu",
+        "uid": "uid-owner",
+        "role": "superadmin",
+        "kind": "user",
+        "owner": true
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-real-ip",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::abcd-1760000000000-0123456789ab",
+      "route": "/api/owner/settings/email",
+      "method": "POST",
+      "target": {},
+      "details": {
+        "field": "smtp",
+        "fp": "…a1b2",
+        "enabled": true,
+        "n": 0
+      },
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"owner@example.edu\",\"kind\":\"user\",\"owner\":true,\"role\":\"superadmin\",\"uid\":\"uid-owner\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"enabled\":true,\"field\":\"smtp\",\"fp\":\"…a1b2\",\"n\":0},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-real-ip\",\"keyId\":\"k1\",\"method\":\"POST\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"iad1::abcd-1760000000000-0123456789ab\",\"route\":\"/api/owner/settings/email\",\"seq\":42,\"target\":{},\"type\":\"settings.email\",\"v\":1}",
+    "hash": "b5f79e8c107608e51eb56177cbe2c10e06830e50e1d79d9cb36b39b84ce0b099"
+  },
+  {
+    "name": "engine_export",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 7,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "data.export",
+      "actor": {
+        "email": "ann@example.edu",
+        "uid": "uid-ann",
+        "role": "admin",
+        "kind": "user"
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::engine-0123456789ab",
+      "route": "/api/engine",
+      "method": "POST",
+      "target": {
+        "file": "cheat_sheet_BIDA_Fall_2027_run3.xlsx",
+        "program": "BIDA"
+      },
+      "details": {
+        "op": "export",
+        "file": "cheat_sheet.xlsx",
+        "program": "BIDA",
+        "term": "Fall 2027",
+        "run": 3,
+        "status": "draft"
+      },
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"ann@example.edu\",\"kind\":\"user\",\"role\":\"admin\",\"uid\":\"uid-ann\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"file\":\"cheat_sheet.xlsx\",\"op\":\"export\",\"program\":\"BIDA\",\"run\":3,\"status\":\"draft\",\"term\":\"Fall 2027\"},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k1\",\"method\":\"POST\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"iad1::engine-0123456789ab\",\"route\":\"/api/engine\",\"seq\":7,\"target\":{\"file\":\"cheat_sheet_BIDA_Fall_2027_run3.xlsx\",\"program\":\"BIDA\"},\"type\":\"data.export\",\"v\":1}",
+    "hash": "7fc0b97744596df7c40fe26686377895f086ec7a0f655ac9b81e7bf34d3917bb"
+  },
+  {
+    "name": "operator_actor_flag",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "key_id": "k1",
+    "prev_hash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+    "entry": {
+      "v": 1,
+      "seq": 8,
+      "at": "2026-10-22T15:04:05.678Z",
+      "type": "data.export",
+      "actor": {
+        "email": "operator@example.com",
+        "uid": "uid-operator",
+        "role": "operator",
+        "kind": "user",
+        "operator": true
+      },
+      "ip": "203.0.113.7",
+      "ipSource": "x-vercel-forwarded-for",
+      "device": {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid",
+        "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "macOS",
+        "deviceType": "desktop"
+      },
+      "requestId": "iad1::engine-ba9876543210",
+      "route": "/api/engine",
+      "method": "POST",
+      "target": {
+        "file": "schedule_Fall_2027_run3.xlsx"
+      },
+      "details": {
+        "op": "export",
+        "file": "schedule.xlsx",
+        "term": "Fall 2027",
+        "run": 3,
+        "status": "draft"
+      },
+      "prevHash": "7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb",
+      "keyId": "k1"
+    },
+    "canonical": "{\"actor\":{\"email\":\"operator@example.com\",\"kind\":\"user\",\"operator\":true,\"role\":\"operator\",\"uid\":\"uid-operator\"},\"at\":\"2026-10-22T15:04:05.678Z\",\"details\":{\"file\":\"schedule.xlsx\",\"op\":\"export\",\"run\":3,\"status\":\"draft\",\"term\":\"Fall 2027\"},\"device\":{\"browser\":\"Chrome\",\"browserVersion\":\"130\",\"deviceType\":\"desktop\",\"id\":\"0123456789abcdef0123456789abcdef\",\"idStatus\":\"valid\",\"os\":\"macOS\",\"ua\":\"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36\"},\"ip\":\"203.0.113.7\",\"ipSource\":\"x-vercel-forwarded-for\",\"keyId\":\"k1\",\"method\":\"POST\",\"prevHash\":\"7e6cdbc4c5534a27574aca4fc8970435debb0354dac651401163448fb1d98feb\",\"requestId\":\"iad1::engine-ba9876543210\",\"route\":\"/api/engine\",\"seq\":8,\"target\":{\"file\":\"schedule_Fall_2027_run3.xlsx\"},\"type\":\"data.export\",\"v\":1}",
+    "hash": "b2b11573a9a41c6db09538149de780573d35184e499a1268f643d2de03f16a60"
+  }
+]

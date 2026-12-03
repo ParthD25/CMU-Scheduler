@@ -1,0 +1,163 @@
+/* Advisor view (brief 4). Tokens and components live in globals.css / components.css. */
+
+.termList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.termRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+
+.termList li:first-child .termRow {
+  border-top: 0;
+}
+
+.termRow:hover,
+.termRow:focus-visible {
+  background: var(--paper-2);
+}
+
+.termName {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600;
+}
+
+.empty {
+  padding: 14px 16px;
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* student list | the selected student's schedule */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.details > summary {
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+.dialog {
+  width: min(640px, calc(100vw - 32px));
+  margin: auto;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(26 25 22 / 0.4);
+}
+
+.dialogTitle {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.options {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.option[data-picked] {
+  border-color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--red);
+}
+
+.option[data-blocked] {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.option > :last-child:not(.optionSeats) {
+  grid-column: 2 / -1;
+}
+
+.optionMain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.optionSeats {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.answer {
+  border-top: 1px solid var(--rule);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.answerText {
+  white-space: pre-wrap;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  margin: 6px 0;
+}
+
+@media (max-width: 900px) {
+  .split,
+  .termRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Round 9 (QA A11): the schedule's search by Andrew ID or name, in the panel's title line. */
+.search {
+  position: relative;
+  display: block;
+  min-width: 220px;
+}
+
+.search :global(.lucide) {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-2);
+}
+
+.search input {
+  padding-left: 30px;
+  width: 100%;
+}

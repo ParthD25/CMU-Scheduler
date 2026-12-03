@@ -1,0 +1,3166 @@
+{
+ "about": "Round 7 (review, 2026-11-22): synthetic terms (random generators of the round 5 and round 6 reviews) whose build at 039248a ended with a seat counted for nobody: a repair that worked switched a pick onto a course the student held, and the replaced section kept its load. Each with the answer of the build that gives the seat back (tests/test_engine.py).",
+ "terms": [
+  {
+   "source": "mine seed 293: 90-707 C held a seat for nobody: six rows said C full (2 / 2) with 1 of 2 seats taken",
+   "body": {
+    "op": "schedule",
+    "dataset": {
+     "v": 1,
+     "sections": [
+      {
+       "course": "90-707",
+       "section": "A",
+       "title": "90-707",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-707",
+       "section": "B",
+       "title": "90-707",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-707",
+       "section": "C",
+       "title": "90-707",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 1
+      },
+      {
+       "course": "90-705",
+       "section": "A",
+       "title": "90-705",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-705",
+       "section": "B",
+       "title": "90-705",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 3,
+       "enrolled": 0
+      },
+      {
+       "course": "90-705",
+       "section": "C",
+       "title": "90-705",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-704",
+       "section": "A",
+       "title": "90-704",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-702",
+       "section": "A",
+       "title": "90-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 3,
+       "enrolled": 0
+      },
+      {
+       "course": "90-702",
+       "section": "B",
+       "title": "90-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0,
+       "room": "R1",
+       "room_capacity": 3
+      },
+      {
+       "course": "94-700",
+       "section": "A",
+       "title": "94-700",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-700",
+       "section": "B",
+       "title": "94-700",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 40,
+       "enrolled": 0
+      },
+      {
+       "course": "94-701",
+       "section": "A",
+       "title": "94-701",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-701",
+       "section": "B",
+       "title": "94-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0,
+       "room": "R2",
+       "room_capacity": 2
+      },
+      {
+       "course": "94-701",
+       "section": "C",
+       "title": "94-701",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-702",
+       "section": "A",
+       "title": "94-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-702",
+       "section": "B",
+       "title": "94-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-702",
+       "section": "C",
+       "title": "94-702",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 40,
+       "enrolled": 0
+      }
+     ],
+     "students": [
+      {
+       "andrew_id": "s0",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s1",
+       "program": "Q",
+       "name": ""
+      },
+      {
+       "andrew_id": "s2",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s3",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s4",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s5",
+       "program": "Q",
+       "name": ""
+      },
+      {
+       "andrew_id": "s6",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s7",
+       "program": "P",
+       "name": ""
+      }
+     ],
+     "programs": [
+      {
+       "name": "P",
+       "core_courses": [
+        "90-707",
+        "90-705",
+        "90-704",
+        "90-702",
+        "94-702",
+        "94-701",
+        "94-700"
+       ],
+       "core_unit_target": 0,
+       "elective_units": 0,
+       "advisor_emails": "",
+       "director_emails": ""
+      },
+      {
+       "name": "Q",
+       "core_courses": [
+        "90-707",
+        "90-705",
+        "90-704",
+        "90-702",
+        "94-700",
+        "94-701",
+        "94-702"
+       ],
+       "core_unit_target": 0,
+       "elective_units": 0,
+       "advisor_emails": "",
+       "director_emails": ""
+      }
+     ],
+     "exemptions": {
+      "s0": [
+       "90-704"
+      ],
+      "s2": [
+       "90-705"
+      ],
+      "s5": [
+       "90-705"
+      ],
+      "s6": [
+       "90-705"
+      ]
+     },
+     "placements": {
+      "s0": {
+       "g0": "ANY",
+       "g1": "ANY"
+      },
+      "s1": {
+       "g1": "90-702"
+      },
+      "s2": {
+       "g0": "ANY",
+       "g1": "ANY",
+       "course_90-705": "EXEMPT"
+      },
+      "s3": {
+       "g0": "90-707",
+       "g1": "ANY"
+      },
+      "s4": {
+       "g0": "ANY"
+      },
+      "s5": {
+       "g1": "ANY",
+       "course_90-705": "EXEMPT"
+      },
+      "s6": {
+       "g0": "ANY",
+       "g1": "90-707",
+       "course_90-705": "EXEMPT"
+      },
+      "s7": {
+       "g0": "ANY",
+       "g1": "ANY"
+      }
+     },
+     "placement_groups": [
+      {
+       "id": "g0",
+       "courses": [
+        "90-707",
+        "90-705"
+       ],
+       "programs": []
+      },
+      {
+       "id": "g1",
+       "courses": [
+        "90-707",
+        "90-702",
+        "90-704"
+       ],
+       "programs": []
+      }
+     ],
+     "exempt_rules": {
+      "P|90-707;90-705": "first_only",
+      "P|90-707;90-702;90-704": "whole",
+      "Q|90-707;90-705": "first_only",
+      "Q|90-707;90-702;90-704": "first_only"
+     }
+    },
+    "locks": "keep",
+    "settings": {
+     "place_tba": true
+    },
+    "programs": [],
+    "assignments": [
+     [
+      "s4",
+      "90-705",
+      "90-705 B",
+      false
+     ],
+     [
+      "s6",
+      "94-701",
+      "94-701 C",
+      true
+     ]
+    ],
+    "unplaced": []
+   },
+   "assignments": [
+    [
+     "s0",
+     "90-705",
+     "90-705 A",
+     false
+    ],
+    [
+     "s0",
+     "94-700",
+     "94-700 B",
+     false
+    ],
+    [
+     "s0",
+     "94-702",
+     "94-702 C",
+     false
+    ],
+    [
+     "s1",
+     "94-700",
+     "94-700 B",
+     false
+    ],
+    [
+     "s1",
+     "94-702",
+     "94-702 C",
+     false
+    ],
+    [
+     "s2",
+     "94-700",
+     "94-700 B",
+     false
+    ],
+    [
+     "s2",
+     "94-702",
+     "94-702 C",
+     false
+    ],
+    [
+     "s3",
+     "94-700",
+     "94-700 B",
+     false
+    ],
+    [
+     "s3",
+     "94-702",
+     "94-702 C",
+     false
+    ],
+    [
+     "s4",
+     "90-705",
+     "90-705 A",
+     false
+    ],
+    [
+     "s4",
+     "94-700",
+     "94-700 B",
+     false
+    ],
+    [
+     "s4",
+     "94-702",
+     "94-702 C",
+     false
+    ],
+    [
+     "s5",
+     "94-700",
+     "94-700 B",
+     false
+    ],
+    [
+     "s5",
+     "94-702",
+     "94-702 C",
+     false
+    ],
+    [
+     "s6",
+     "94-701",
+     "94-701 C",
+     true
+    ],
+    [
+     "s6",
+     "94-702",
+     "94-702 C",
+     false
+    ],
+    [
+     "s7",
+     "90-707",
+     "90-707 A",
+     false
+    ],
+    [
+     "s7",
+     "94-700",
+     "94-700 A",
+     false
+    ],
+    [
+     "s7",
+     "94-702",
+     "94-702 B",
+     false
+    ]
+   ],
+   "unplaced": [
+    [
+     "s6",
+     "94-700",
+     "no seat for this student in 94-700 \u2014 A full (1 / 1), blocked by 94-701 C (locked); B blocked by 94-701 C (locked)"
+    ],
+    [
+     "s1",
+     "90-702",
+     "none of the 2 sections fit around this student's other courses \u2014 A blocked by 94-700 B; B blocked by 94-700 B"
+    ],
+    [
+     "s5",
+     "94-701",
+     "none of the 3 sections fit around this student's other courses \u2014 A blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B"
+    ],
+    [
+     "s2",
+     "94-701",
+     "none of the 3 sections fit around this student's other courses \u2014 A blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B"
+    ],
+    [
+     "s4",
+     "94-701",
+     "none of the 3 sections fit around this student's other courses \u2014 A blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B, 90-705 A"
+    ],
+    [
+     "s3",
+     "94-701",
+     "none of the 3 sections fit around this student's other courses \u2014 A blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B"
+    ],
+    [
+     "s7",
+     "94-701",
+     "none of the 3 sections fit around this student's other courses \u2014 A blocked by 90-707 A (an 'either' pick; 90-705 doesn't fit either); B blocked by 90-707 A (an 'either' pick; 90-705 doesn't fit either); C blocked by 94-702 B, 94-700 A"
+    ],
+    [
+     "s1",
+     "94-701",
+     "none of the 3 sections fit around this student's other courses \u2014 A blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B"
+    ],
+    [
+     "s0",
+     "94-701",
+     "none of the 3 sections fit around this student's other courses \u2014 A blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B, 90-705 A (an 'either' pick; 90-707 doesn't fit either)"
+    ],
+    [
+     "s6",
+     "90-707",
+     "no seat for this student in 90-707 \u2014 A full (1 / 1), blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-701 C (locked)"
+    ],
+    [
+     "s5",
+     "90-707",
+     "no seat for this student in 90-707 \u2014 A full (1 / 1), blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B"
+    ],
+    [
+     "s4",
+     "90-707",
+     "no seat for this student in 90-707 \u2014 A full (1 / 1), blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B"
+    ],
+    [
+     "s1",
+     "90-707",
+     "no seat for this student in 90-707 \u2014 A full (1 / 1), blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B"
+    ],
+    [
+     "s2",
+     "90-707",
+     "no seat for this student in 90-707 \u2014 A full (1 / 1), blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B"
+    ],
+    [
+     "s3",
+     "90-707",
+     "no seat for this student in 90-707 \u2014 A full (1 / 1), blocked by 94-702 C; B blocked by 94-702 C; C blocked by 94-700 B"
+    ],
+    [
+     "s2",
+     "90-702",
+     "none of the 2 sections fit around this student's other courses \u2014 A blocked by 94-700 B; B blocked by 94-700 B; the alternatives (90-704) don't fit either"
+    ],
+    [
+     "s3",
+     "90-702",
+     "none of the 2 sections fit around this student's other courses \u2014 A blocked by 94-700 B; B blocked by 94-700 B; the alternatives (90-704) don't fit either"
+    ],
+    [
+     "s5",
+     "90-702",
+     "none of the 2 sections fit around this student's other courses \u2014 A blocked by 94-700 B; B blocked by 94-700 B; the alternatives (90-704) don't fit either"
+    ]
+   ]
+  },
+  {
+   "source": "c4 seed 9695: 90-701 B held a seat for nobody; s4 was refused it and now takes it",
+   "body": {
+    "op": "schedule",
+    "dataset": {
+     "v": 1,
+     "sections": [
+      {
+       "course": "90-701",
+       "section": "A",
+       "title": "90-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 1
+      },
+      {
+       "course": "90-701",
+       "section": "B",
+       "title": "90-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-702",
+       "section": "A",
+       "title": "90-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-703",
+       "section": "A",
+       "title": "90-703",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-704",
+       "section": "A",
+       "title": "90-704",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "F",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 1
+      },
+      {
+       "course": "90-705",
+       "section": "A",
+       "title": "90-705",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 600,
+         "end": 680
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-705",
+       "section": "B",
+       "title": "90-705",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "R",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-706",
+       "section": "A",
+       "title": "90-706",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "T",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-700",
+       "section": "A",
+       "title": "94-700",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 600,
+         "end": 680
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-700",
+       "section": "B",
+       "title": "94-700",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 600,
+         "end": 680
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-701",
+       "section": "A",
+       "title": "94-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "T",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 40,
+       "enrolled": 0
+      },
+      {
+       "course": "94-701",
+       "section": "B",
+       "title": "94-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 600,
+         "end": 680
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      }
+     ],
+     "students": [
+      {
+       "andrew_id": "s0",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s1",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s2",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s3",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s4",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s5",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s6",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s7",
+       "program": "P",
+       "name": ""
+      }
+     ],
+     "programs": [
+      {
+       "name": "P",
+       "core_courses": [
+        "90-701",
+        "90-702",
+        "90-703",
+        "90-704",
+        "90-705",
+        "90-706",
+        "94-700",
+        "94-701"
+       ],
+       "core_unit_target": 0,
+       "elective_units": 0,
+       "advisor_emails": "",
+       "director_emails": ""
+      }
+     ],
+     "exemptions": {
+      "s0": [
+       "90-703"
+      ],
+      "s1": [
+       "90-702"
+      ],
+      "s4": [
+       "90-702"
+      ],
+      "s6": [
+       "90-703"
+      ]
+     },
+     "placements": {
+      "s0": {
+       "g0": "ANY",
+       "g2": "90-706",
+       "course_90-703": "EXEMPT"
+      },
+      "s1": {
+       "g0": "90-701",
+       "course_90-702": "EXEMPT"
+      },
+      "s2": {
+       "g1": "ANY"
+      },
+      "s3": {
+       "g0": "ANY",
+       "g2": "ANY"
+      },
+      "s4": {
+       "g0": "ANY",
+       "g2": "ANY",
+       "course_90-702": "EXEMPT"
+      },
+      "s5": {
+       "g0": "ANY",
+       "g1": "ANY",
+       "g2": "ANY"
+      },
+      "s6": {
+       "g0": "ANY",
+       "g2": "ANY",
+       "course_90-703": "EXEMPT"
+      },
+      "s7": {
+       "g0": "ANY",
+       "g1": "ANY",
+       "g2": "ANY"
+      }
+     },
+     "placement_groups": [
+      {
+       "id": "g0",
+       "courses": [
+        "90-703",
+        "90-701"
+       ],
+       "programs": []
+      },
+      {
+       "id": "g1",
+       "courses": [
+        "90-701",
+        "90-702"
+       ],
+       "programs": [
+        "P"
+       ]
+      },
+      {
+       "id": "g2",
+       "courses": [
+        "90-702",
+        "90-706"
+       ],
+       "programs": []
+      }
+     ],
+     "exempt_rules": {
+      "P|90-703;90-701": "whole",
+      "P|90-701;90-702": "whole",
+      "P|90-702;90-706": "first_only"
+     }
+    },
+    "locks": "keep",
+    "settings": {
+     "place_tba": true
+    },
+    "programs": [],
+    "assignments": [
+     [
+      "s0",
+      "94-701",
+      "94-701 B",
+      true
+     ],
+     [
+      "s2",
+      "94-701",
+      "94-701 B",
+      false
+     ],
+     [
+      "s2",
+      "90-704",
+      "90-704 A",
+      false
+     ],
+     [
+      "s3",
+      "90-706",
+      "90-706 A",
+      true
+     ],
+     [
+      "s3",
+      "90-704",
+      "90-704 A",
+      true
+     ],
+     [
+      "s5",
+      "94-700",
+      "94-700 A",
+      true
+     ],
+     [
+      "s7",
+      "90-701",
+      "90-701 A",
+      false
+     ],
+     [
+      "s7",
+      "94-700",
+      "94-700 B",
+      true
+     ]
+    ],
+    "unplaced": []
+   },
+   "assignments": [
+    [
+     "s0",
+     "94-700",
+     "94-700 A",
+     false
+    ],
+    [
+     "s0",
+     "94-701",
+     "94-701 B",
+     true
+    ],
+    [
+     "s1",
+     "94-701",
+     "94-701 A",
+     false
+    ],
+    [
+     "s2",
+     "90-702",
+     "90-702 A",
+     false
+    ],
+    [
+     "s2",
+     "94-701",
+     "94-701 A",
+     false
+    ],
+    [
+     "s3",
+     "90-704",
+     "90-704 A",
+     true
+    ],
+    [
+     "s3",
+     "90-706",
+     "90-706 A",
+     true
+    ],
+    [
+     "s4",
+     "90-701",
+     "90-701 B",
+     false
+    ],
+    [
+     "s4",
+     "94-701",
+     "94-701 A",
+     false
+    ],
+    [
+     "s5",
+     "90-701",
+     "90-701 A",
+     false
+    ],
+    [
+     "s5",
+     "90-705",
+     "90-705 B",
+     false
+    ],
+    [
+     "s5",
+     "94-700",
+     "94-700 A",
+     true
+    ],
+    [
+     "s5",
+     "94-701",
+     "94-701 A",
+     false
+    ],
+    [
+     "s6",
+     "90-705",
+     "90-705 A",
+     false
+    ],
+    [
+     "s6",
+     "94-701",
+     "94-701 A",
+     false
+    ],
+    [
+     "s7",
+     "90-703",
+     "90-703 A",
+     false
+    ],
+    [
+     "s7",
+     "94-700",
+     "94-700 B",
+     true
+    ],
+    [
+     "s7",
+     "94-701",
+     "94-701 A",
+     false
+    ]
+   ],
+   "unplaced": [
+    [
+     "s6",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s7",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s5",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s0",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s4",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s1",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s2",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s7",
+     "90-702",
+     "no seat: every section of 90-702 is full \u2014 A full (1 / 1); the alternatives (90-706) don't fit either"
+    ],
+    [
+     "s6",
+     "90-702",
+     "no seat: every section of 90-702 is full \u2014 A full (1 / 1); the alternatives (90-706) don't fit either"
+    ],
+    [
+     "s2",
+     "90-703",
+     "no seat: every section of 90-703 is full \u2014 A full (1 / 1)"
+    ],
+    [
+     "s0",
+     "90-706",
+     "no seat: every section of 90-706 is full \u2014 A full (1 / 1)"
+    ],
+    [
+     "s4",
+     "90-706",
+     "no seat: every section of 90-706 is full \u2014 A full (1 / 1), blocked by 94-701 A"
+    ],
+    [
+     "s1",
+     "90-706",
+     "no seat: every section of 90-706 is full \u2014 A full (1 / 1), blocked by 94-701 A"
+    ],
+    [
+     "s2",
+     "90-705",
+     "no seat: every section of 90-705 is full \u2014 A full (1 / 1); B full (1 / 1)"
+    ],
+    [
+     "s3",
+     "90-705",
+     "no seat: every section of 90-705 is full \u2014 A full (1 / 1); B full (1 / 1)"
+    ],
+    [
+     "s4",
+     "90-705",
+     "no seat: every section of 90-705 is full \u2014 A full (1 / 1); B full (1 / 1)"
+    ],
+    [
+     "s0",
+     "90-705",
+     "no seat: every section of 90-705 is full \u2014 A full (1 / 1), blocked by 94-700 A; B full (1 / 1)"
+    ],
+    [
+     "s7",
+     "90-705",
+     "no seat: every section of 90-705 is full \u2014 A full (1 / 1); B full (1 / 1)"
+    ],
+    [
+     "s1",
+     "90-705",
+     "no seat: every section of 90-705 is full \u2014 A full (1 / 1); B full (1 / 1)"
+    ],
+    [
+     "s3",
+     "94-701",
+     "no seat for this student in 94-701 \u2014 A blocked by 90-706 A (locked); B full (1 / 1)"
+    ],
+    [
+     "s6",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2), blocked by 90-705 A; B full (1 / 1)"
+    ],
+    [
+     "s4",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2); B full (1 / 1)"
+    ],
+    [
+     "s3",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2); B full (1 / 1)"
+    ],
+    [
+     "s2",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2); B full (1 / 1)"
+    ],
+    [
+     "s1",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2); B full (1 / 1)"
+    ],
+    [
+     "s7",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2); B full (1 / 1), blocked by 90-703 A (an 'either' pick; 90-701 doesn't fit either); the alternatives (90-702) don't fit either"
+    ],
+    [
+     "s1",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2); B full (1 / 1)"
+    ],
+    [
+     "s0",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2); B full (1 / 1)"
+    ],
+    [
+     "s6",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2); B full (1 / 1)"
+    ],
+    [
+     "s3",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2); B full (1 / 1)"
+    ],
+    [
+     "s3",
+     "90-703",
+     "no seat: every section of 90-703 is full \u2014 A full (1 / 1)"
+    ],
+    [
+     "s5",
+     "90-706",
+     "no seat: every section of 90-706 is full \u2014 A full (1 / 1), blocked by 94-701 A"
+    ]
+   ]
+  },
+  {
+   "source": "c4 seed 11734: 90-704 A was counted twice for s0; s3 now takes the seat, one course for both of its cells",
+   "body": {
+    "op": "schedule",
+    "dataset": {
+     "v": 1,
+     "sections": [
+      {
+       "course": "90-701",
+       "section": "A",
+       "title": "90-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "R",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-701",
+       "section": "B",
+       "title": "90-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-701",
+       "section": "C",
+       "title": "90-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "T",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-702",
+       "section": "A",
+       "title": "90-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-703",
+       "section": "A",
+       "title": "90-703",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 600,
+         "end": 680
+        }
+       ],
+       "capacity": 40,
+       "enrolled": 0
+      },
+      {
+       "course": "90-704",
+       "section": "A",
+       "title": "90-704",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 600,
+         "end": 680
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-704",
+       "section": "B",
+       "title": "90-704",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-705",
+       "section": "A",
+       "title": "90-705",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 600,
+         "end": 680
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-705",
+       "section": "B",
+       "title": "90-705",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-706",
+       "section": "A",
+       "title": "90-706",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-700",
+       "section": "A",
+       "title": "94-700",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-700",
+       "section": "B",
+       "title": "94-700",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "T",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-701",
+       "section": "A",
+       "title": "94-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-701",
+       "section": "B",
+       "title": "94-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "T",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      }
+     ],
+     "students": [
+      {
+       "andrew_id": "s0",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s1",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s2",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s3",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s4",
+       "program": "P",
+       "name": ""
+      }
+     ],
+     "programs": [
+      {
+       "name": "P",
+       "core_courses": [
+        "90-701",
+        "90-702",
+        "90-703",
+        "90-704",
+        "90-705",
+        "90-706",
+        "94-700",
+        "94-701"
+       ],
+       "core_unit_target": 0,
+       "elective_units": 0,
+       "advisor_emails": "",
+       "director_emails": ""
+      }
+     ],
+     "exemptions": {
+      "s1": [
+       "90-706"
+      ],
+      "s2": [
+       "90-706"
+      ],
+      "s3": [
+       "90-706"
+      ]
+     },
+     "placements": {
+      "s0": {
+       "g0": "ANY",
+       "g1": "ANY"
+      },
+      "s1": {
+       "g0": "ANY",
+       "g1": "90-706",
+       "course_90-706": "EXEMPT"
+      },
+      "s2": {
+       "g0": "ANY",
+       "g1": "ANY",
+       "course_90-706": "EXEMPT"
+      },
+      "s3": {
+       "g0": "ANY",
+       "g1": "ANY",
+       "course_90-706": "EXEMPT"
+      },
+      "s4": {
+       "g0": "90-704",
+       "g1": "ANY"
+      }
+     },
+     "placement_groups": [
+      {
+       "id": "g0",
+       "courses": [
+        "90-703",
+        "90-704"
+       ],
+       "programs": [
+        "P"
+       ]
+      },
+      {
+       "id": "g1",
+       "courses": [
+        "90-706",
+        "90-704"
+       ],
+       "programs": [
+        "P"
+       ]
+      }
+     ],
+     "exempt_rules": {
+      "P|90-703;90-704": "first_only",
+      "P|90-706;90-704": "first_only"
+     }
+    },
+    "locks": "keep",
+    "settings": {
+     "place_tba": true
+    },
+    "programs": [],
+    "assignments": [
+     [
+      "s0",
+      "94-700",
+      "94-700 A",
+      true
+     ],
+     [
+      "s1",
+      "94-700",
+      "94-700 B",
+      true
+     ],
+     [
+      "s3",
+      "90-703",
+      "90-703 A",
+      false
+     ],
+     [
+      "s3",
+      "94-700",
+      "94-700 B",
+      true
+     ],
+     [
+      "s4",
+      "90-705",
+      "90-705 B",
+      true
+     ]
+    ],
+    "unplaced": []
+   },
+   "assignments": [
+    [
+     "s0",
+     "90-702",
+     "90-702 A",
+     false
+    ],
+    [
+     "s0",
+     "90-704",
+     "90-704 A",
+     false
+    ],
+    [
+     "s0",
+     "90-705",
+     "90-705 A",
+     false
+    ],
+    [
+     "s0",
+     "94-700",
+     "94-700 A",
+     true
+    ],
+    [
+     "s0",
+     "94-701",
+     "94-701 B",
+     false
+    ],
+    [
+     "s1",
+     "90-701",
+     "90-701 B",
+     false
+    ],
+    [
+     "s1",
+     "90-704",
+     "90-704 B",
+     false
+    ],
+    [
+     "s1",
+     "94-700",
+     "94-700 B",
+     true
+    ],
+    [
+     "s2",
+     "90-701",
+     "90-701 A",
+     false
+    ],
+    [
+     "s2",
+     "90-704",
+     "90-704 B",
+     false
+    ],
+    [
+     "s2",
+     "90-705",
+     "90-705 A",
+     false
+    ],
+    [
+     "s2",
+     "94-700",
+     "94-700 A",
+     false
+    ],
+    [
+     "s2",
+     "94-701",
+     "94-701 B",
+     false
+    ],
+    [
+     "s3",
+     "90-702",
+     "90-702 A",
+     false
+    ],
+    [
+     "s3",
+     "90-704",
+     "90-704 A",
+     false
+    ],
+    [
+     "s3",
+     "94-700",
+     "94-700 B",
+     true
+    ],
+    [
+     "s3",
+     "94-701",
+     "94-701 A",
+     false
+    ],
+    [
+     "s4",
+     "90-701",
+     "90-701 C",
+     false
+    ],
+    [
+     "s4",
+     "90-705",
+     "90-705 B",
+     true
+    ]
+   ],
+   "unplaced": [
+    [
+     "s4",
+     "90-702",
+     "no seat: every section of 90-702 is full \u2014 A full (2 / 2), blocked by 90-705 B (locked)"
+    ],
+    [
+     "s1",
+     "90-702",
+     "no seat: every section of 90-702 is full \u2014 A full (2 / 2), blocked by 90-704 B"
+    ],
+    [
+     "s2",
+     "90-702",
+     "no seat: every section of 90-702 is full \u2014 A full (2 / 2), blocked by 90-704 B"
+    ],
+    [
+     "s1",
+     "94-701",
+     "no seat: every section of 94-701 is full \u2014 A full (1 / 1), blocked by 90-701 B; B full (2 / 2), blocked by 94-700 B (locked)"
+    ],
+    [
+     "s4",
+     "94-701",
+     "no seat: every section of 94-701 is full \u2014 A full (1 / 1); B full (2 / 2), blocked by 90-701 C"
+    ],
+    [
+     "s4",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (2 / 2); B full (2 / 2), blocked by 90-705 B (locked)"
+    ],
+    [
+     "s1",
+     "90-705",
+     "no seat for this student in 90-705 \u2014 A full (2 / 2); B blocked by 90-704 B"
+    ],
+    [
+     "s3",
+     "90-705",
+     "no seat for this student in 90-705 \u2014 A full (2 / 2); B blocked by 90-702 A"
+    ],
+    [
+     "s4",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2); B full (2 / 1), blocked by 90-701 C"
+    ],
+    [
+     "s3",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (1 / 1); B full (1 / 1), blocked by 94-701 A; C full (1 / 1), blocked by 94-700 B (locked)"
+    ],
+    [
+     "s0",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (1 / 1); B full (1 / 1), blocked by 94-700 A (locked); C full (1 / 1), blocked by 94-701 B"
+    ],
+    [
+     "s4",
+     "90-706",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 90-705 B (locked)"
+    ]
+   ]
+  },
+  {
+   "source": "mine seed 18754: 90-706 B held a seat for nobody; s4 now takes it, one course for four cells instead of two courses",
+   "body": {
+    "op": "schedule",
+    "dataset": {
+     "v": 1,
+     "sections": [
+      {
+       "course": "90-703",
+       "section": "A",
+       "title": "90-703",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-702",
+       "section": "A",
+       "title": "90-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-704",
+       "section": "A",
+       "title": "90-704",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-701",
+       "section": "A",
+       "title": "90-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 1
+      },
+      {
+       "course": "90-706",
+       "section": "A",
+       "title": "90-706",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 40,
+       "enrolled": 39
+      },
+      {
+       "course": "90-706",
+       "section": "B",
+       "title": "90-706",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-700",
+       "section": "A",
+       "title": "94-700",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-700",
+       "section": "B",
+       "title": "94-700",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-701",
+       "section": "A",
+       "title": "94-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-702",
+       "section": "A",
+       "title": "94-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 3,
+       "enrolled": 2
+      },
+      {
+       "course": "94-702",
+       "section": "B",
+       "title": "94-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      }
+     ],
+     "students": [
+      {
+       "andrew_id": "s0",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s1",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s2",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s3",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s4",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s5",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s6",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s7",
+       "program": "P",
+       "name": ""
+      }
+     ],
+     "programs": [
+      {
+       "name": "P",
+       "core_courses": [
+        "90-703",
+        "90-702",
+        "90-704",
+        "90-701",
+        "90-706",
+        "94-700",
+        "94-701",
+        "94-702"
+       ],
+       "core_unit_target": 0,
+       "elective_units": 0,
+       "advisor_emails": "",
+       "director_emails": ""
+      }
+     ],
+     "exemptions": {
+      "s2": [
+       "90-704"
+      ],
+      "s4": [
+       "90-701"
+      ],
+      "s5": [
+       "90-703"
+      ],
+      "s7": [
+       "90-704"
+      ]
+     },
+     "placements": {
+      "s0": {
+       "g1": "ANY"
+      },
+      "s1": {
+       "g0": "ANY",
+       "g1": "ANY",
+       "g2": "90-706"
+      },
+      "s2": {
+       "g0": "90-706",
+       "course_90-704": "EXEMPT"
+      },
+      "s3": {
+       "g0": "90-706",
+       "g1": "ANY",
+       "g2": "90-704"
+      },
+      "s4": {
+       "g0": "ANY",
+       "g1": "ANY",
+       "g3": "ANY",
+       "course_90-701": "EXEMPT"
+      },
+      "s5": {
+       "g0": "ANY",
+       "g1": "ANY",
+       "g2": "EXEMPT",
+       "g3": "ANY",
+       "course_90-703": "EXEMPT"
+      },
+      "s6": {
+       "g1": "ANY",
+       "g2": "ANY",
+       "g3": "ANY"
+      },
+      "s7": {
+       "g2": "90-706",
+       "g3": "ANY",
+       "course_90-704": "EXEMPT"
+      }
+     },
+     "placement_groups": [
+      {
+       "id": "g0",
+       "courses": [
+        "90-706",
+        "90-702"
+       ],
+       "programs": [
+        "P"
+       ]
+      },
+      {
+       "id": "g1",
+       "courses": [
+        "90-702",
+        "90-704",
+        "90-706"
+       ],
+       "programs": [
+        "P"
+       ]
+      },
+      {
+       "id": "g2",
+       "courses": [
+        "90-706",
+        "90-704"
+       ],
+       "programs": []
+      },
+      {
+       "id": "g3",
+       "courses": [
+        "90-704",
+        "90-706",
+        "90-703"
+       ],
+       "programs": []
+      }
+     ],
+     "exempt_rules": {
+      "P|90-706;90-702": "whole",
+      "P|90-702;90-704;90-706": "first_only",
+      "P|90-706;90-704": "whole",
+      "P|90-704;90-706;90-703": "first_only"
+     }
+    },
+    "locks": "keep",
+    "settings": {
+     "place_tba": true
+    },
+    "programs": [],
+    "assignments": [
+     [
+      "s3",
+      "94-701",
+      "94-701 A",
+      false
+     ],
+     [
+      "s6",
+      "94-702",
+      "94-702 B",
+      true
+     ]
+    ],
+    "unplaced": []
+   },
+   "assignments": [
+    [
+     "s0",
+     "90-704",
+     "90-704 A",
+     false
+    ],
+    [
+     "s0",
+     "94-700",
+     "94-700 A",
+     false
+    ],
+    [
+     "s1",
+     "94-702",
+     "94-702 B",
+     false
+    ],
+    [
+     "s2",
+     "94-700",
+     "94-700 B",
+     false
+    ],
+    [
+     "s2",
+     "94-702",
+     "94-702 A",
+     false
+    ],
+    [
+     "s3",
+     "90-701",
+     "90-701 A",
+     false
+    ],
+    [
+     "s4",
+     "90-706",
+     "90-706 B",
+     false
+    ],
+    [
+     "s5",
+     "90-706",
+     "90-706 B",
+     false
+    ],
+    [
+     "s5",
+     "94-700",
+     "94-700 A",
+     false
+    ],
+    [
+     "s6",
+     "94-701",
+     "94-701 A",
+     false
+    ],
+    [
+     "s6",
+     "94-702",
+     "94-702 B",
+     true
+    ],
+    [
+     "s7",
+     "90-706",
+     "90-706 A",
+     false
+    ],
+    [
+     "s7",
+     "94-701",
+     "94-701 A",
+     false
+    ]
+   ],
+   "unplaced": [
+    [
+     "s2",
+     "94-701",
+     "no seat: every section of 94-701 is full \u2014 A full (2 / 2), blocked by 94-702 A"
+    ],
+    [
+     "s4",
+     "94-701",
+     "no seat: every section of 94-701 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s0",
+     "94-701",
+     "no seat: every section of 94-701 is full \u2014 A full (2 / 2), blocked by 94-700 A"
+    ],
+    [
+     "s3",
+     "94-701",
+     "no seat: every section of 94-701 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s1",
+     "94-701",
+     "no seat: every section of 94-701 is full \u2014 A full (2 / 2)"
+    ],
+    [
+     "s5",
+     "94-701",
+     "no seat: every section of 94-701 is full \u2014 A full (2 / 2), blocked by 94-700 A"
+    ],
+    [
+     "s6",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2), blocked by 94-702 B (locked)"
+    ],
+    [
+     "s7",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2), blocked by 90-706 A (an 'either' pick; 90-703 doesn't fit either)"
+    ],
+    [
+     "s1",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2), blocked by 94-702 B"
+    ],
+    [
+     "s0",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2), blocked by 90-704 A"
+    ],
+    [
+     "s5",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2), blocked by 90-706 B (an 'either' pick; 90-704 doesn't fit either)"
+    ],
+    [
+     "s2",
+     "90-701",
+     "no seat: every section of 90-701 is full \u2014 A full (2 / 2), blocked by 94-700 B"
+    ],
+    [
+     "s3",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (1 / 1), blocked by 90-701 A"
+    ],
+    [
+     "s1",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (1 / 1), blocked by 94-702 B"
+    ],
+    [
+     "s5",
+     "90-702",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 90-706 B (an 'either' pick; 90-704 doesn't fit either); the alternatives (90-706) don't fit either"
+    ],
+    [
+     "s7",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2), blocked by 94-701 A; B full (1 / 1), blocked by 90-706 A (an 'either' pick; 90-703 doesn't fit either)"
+    ],
+    [
+     "s6",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2), blocked by 94-701 A; B full (1 / 1), blocked by 94-702 B (locked)"
+    ],
+    [
+     "s3",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2); B full (1 / 1), blocked by 90-701 A"
+    ],
+    [
+     "s4",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2); B full (1 / 1), blocked by 90-706 B"
+    ],
+    [
+     "s1",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (2 / 2); B full (1 / 1), blocked by 94-702 B"
+    ],
+    [
+     "s5",
+     "94-702",
+     "no seat: every section of 94-702 is full \u2014 A full (3 / 3), blocked by 94-700 A; B full (2 / 2), blocked by 90-706 B (an 'either' pick; 90-704 doesn't fit either)"
+    ],
+    [
+     "s0",
+     "94-702",
+     "no seat: every section of 94-702 is full \u2014 A full (3 / 3), blocked by 94-700 A; B full (2 / 2), blocked by 90-704 A"
+    ],
+    [
+     "s7",
+     "94-702",
+     "no seat: every section of 94-702 is full \u2014 A full (3 / 3), blocked by 94-701 A; B full (2 / 2), blocked by 90-706 A (an 'either' pick; 90-703 doesn't fit either)"
+    ],
+    [
+     "s3",
+     "94-702",
+     "no seat: every section of 94-702 is full \u2014 A full (3 / 3); B full (2 / 2), blocked by 90-701 A"
+    ],
+    [
+     "s4",
+     "94-702",
+     "no seat: every section of 94-702 is full \u2014 A full (3 / 3); B full (2 / 2), blocked by 90-706 B"
+    ],
+    [
+     "s3",
+     "90-706",
+     "no seat: every section of 90-706 is full \u2014 A full (40 / 40), blocked by 90-701 A; B full (2 / 2), blocked by 90-701 A"
+    ],
+    [
+     "s0",
+     "90-706",
+     "no seat: every section of 90-706 is full \u2014 A full (40 / 40), blocked by 90-704 A; B full (2 / 2), blocked by 90-704 A"
+    ],
+    [
+     "s6",
+     "90-706",
+     "no seat: every section of 90-706 is full \u2014 A full (40 / 40), blocked by 94-702 B (locked); B full (2 / 2), blocked by 94-702 B (locked)"
+    ],
+    [
+     "s2",
+     "90-706",
+     "no seat: every section of 90-706 is full \u2014 A full (40 / 40), blocked by 94-700 B; B full (2 / 2), blocked by 94-700 B"
+    ],
+    [
+     "s1",
+     "90-706",
+     "no seat: every section of 90-706 is full \u2014 A full (40 / 40), blocked by 94-702 B; B full (2 / 2), blocked by 94-702 B"
+    ],
+    [
+     "s1",
+     "90-702",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 94-702 B"
+    ],
+    [
+     "s2",
+     "90-702",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 94-700 B"
+    ],
+    [
+     "s2",
+     "90-703",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 94-702 A"
+    ],
+    [
+     "s3",
+     "90-702",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 90-701 A"
+    ],
+    [
+     "s6",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (1 / 1), blocked by 94-702 B (locked)"
+    ],
+    [
+     "s6",
+     "90-702",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 94-702 B (locked)"
+    ],
+    [
+     "s6",
+     "90-703",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 94-701 A"
+    ]
+   ]
+  },
+  {
+   "source": "mine seed 4198: 90-704 A held a seat for nobody; s4 no longer holds two courses of one cell",
+   "body": {
+    "op": "schedule",
+    "dataset": {
+     "v": 1,
+     "sections": [
+      {
+       "course": "90-707",
+       "section": "A",
+       "title": "90-707",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 3,
+       "enrolled": 0
+      },
+      {
+       "course": "90-706",
+       "section": "A",
+       "title": "90-706",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-706",
+       "section": "B",
+       "title": "90-706",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 3,
+       "enrolled": 0
+      },
+      {
+       "course": "90-704",
+       "section": "A",
+       "title": "90-704",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "90-704",
+       "section": "B",
+       "title": "90-704",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-704",
+       "section": "C",
+       "title": "90-704",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 1
+      },
+      {
+       "course": "90-705",
+       "section": "A",
+       "title": "90-705",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-702",
+       "section": "A",
+       "title": "90-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "M",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 3,
+       "enrolled": 0
+      },
+      {
+       "course": "90-702",
+       "section": "B",
+       "title": "90-702",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 1
+      },
+      {
+       "course": "90-703",
+       "section": "A",
+       "title": "90-703",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 40,
+       "enrolled": 0,
+       "room": "R2",
+       "room_capacity": 3
+      },
+      {
+       "course": "90-703",
+       "section": "B",
+       "title": "90-703",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "90-703",
+       "section": "C",
+       "title": "90-703",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "TR",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-700",
+       "section": "A",
+       "title": "94-700",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 3,
+       "enrolled": 0
+      },
+      {
+       "course": "94-700",
+       "section": "B",
+       "title": "94-700",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-701",
+       "section": "A",
+       "title": "94-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 1,
+       "enrolled": 0
+      },
+      {
+       "course": "94-701",
+       "section": "B",
+       "title": "94-701",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "W",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-702",
+       "section": "A",
+       "title": "94-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 540,
+         "end": 620
+        }
+       ],
+       "capacity": 3,
+       "enrolled": 0
+      },
+      {
+       "course": "94-702",
+       "section": "B",
+       "title": "94-702",
+       "units": 12,
+       "mini": "1",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      },
+      {
+       "course": "94-702",
+       "section": "C",
+       "title": "94-702",
+       "units": 12,
+       "mini": "F",
+       "meetings": [
+        {
+         "days": "MW",
+         "start": 480,
+         "end": 560
+        }
+       ],
+       "capacity": 2,
+       "enrolled": 0
+      }
+     ],
+     "students": [
+      {
+       "andrew_id": "s0",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s1",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s2",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s3",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s4",
+       "program": "P",
+       "name": ""
+      },
+      {
+       "andrew_id": "s5",
+       "program": "P",
+       "name": ""
+      }
+     ],
+     "programs": [
+      {
+       "name": "P",
+       "core_courses": [
+        "90-707",
+        "90-706",
+        "90-704",
+        "90-705",
+        "90-702",
+        "90-703",
+        "94-700"
+       ],
+       "core_unit_target": 0,
+       "elective_units": 0,
+       "advisor_emails": "",
+       "director_emails": ""
+      }
+     ],
+     "exemptions": {},
+     "placements": {
+      "s0": {
+       "g1": "90-706",
+       "g2": "ANY"
+      },
+      "s1": {
+       "g0": "ANY",
+       "g1": "90-707",
+       "g2": "90-702",
+       "g3": "ANY",
+       "g4": "ANY"
+      },
+      "s2": {
+       "g0": "ANY",
+       "g1": "ANY",
+       "g2": "ANY",
+       "g4": "ANY"
+      },
+      "s3": {
+       "g1": "ANY",
+       "g2": "90-702",
+       "g3": "ANY",
+       "g4": "ANY"
+      },
+      "s4": {
+       "g1": "ANY",
+       "g4": "90-704"
+      },
+      "s5": {
+       "g1": "EXEMPT",
+       "g2": "ANY",
+       "g3": "90-704",
+       "g4": "ANY"
+      }
+     },
+     "placement_groups": [
+      {
+       "id": "g0",
+       "courses": [
+        "90-704",
+        "90-707"
+       ],
+       "programs": []
+      },
+      {
+       "id": "g1",
+       "courses": [
+        "90-706",
+        "90-707",
+        "90-702"
+       ],
+       "programs": []
+      },
+      {
+       "id": "g2",
+       "courses": [
+        "90-703",
+        "90-704",
+        "90-702"
+       ],
+       "programs": []
+      },
+      {
+       "id": "g3",
+       "courses": [
+        "90-704",
+        "90-702",
+        "90-707"
+       ],
+       "programs": []
+      },
+      {
+       "id": "g4",
+       "courses": [
+        "90-704",
+        "90-705"
+       ],
+       "programs": []
+      }
+     ],
+     "exempt_rules": {
+      "P|90-704;90-707": "first_only",
+      "P|90-706;90-707;90-702": "first_only",
+      "P|90-703;90-704;90-702": "first_only",
+      "P|90-704;90-702;90-707": "whole",
+      "P|90-704;90-705": "whole"
+     }
+    },
+    "locks": "keep",
+    "settings": {
+     "place_tba": true
+    },
+    "programs": [],
+    "assignments": [
+     [
+      "s0",
+      "90-702",
+      "90-702 B",
+      false
+     ],
+     [
+      "s1",
+      "90-706",
+      "90-706 B",
+      true
+     ],
+     [
+      "s2",
+      "94-700",
+      "94-700 B",
+      true
+     ],
+     [
+      "s5",
+      "90-702",
+      "90-702 A",
+      false
+     ]
+    ],
+    "unplaced": []
+   },
+   "assignments": [
+    [
+     "s0",
+     "90-704",
+     "90-704 C",
+     false
+    ],
+    [
+     "s0",
+     "90-706",
+     "90-706 B",
+     false
+    ],
+    [
+     "s1",
+     "90-704",
+     "90-704 B",
+     false
+    ],
+    [
+     "s1",
+     "90-706",
+     "90-706 B",
+     true
+    ],
+    [
+     "s1",
+     "94-700",
+     "94-700 A",
+     false
+    ],
+    [
+     "s2",
+     "90-706",
+     "90-706 A",
+     false
+    ],
+    [
+     "s2",
+     "94-700",
+     "94-700 B",
+     true
+    ],
+    [
+     "s3",
+     "90-702",
+     "90-702 A",
+     false
+    ],
+    [
+     "s3",
+     "94-700",
+     "94-700 A",
+     false
+    ],
+    [
+     "s4",
+     "90-704",
+     "90-704 A",
+     false
+    ],
+    [
+     "s4",
+     "90-706",
+     "90-706 B",
+     false
+    ],
+    [
+     "s5",
+     "90-704",
+     "90-704 B",
+     false
+    ],
+    [
+     "s5",
+     "94-700",
+     "94-700 A",
+     false
+    ]
+   ],
+   "unplaced": [
+    [
+     "s1",
+     "90-707",
+     "already has an alternative: 90-706 B, an alternative to 90-707 in the files, is already placed (locked), so 90-707 was not added: a student takes one of them."
+    ],
+    [
+     "s1",
+     "90-702",
+     "already has an alternative: 90-706 B, an alternative to 90-702 in the files, is already placed (locked), so 90-702 was not added: a student takes one of them."
+    ],
+    [
+     "s2",
+     "90-705",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 94-700 B (locked); the alternatives (90-704) don't fit either"
+    ],
+    [
+     "s2",
+     "90-707",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 94-700 B (locked); the alternatives (90-704) don't fit either"
+    ],
+    [
+     "s0",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (3 / 3), blocked by 90-704 C; B full (1 / 1), blocked by 90-704 C"
+    ],
+    [
+     "s4",
+     "94-700",
+     "no seat: every section of 94-700 is full \u2014 A full (3 / 3), blocked by 90-704 A; B full (1 / 1), blocked by 90-704 A"
+    ],
+    [
+     "s3",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (1 / 1), blocked by 94-700 A, 90-702 A; B full (2 / 2), blocked by 90-702 A; C full (2 / 2), blocked by 94-700 A, 90-702 A"
+    ],
+    [
+     "s4",
+     "90-703",
+     "none of the 3 sections fit around this student's other courses \u2014 A blocked by 90-704 A; B blocked by 90-704 A; C blocked by 90-706 B (an 'either' pick; 90-702, 90-707 don't fit either)"
+    ],
+    [
+     "s2",
+     "90-703",
+     "none of the 3 sections fit around this student's other courses \u2014 A blocked by 94-700 B (locked); B blocked by 94-700 B (locked); C blocked by 90-706 A (an 'either' pick; 90-707, 90-702 don't fit either); the alternatives (90-704, 90-702) don't fit either"
+    ],
+    [
+     "s3",
+     "90-705",
+     "none of the 1 section fit around this student's other courses \u2014 A blocked by 94-700 A, 90-702 A"
+    ],
+    [
+     "s2",
+     "90-704",
+     "no seat: every section of 90-704 is full \u2014 A full (1 / 1), blocked by 94-700 B (locked); B full (2 / 2), blocked by 94-700 B (locked); C full (2 / 2), blocked by 94-700 B (locked)"
+    ]
+   ]
+  }
+ ]
+}

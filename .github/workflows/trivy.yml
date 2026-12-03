@@ -1,0 +1,68 @@
+# Aqua Trivy — filesystem vuln / misconfig / secret scan.
+# Complements CI (ci.yml). No image scan: this repo does not build a container in CI.
+#
+# Pins:
+#   actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+#   aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+#   Trivy binary version: v0.70.0 (action default for that release)
+# Local equivalent (GHCR):
+#   docker run --rm -v "$PWD:/src" -w /src ghcr.io/aquasecurity/trivy:0.70.0 \
+#     fs --scanners vuln,misconfig --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 .
+#   docker run --rm -v "$PWD:/src" -w /src ghcr.io/aquasecurity/trivy:0.70.0 \
+#     fs --scanners secret --exit-code 1 .
+name: Trivy
+
+# The same triggers as ci.yml: pull requests here, and every branch push inside Push review.
+on:
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: trivy-${{ github.workflow }}-${{ github.ref }}${{ github.workflow == 'Push review' && format('-{0}', github.sha) || '' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  trivy:
+    name: Filesystem scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # Lockfile / IaC / workflow misconfig + dependency CVEs (HIGH/CRITICAL only).
+      # ignore-unfixed: skip CVEs with no available fix to limit monorepo noise.
+      - name: Trivy vuln + misconfig
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,misconfig
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          format: table
+          version: v0.70.0
+          timeout: 10m
+          cache: true
+          skip-dirs: node_modules,.next,.venv,venv,data,output,real_data
+
+      # Any secret finding fails the job (no severity filter).
+      - name: Trivy secrets
+        if: ${{ !cancelled() }}
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: secret
+          exit-code: "1"
+          format: table
+          version: v0.70.0
+          timeout: 10m
+          cache: true
+          skip-setup-trivy: true
+          skip-dirs: node_modules,.next,.venv,venv,data,output,real_data

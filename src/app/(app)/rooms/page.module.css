@@ -1,0 +1,59 @@
+/* /rooms page-local layout (round 9). Tokens and components live in globals.css / components.css. */
+
+.seats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.seats input {
+  width: 6.5em;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* round 11: the move control, a select of known rooms */
+.room select {
+  max-width: 14em;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.status {
+  margin: 0;
+  min-width: 5em;
+}
+
+.limits {
+  display: block;
+  white-space: nowrap;
+}
+
+/* round 11: "Add a room" under the capacities table, one line that wraps on a phone */
+.addRoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.addRoom input {
+  width: 9em;
+}
+
+/* round 11: the Sections view switch and search */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+/* round 11: one collapsible group per course in "All sections"; native <details>, as History's menus */
+.course summary {
+  cursor: pointer;
+  padding: 8px 16px;
+}

@@ -1,0 +1,10 @@
+# Local tools and tests. Not installed directly: npm run setup:py installs them, dependencies included, from the hashed
+# requirements-ci.txt compiled from this file (round 10: uv; CI does the same). Exact pins like requirements.in
+# (security T1.4). It includes requirements.in, not the compiled requirements.txt: that file carries hashes, and the
+# compile would then want a hash for every package, these tools included.
+-r requirements.in
+streamlit==1.66.1
+pillow==13.0.0
+altair==6.3.0
+pytest==9.1.1
+ruff==0.17.1

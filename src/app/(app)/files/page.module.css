@@ -1,0 +1,30 @@
+/* /files page-local layout. The rows and the Add-a-file form live with their components (FileRows, AddFileForm). */
+
+/* the Term filter and "Download everything" on one line above the year folders */
+.filters {
+  align-items: center;
+}
+
+.select {
+  width: auto;
+  min-width: 160px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.folder {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+}
+
+.folder summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.older {
+  margin-top: 8px;
+}

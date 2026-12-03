@@ -1,0 +1,15 @@
+# The Python API's runtime dependencies (api/engine.py), chosen by hand. Exact pins (security T1.4). This is the
+# input: Vercel installs requirements.txt, which is compiled from this file with every dependency pinned and hashed,
+# from the same resolution as CI's lock, so a deploy installs the versions CI tested and nothing newer. After changing
+# a pin here, regenerate requirements-ci.txt and then requirements.txt, in that order: npm run lock:py runs the uv
+# command in each one's header (src/lib/python-pins.test.mjs fails until the three files agree). Every dependency resolves the same on
+# Python 3.11-3.13 (CI's matrix; Vercel runs 3.13, .python-version) except numpy, which pandas picks per Python
+# (2.4.x on 3.11, 2.5.x on 3.12+).
+pandas==3.1.0
+openpyxl==3.1.5
+python-calamine==0.9.0    # fast Excel reads (scheduler/ingest.py); openpyxl stays for writing and as the fallback
+firebase-admin==7.7.0
+# Not imported by this code: google-api-core's dependency. Held at the patched release for GHSA-mf5v-w3w3-f6cg
+# (CVE-2026-126360: slow traceparent parsing, a denial of service). Drop this pin once google-api-core requires
+# >= 1.45.2.
+opentelemetry-api==1.45.2

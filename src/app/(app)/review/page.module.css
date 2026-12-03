@@ -1,0 +1,310 @@
+.layout {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---------- student list ---------- */
+.listHead {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.search {
+  position: relative;
+  display: block;
+}
+
+.search :global(.lucide) {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-2);
+}
+
+.search input {
+  padding-left: 30px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter {
+  padding: 1px 8px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper-3);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+  /* eases and presses like the shared .btn (components.css), with the same tokens */
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.filter:hover {
+  border-color: var(--ink);
+}
+
+.filter:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter {
+    transition: none;
+  }
+
+  .filter:active {
+    transform: none;
+  }
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--red);
+  background: var(--red-tint);
+  color: var(--red-deep);
+}
+
+.listPanel :global(.ruled) {
+  font-size: 12.5px;
+}
+
+.listPanel :global(.ruled) :is(th, td) {
+  padding: 5px 6px;
+}
+
+.listPanel :global(.ruled) :is(th, td):first-child {
+  padding-left: 10px;
+}
+
+/* the name gets the room (QA U09): the list column is 272px, so the other three columns stay tight */
+.studentCol {
+  min-width: 150px;
+  overflow-wrap: anywhere;
+}
+
+.flagCol {
+  white-space: nowrap;
+}
+
+.listFoot {
+  padding: 10px 14px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ---------- student card ---------- */
+.studentHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  color: var(--red);
+  font-size: 14px;
+}
+
+.aid {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.meets {
+  display: block;
+  white-space: nowrap;
+}
+
+.lockIcon {
+  vertical-align: -2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+tr.moving {
+  background: var(--red-tint) !important;
+}
+
+.studentFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.weekLegend {
+  margin-top: 10px;
+}
+
+/* ---------- history + versions ---------- */
+.events,
+.versions {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.events li {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.events li:first-child,
+.versions li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.versions {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.versions li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 0 10px 10px;
+  border-top: 1px solid var(--rule-soft);
+  border-left: 3px solid transparent;
+}
+
+.versions li[aria-current="true"] {
+  border-left-color: var(--red);
+}
+
+.versions li :global(.btn) {
+  margin-top: 4px;
+}
+
+/* ---------- move panel ---------- */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 0;
+}
+
+.option input {
+  margin-top: 4px;
+  accent-color: var(--red);
+}
+
+.currentOption {
+  cursor: default;
+  background: var(--paper-2);
+}
+
+.optGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: 4px 16px;
+  align-items: start;
+}
+
+.verdict {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.verdict :global(.lucide) {
+  margin-top: 2px;
+}
+
+.v_ok :global(.lucide) {
+  color: var(--success);
+}
+
+.v_warn :global(.lucide) {
+  color: var(--warning-ink);
+}
+
+.v_blocked {
+  color: var(--red-deep);
+}
+
+.moveFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  font-size: 13.5px;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--red);
+}
+
+@media (max-width: 1280px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .optGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* 2026-11-05: the real alternates a refused clash offers (MovePanel), one button each */
+.alternates {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

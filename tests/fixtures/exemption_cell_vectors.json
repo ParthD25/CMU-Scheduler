@@ -1,0 +1,845 @@
+{
+ "about": "Shared cases for the exemptions cell reader: scheduler/school_bundle.py read_exemption_cell and src/lib/exempt-cell.ts readCell must read each the same way. Each case is [cell text, the column's or tab's course (null: a tab named for no course), this term's either-or sets, the expected reading]. Synthetic text only.",
+ "cases": [
+  [
+   "Exempt",
+   "90-711",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "EXEMPT",
+   "90-711",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   " Exempted ",
+   "90-711",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "Waived",
+   "90-812",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-812",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "Waiver",
+   "90-812",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-812",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "Exempt.",
+   "90-711",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "Exempt - passed exam",
+   "90-711",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "Waived by advisor",
+   "90-711",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "exempt from 90711",
+   "90-711",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "90-711",
+    "why": ""
+   }
+  ],
+  [
+   "Exempt (90-711)",
+   "90-711",
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "90-711",
+    "why": ""
+   }
+  ],
+  [
+   "exempt from 90-707",
+   "90-711",
+   [
+    [
+     "90-707",
+     "90-711",
+     "90-777"
+    ]
+   ],
+   {
+    "kind": "exempt",
+    "course": "90-707",
+    "section": "",
+    "named": "90-707",
+    "why": ""
+   }
+  ],
+  [
+   "exempt from 90-707",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-707",
+    "why": "other_course"
+   }
+  ],
+  [
+   "exempt from 90711",
+   null,
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "90-711",
+    "why": ""
+   }
+  ],
+  [
+   "Exempt",
+   null,
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "no_course"
+   }
+  ],
+  [
+   "Exempted from 90707, take 90711",
+   "90-711",
+   [
+    [
+     "90-707",
+     "90-711",
+     "90-777"
+    ]
+   ],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-707, 90-711",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt 90707 90777",
+   "90-711",
+   [
+    [
+     "90-707",
+     "90-711",
+     "90-777"
+    ]
+   ],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-707, 90-777",
+    "why": "two_courses"
+   }
+  ],
+  [
+   "90707 or 90777",
+   "90-711",
+   [
+    [
+     "90-707",
+     "90-711",
+     "90-777"
+    ]
+   ],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-707, 90-777",
+    "why": "two_courses"
+   }
+  ],
+  [
+   "see note",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "pending",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt pending exam",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "not exempt",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt?",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "question"
+   }
+  ],
+  [
+   "90711?",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "question"
+   }
+  ],
+  [
+   "EXEMPT A",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "section_like"
+   }
+  ],
+  [
+   "Exempt C1",
+   "95-703",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "section_like"
+   }
+  ],
+  [
+   "Exemption",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waive",
+   "90-812",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "90711",
+   "90-711",
+   [],
+   {
+    "kind": "placement",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "90-711",
+   "90-711",
+   [],
+   {
+    "kind": "placement",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "90711 A",
+   "90-711",
+   [],
+   {
+    "kind": "placement",
+    "course": "90-711",
+    "section": "A",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "95-703 C1",
+   "95-813",
+   [],
+   {
+    "kind": "placement",
+    "course": "95-703",
+    "section": "C1",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "90711 a",
+   null,
+   [],
+   {
+    "kind": "placement",
+    "course": "90-711",
+    "section": "A",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "90711 placed by exam",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-711",
+    "why": "words"
+   }
+  ],
+  [
+   "94700 C1 or B1",
+   "94-700",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "94-700",
+    "why": "words"
+   }
+  ],
+  [
+   "95703 A or B",
+   "95-703",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "95-703",
+    "why": "words"
+   }
+  ],
+  [
+   "",
+   "90-711",
+   [],
+   {
+    "kind": "blank",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "   ",
+   "90-711",
+   [],
+   {
+    "kind": "blank",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "Exempt from 90–711",
+   "90-710",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-711",
+    "why": "other_course"
+   }
+  ],
+  [
+   "Exempt from 90−711",
+   "90-710",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-711",
+    "why": "other_course"
+   }
+  ],
+  [
+   "Exempt from 90–711",
+   null,
+   [],
+   {
+    "kind": "exempt",
+    "course": "90-711",
+    "section": "",
+    "named": "90-711",
+    "why": ""
+   }
+  ],
+  [
+   "90–711",
+   "90-711",
+   [],
+   {
+    "kind": "placement",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "90‑711 A",
+   "90-711",
+   [],
+   {
+    "kind": "placement",
+    "course": "90-711",
+    "section": "A",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "９０７１１",
+   "90-711",
+   [],
+   {
+    "kind": "placement",
+    "course": "90-711",
+    "section": "",
+    "named": "",
+    "why": ""
+   }
+  ],
+  [
+   "Exempt from ９０-７１１",
+   "90-710",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-711",
+    "why": "other_course"
+   }
+  ],
+  [
+   "Waiver denied",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver requested for 90-711",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-711",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver revoked",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver application awaiting approval",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt - declined",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver refused",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver cancelled",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver canceled",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exemption rescinded",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver reversed",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt (void)",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver voided",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver lapsed",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver submitted for 90-711",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "90-711",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt - under review",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waiver in progress",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt, approval outstanding",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt\u00ad",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt p\u00adending",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt\u200b",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt pend\u200bing",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "\ufeffExempt",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Exempt p\u0435nding",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ],
+  [
+   "Waived - refusé",
+   "90-711",
+   [],
+   {
+    "kind": "unreadable",
+    "course": "",
+    "section": "",
+    "named": "",
+    "why": "words"
+   }
+  ]
+ ]
+}

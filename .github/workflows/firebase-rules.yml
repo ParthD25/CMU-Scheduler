@@ -1,0 +1,150 @@
+# Keep the live Firestore rules and indexes in step with main (firebase.json maps
+# firestore.rules and firestore.indexes.json). Until GCP_SA_KEY is set, deploy and
+# the drift check skip with a notice rather than failing. GitHub Actions is currently
+# blocked by account billing; this workflow is the release path once that is lifted.
+#
+# Pins:
+#   actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+#   actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
+#   google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093  # v3.0.0
+#   firebase-tools 15.33.0 (same pin as package.json's test:rules)
+#
+# Secret: GCP_SA_KEY (raw service-account JSON). FIREBASE_SERVICE_ACCOUNT is accepted
+# as a fallback name, but it must not be Vercel's app key (that account has no
+# rules-deploy role, D6). Roles and the manual CLI: docs/DEPLOYMENT.md.
+name: Firestore rules
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - firestore.rules
+      - firestore.indexes.json
+      - firebase.json
+      - .firebaserc
+      - .github/workflows/firebase-rules.yml
+  pull_request:
+    paths:
+      - firestore.rules
+      - firestore.indexes.json
+      - firebase.json
+      - .firebaserc
+      - .github/workflows/firebase-rules.yml
+  schedule:
+    # Weekly Monday 12:17 UTC: compare the released rules with the file on main.
+    - cron: "17 12 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FIREBASE_TOOLS: "15.33.0"
+  HAS_SA: ${{ secrets.GCP_SA_KEY != '' || secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+
+jobs:
+  test:
+    # Emulator tests (and a compile of firestore.rules). PRs, pushes, and a manual
+    # run; not the weekly drift check.
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --omit=dev
+      - name: Firestore config parses
+        run: |
+          node --input-type=module -e "
+            import { readFileSync } from 'node:fs';
+            const rc = JSON.parse(readFileSync('.firebaserc', 'utf8'));
+            const fb = JSON.parse(readFileSync('firebase.json', 'utf8'));
+            JSON.parse(readFileSync('firestore.indexes.json', 'utf8'));
+            if (rc.projects?.default !== 'cmu-scheduler') throw new Error('unexpected default project in .firebaserc');
+            if (fb.firestore?.rules !== 'firestore.rules') throw new Error('firebase.json firestore.rules path');
+            if (fb.firestore?.indexes !== 'firestore.indexes.json') throw new Error('firebase.json firestore.indexes path');
+            const rules = readFileSync('firestore.rules', 'utf8');
+            if (!rules.includes(\"rules_version = '2';\")) throw new Error('firestore.rules missing rules_version');
+          "
+      # The Firestore emulator compiles firestore.rules as it starts; a syntax error
+      # fails this step before any test runs. Java 21: same as ci.yml (the Ubuntu
+      # runner image ships it next to the default JDK).
+      - name: Firestore rules tests
+        run: |
+          if [ -n "${JAVA_HOME_21_X64:-}" ]; then export JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH"; fi
+          npm run test:rules
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Skip deploy (no service-account secret)
+        if: env.HAS_SA != 'true'
+        run: |
+          echo "::notice::GCP_SA_KEY is not set (FIREBASE_SERVICE_ACCOUNT fallback is also empty). Skipping Firestore deploy. See docs/DEPLOYMENT.md."
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: env.HAS_SA == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: env.HAS_SA == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        if: env.HAS_SA == 'true'
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY || secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Deploy Firestore rules and indexes
+        if: env.HAS_SA == 'true'
+        run: |
+          PROJECT_ID=$(node -p "JSON.parse(require('fs').readFileSync('.firebaserc','utf8')).projects.default")
+          npx -y firebase-tools@${FIREBASE_TOOLS} deploy --only firestore:rules,firestore:indexes --project "$PROJECT_ID" --non-interactive
+
+  drift:
+    # Read-only compare of the released rules with firestore.rules (security T1.6).
+    # Weekly: independent of test/deploy (those jobs are skipped on schedule).
+    # Push to main / Run workflow on main: after a successful deploy, so the first
+    # run cannot report drift against still-old Console rules, and a deploy is
+    # verified. always() is required so a skipped test/deploy on the weekly run
+    # does not skip this job.
+    needs: [test, deploy]
+    if: always() && !cancelled() && (github.event_name == 'schedule' || (github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.test.result == 'success' && needs.deploy.result == 'success'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Skip drift check (no service-account secret)
+        if: env.HAS_SA != 'true'
+        run: |
+          echo "::notice::GCP_SA_KEY is not set (FIREBASE_SERVICE_ACCOUNT fallback is also empty). Skipping the Firestore rules drift check. See docs/DEPLOYMENT.md."
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        if: env.HAS_SA == 'true'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: env.HAS_SA == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --omit=dev
+        if: env.HAS_SA == 'true'
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        if: env.HAS_SA == 'true'
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY || secrets.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Compare released rules with the repo
+        if: env.HAS_SA == 'true'
+        run: |
+          PROJECT_ID=$(node -p "JSON.parse(require('fs').readFileSync('.firebaserc','utf8')).projects.default")
+          node scripts/verify/rules_drift.mjs --project "$PROJECT_ID"

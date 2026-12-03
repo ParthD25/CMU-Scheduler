@@ -1,0 +1,59 @@
+/* Records › Logs: the area and resolved filters, the same look as the Students page's filter buttons. */
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter {
+  padding: 1px 8px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper-3);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+  /* eases and presses like the shared .btn (components.css), with the same tokens */
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.filter:hover {
+  border-color: var(--ink);
+}
+
+.filter:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter {
+    transition: none;
+  }
+
+  .filter:active {
+    transform: none;
+  }
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--red);
+  background: var(--red-tint);
+  color: var(--red-deep);
+}
+
+.more {
+  padding: 8px 16px;
+}

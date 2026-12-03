@@ -1,0 +1,135 @@
+/* /exports page-local layout. Tokens and components live in globals.css / components.css. */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* the re-import panel alone (a term with files but no run) */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 40px 28px;
+  border: 1px solid var(--rule);
+}
+
+/* S3 rosters: section list | selected roster */
+.roster {
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.roster > div:first-child {
+  border: 1px solid var(--rule);
+}
+
+.roster > div:first-child > p {
+  padding: 6px 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.rosterHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.secKey {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.numeral {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.emails {
+  font-size: 12.5px;
+  overflow-wrap: break-word;
+}
+
+.foot {
+  padding: 12px 20px 14px;
+}
+
+/* pre-flight footer */
+.final {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+}
+
+.wide {
+  width: 100%;
+}
+
+/* re-import step rows */
+
+
+/* step 1's download buttons: their own row under the text, so the text keeps the full width */
+
+
+
+
+
+@media (max-width: 1180px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .roster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+/* "Mark as sent" (ghost, sm): pull its text flush with the chip edge above (10px padding + 1px border) */
+.sent > button {
+  margin-inline-start: -11px;
+}
+
+/* ---------- the message to paste (ProgramMessage.tsx) ---------- */
+.messageForm {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 48rem;
+}
+.messageForm input,
+.messageForm textarea,
+.recipients {
+  font: inherit;
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.recipients {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  min-width: 14rem;
+}

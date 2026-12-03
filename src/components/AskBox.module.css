@@ -1,0 +1,155 @@
+/* Ask's chat (src/components/AskBox.tsx): the conversation, the plan card and the composer. */
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* In the drawer (bare): the conversation scrolls on its own and the composer stays below it, never over it. */
+.boxBare {
+  flex: 1;
+  min-height: 0;
+}
+
+.boxBare .log {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.boxBare .composer {
+  position: static;
+  padding-top: 0;
+}
+
+.you {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.youText {
+  max-width: 85%;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.answer {
+  white-space: pre-wrap;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+/* The card grows with its rows (round 8, QA A12): the conversation scrolls as one, never a box inside a box. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* "from the schedule" / "from the model, checked against the schedule" under an answer (round 8, QA A7). */
+.source {
+  margin: -4px 0 0 2px;
+}
+
+/* The rows an undo left as they were, under the undo's own turn. */
+.left {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* A typed "undo": the Undo button under Ask's answer (2026-10-31). */
+.undoOffer {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+
+.row,
+.rowRed {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.rowRed {
+  border-left: 3px solid var(--red);
+  padding-left: 8px;
+  background: var(--red-tint);
+}
+
+.rowLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.rowLabel input {
+  margin-top: 3px;
+}
+
+.rowMain {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.rowNote {
+  margin: 2px 0 0 24px;
+}
+
+.skipped ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.actions {
+  align-items: center;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  position: sticky;
+  bottom: 0;
+  padding-top: 4px;
+  background: var(--paper-3);
+}
+
+.composer textarea {
+  flex: 1;
+  resize: vertical;
+}

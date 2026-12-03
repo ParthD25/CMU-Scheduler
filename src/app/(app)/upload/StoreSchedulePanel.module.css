@@ -1,0 +1,136 @@
+/* Upload › Store this year's schedule. Tokens and primitives: globals.css + components.css. */
+
+.details {
+  margin-top: 4px;
+}
+
+.details > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+
+.details > summary:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.details[open] > summary {
+  margin-bottom: 8px;
+}
+
+.steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 6px;
+  max-width: 40rem;
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+.steps strong {
+  color: var(--ink);
+}
+
+.review {
+  display: grid;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+.group > summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.list {
+  margin: 6px 0 0;
+  padding-left: 1.2rem;
+  max-height: 220px;
+  overflow: auto;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.store {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+}
+
+/* Or use a schedule sheet: the file button, the column pick of a long table. */
+
+.sheet {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+}
+
+.sheet > summary {
+  cursor: pointer;
+  padding: 4px 0;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.sheet > summary:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.sheet[open] > summary {
+  margin-bottom: 8px;
+}
+
+.fileBtn {
+  position: relative;
+}
+
+.fileBtn input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.fileBtn:focus-within {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.picks {
+  display: grid;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.pickRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 720px) {
+  .pickRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,113 @@
+rules_version = '2';
+
+// ===============================================================
+// Data model: docs/API_CONTRACT.md §4 (terms/{t} with datasets, runs/{r}/versions,
+// audit, audit_client and change_requests; access (staff and advisor rows), access_log,
+// audit_signin, purges; workspaces/{id}/members and users/{email} for private
+// invite-by-email workspaces; error_log and, 2026-11-09, failure_log, the owner's Logs).
+// ===============================================================
+//
+// ===============================================================
+// Access model
+// ===============================================================
+//
+// These documents contain student identifiers (Andrew IDs), so browsers never
+// read or write them. All access goes through the app's server code (Next.js API
+// routes and the Python function in api/), which uses the Firebase Admin SDK after
+// verifying the user's Google sign-in and role (the App owner record system/owner,
+// or an access/{email} doc). The Admin SDK bypasses these rules, so the rules deny
+// everything except ONE document per person: their own access row (and, for the
+// App owner, the owner record).
+//
+// The exception (round 4b): a signed-in user with a verified email may `get` the
+// access/{email} doc whose id is their own address (doc ids are the lower-cased
+// exact address), so an open tab can listen to it and lock the moment the row is
+// deleted or its role or end date changes (src/lib/access-watch.ts). It holds the
+// role, an advisor's programs, terms, end date and note, and addedBy/updatedBy:
+// all of it is already shown to that person by /api/me except addedBy/updatedBy.
+// No list or query (so no other row can be found), no writes, and no other path.
+//
+// Advisors (brief 4: access/{email} with role "advisor", scoped to programs and
+// terms until an end date) read nothing else either: the server filters every
+// answer to their programs (src/lib/advisor-store.ts) and these rules keep denying
+// direct reads, so another program's students can never be read around the server.
+//
+// The second exception (round 5, live collaboration): term_live/{termId}, a change
+// counter written by the server in the same transaction as each change
+// (src/lib/store.ts liveBump). It holds counters, a time, the head run and version
+// ids (random) and program codes, never an email, Andrew ID, name, section or
+// reason. Any ACTIVE user may get it (the App owner, an active staff row, or an
+// advisor row whose end date is ahead); an open tab listens to it and refetches
+// through the server (src/lib/live-watch.ts). The rule doesn't check that the term
+// is in the person's workspace or grant (that needs the membership and newest-term
+// resolution, which rules can't do): someone who somehow knows another term's random
+// id learns only "it changed at time T" (round 5 R5-3). Each listener attach costs
+// up to two extra reads (the owner doc and the access row get() below); the emulator
+// resolves both on every attach and again on every change it delivers, the owner's
+// included (tests/firestore-rules.test.mjs measures it). A missing owner doc or a
+// missing access row is an error on its side of the `||`, never a lock-out for the
+// other side.
+//
+// The third exception (round 6, app ownership): system/owner, the one App owner
+// record (src/lib/owner.ts). Only the owner's own uid AND address may `get` it (a
+// token without an email, or the owner's uid with another address, never matches),
+// and it holds only what the owner already knows about themselves (their address,
+// uid, Google sub, since when, a pending transfer's time and recipient). The owner's
+// open tab listens to it: once a transfer completes the uid no longer matches, the
+// SDK delivers permission-denied to the listener's error callback (within tens of
+// milliseconds on the emulator), the listener ends, and the tab's lite check locks
+// it (§2.4). No list, no writes. No address is hard-coded in these rules any more
+// (round 6 §2.1).
+//
+// Everything else stays denied: system/owner_transfer, system/bootstrap,
+// system/audit_head, system/audit_verify, app_settings/*, the hidden
+// tamper-evident log audit_chain/* (round 6 §3), error_log/* (round 10) and
+// failure_log/* (2026-11-09: the owner's Logs, read through GET /api/owner/logs only; it
+// holds staff addresses) are server-only; nobody, the owner included, can get, list,
+// create, update or delete them from a browser.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verifiedEmail() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    // roles.isEduEmail: staff and advisor rows count only for a .edu address.
+    function isEdu(email) {
+      return email.matches('^[^@]+@([^@]+[.])?edu$');
+    }
+    // roles.roleFor on the row: a staff role, or an advisor whose end date is still
+    // ahead (expiresAt is a Timestamp; a missing or malformed one never counts).
+    function activeRow(email) {
+      let row = get(/databases/$(database)/documents/access/$(email)).data;
+      return isEdu(email)
+        && (row.role in ['superadmin', 'admin', 'editor', 'viewer']
+          || (row.role == 'advisor' && row.expiresAt is timestamp && row.expiresAt > request.time));
+    }
+
+    // The App owner (round 6): the owner has no access row. The uid AND the address must match the owner doc, as the
+    // server checks them (src/lib/owner.ts tokenMatchesOwner also checks the Google sub). A token without an email
+    // claim never matches: `.lower()` on a missing field is an error, and an error denies.
+    function isOwner() {
+      let owner = get(/databases/$(database)/documents/system/owner).data;
+      return owner.uid == request.auth.uid && owner.email == request.auth.token.email.lower();
+    }
+
+    match /access/{email} {
+      allow get: if verifiedEmail() && request.auth.token.email.lower() == email;
+    }
+    match /system/owner {
+      allow get: if verifiedEmail()
+        && resource.data.uid == request.auth.uid
+        && resource.data.email == request.auth.token.email.lower();
+    }
+    match /term_live/{termId} {
+      allow get: if verifiedEmail()
+        && (isOwner() || activeRow(request.auth.token.email.lower()));
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

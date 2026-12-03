@@ -1,0 +1,59 @@
+# --- Student data never goes in git (FERPA) ---
+data/
+output/
+real_data/
+*.db
+*.sqlite
+*.xlsx
+*.xls
+*.xlsm
+!templates/*.xlsx
+# Only header-only templates are committed:
+*.csv
+!templates/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.venv
+venv/
+*.egg-info/
+
+# Editors / OS
+.DS_Store
+.vscode/
+.idea/
+.streamlit/secrets.toml
+
+# Node / Next.js / Vercel
+node_modules/
+node_modules
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+.env
+.env*.local
+
+# Credentials: never commit service-account keys (set them as Vercel env vars instead)
+*adminsdk*.json
+*service-account*.json
+*serviceAccount*.json
+credentials*.json
+
+# Firebase emulator logs (npm run dev:local)
+*-debug.log
+
+# Local only
+.cursor/
+IMG_1519.*
+*.HEIC
+
+# the live F26 Set B workbooks (synthetic data) that tests/test_live_setb.py pins the engine against (2026-11-05)
+!tests/fixtures/setb_f26/*.xlsx
+
+# Generated local Graphify indexes
+graphify-out/

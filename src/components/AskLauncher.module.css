@@ -1,0 +1,86 @@
+/* The Ask button in the page header and the panel docked on the right (src/components/AskLauncher.tsx). Round 9: no
+   floating button; the panel is a non-modal <dialog> under the header bar (AppShell's .main-bar, var(--main-bar-h)),
+   and on a wide screen the page makes room for it (components.css, .app.ask-open). */
+
+.headerButton {
+  gap: 6px;
+}
+
+/* A sheet on the right edge, from under the header bar to the bottom of the window. */
+.sheet {
+  position: fixed;
+  inset: var(--main-bar-h) 0 0 auto;
+  z-index: 40;
+  width: var(--ask-width);
+  max-width: 100vw;
+  height: calc(100vh - var(--main-bar-h));
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--rule-strong);
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.title {
+  margin: 2px 0 4px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 20px 20px;
+  overflow: hidden;
+}
+
+/* 2026-10-30 (round 11): the handle on the drawer's left edge that makes it wider or narrower (drag, or the keyboard).
+   Inside the sheet (fixed, so it anchors here), above the box, under the watermark (which takes no clicks). */
+.resize {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 6px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.resize:hover,
+.resize:focus-visible {
+  background: var(--rule-strong);
+  outline-offset: -2px;
+}
+
+/* A narrow screen: the drawer covers the page at up to 100vw; nothing to resize. */
+@media (max-width: 719px) {
+  .resize {
+    display: none;
+  }
+}
+
+@media print {
+  .headerButton,
+  .sheet {
+    display: none !important;
+  }
+}

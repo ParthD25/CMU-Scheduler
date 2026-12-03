@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Client SDK is denied. The app writes archives with the Admin SDK after a staff sign-in check.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

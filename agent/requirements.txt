@@ -1,0 +1,4 @@
+# The agent demo only (not the Vercel engine, which never calls a model). Exact pins, like requirements.in.
+-r ../requirements.in
+anthropic==2.3.0
+pytest==9.1.1   # the offline checks (same pin as requirements-dev.txt)

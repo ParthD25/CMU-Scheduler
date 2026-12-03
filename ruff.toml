@@ -1,0 +1,13 @@
+# Ruff, pinned in requirements-dev.txt and run by CI (.github/workflows/ci.yml). Round 2 (2026-10-31): the rule set is
+# written out, not left to Ruff's defaults, which change between releases (on these files 0.14.0 found 9 problems and
+# 0.17.3 237), so upgrading the pin never changes the rules by itself. These are Ruff's pre-0.17 defaults
+# (pyflakes plus pycodestyle's import, statement and syntax errors, E4/E7/E9), chosen because the code passes them;
+# 0.17 itself enables a much larger default set (232 findings here with no config). The code was never formatted by Ruff, so CI
+# runs `ruff check` only, not `ruff format --check` (it would rewrite 60 of 63 files).
+target-version = "py311"
+line-length = 120
+# docs/round2/work (2026-10-31): the round's archived scratch repros, kept as evidence, not part of the code
+extend-exclude = ["data", "output", "real_data", "docs/round2/work"]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]

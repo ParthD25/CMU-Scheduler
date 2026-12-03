@@ -1,0 +1,83 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inline select {
+  width: auto;
+  min-width: 120px;
+}
+
+.legend {
+  margin-left: auto;
+}
+
+@media print {
+  .noPrint {
+    display: none !important;
+  }
+}
+
+
+.calendarHint { padding: 12px 0; color: var(--muted); font-size: 14px; }
+.weekToolbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 4px 0 16px; }
+.weekToolbar span { font-size: 13px; color: var(--muted); }
+.weekScroll { max-height: 740px; overflow: auto; border: 1px solid #dadce0; border-radius: 10px; background: #fff; }
+.weekGrid { display: grid; grid-template-columns: 80px repeat(var(--week-days), minmax(var(--week-day-width), 1fr)); min-width: calc(80px + var(--week-days) * var(--week-day-width)); color: #202124; }
+.timeCorner, .weekDayName { position: sticky; top: 0; z-index: 3; background: #fff; border-bottom: 1px solid #dadce0; padding: 18px 10px; font-size: 14px; font-weight: 600; text-align: center; }
+.timeCorner { left: 0; z-index: 4; color: #70757a; font-weight: 400; }
+.hourRail { position: sticky; left: 0; z-index: 2; height: var(--week-height); background: #fff; }
+.hourRail span { position: absolute; right: 9px; font-size: 11px; color: #70757a; transform: translateY(-50%); }
+.weekDay { position: relative; height: var(--week-height); border-left: 1px solid #dadce0; background: repeating-linear-gradient(to bottom, #e8eaed 0px, #e8eaed 1px, transparent 1px, transparent calc(var(--week-hour) / 2)); }
+.classEvent { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; overflow: hidden; padding: 7px 6px; border: 1px solid #fff; border-left: 3px solid var(--event-edge); border-radius: 6px; background: var(--event-bg); color: var(--event-ink); text-align: left; cursor: pointer; font-family: inherit; font-size: 12px; line-height: 1.25; }
+.classEvent strong { font-size: 12px; font-weight: 650; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex-shrink: 0; }
+.classEvent span { font-size: 11px; }
+.classEvent:hover { filter: brightness(.96); box-shadow: 0 2px 8px #0002; z-index: 1; }
+.classEvent:focus-visible { outline: 3px solid #1a73e8; outline-offset: 1px; z-index: 2; }
+.eventDialog { margin: auto; width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; padding: 24px; border: 1px solid #dadce0; border-radius: 14px; background: #fff; color: #202124; box-shadow: 0 12px 48px #0003; }
+.eventDialog::backdrop { background: #20212466; }
+.eventDialogHead { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 22px; }
+.eventDialogHead h2 { font-size: 25px; margin-top: 8px; }
+.eventDetails { display: grid; grid-template-columns: 135px 1fr; gap: 16px 20px; font-size: 14px; }
+.eventDetails dt { color: #5f6368; }
+.eventDetails dd { margin: 0; }
+@media print { .weekScroll { max-height: none; overflow: visible; } }
+
+.fitWeek { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
+
+/* A bounded paper overview, independent of the scroll position and screen Fit week setting. */
+@page calendar { size: landscape; margin: 8mm; }
+@media print {
+  :global(body):has(.printCalendar) :global(.page-header) { display: none !important; }
+  :global(body):has(.printCalendar) :global(.content) { padding: 0 !important; }
+  .printCalendar { page: calendar; margin: 0 !important; border: none !important; break-inside: avoid; }
+  .printCalendar :global(.panel-body) { padding: 0 !important; }
+  .printCalendar :global(.panel-head) { padding: 0 0 3mm !important; }
+  .printCalendar :global(.panel-title) { font-size: 12pt; }
+  .weekToolbar, .eventDialog, .fitWeek { display: none !important; }
+  .calendarHint { font-size: 7pt; padding: 1mm 0; }
+  .paperStamp { display: block; font-size: 8pt; margin: 0 0 2mm; }
+  :global(body):has(.printCalendar) { background: white; }
+  .weekScroll { max-height: none; overflow: visible; border-radius: 0; }
+  .weekGrid { --week-height: 155mm !important; --week-hour: calc(155mm / var(--week-hours)) !important;
+    min-width: 0; width: 100%; grid-template-columns: 15mm repeat(var(--week-days), minmax(0, 1fr)); }
+  .timeCorner, .weekDayName { position: static; padding: 2mm 1mm; font-size: 9pt; }
+  .hourRail { position: relative; }
+  .hourRail span { font-size: 7pt; right: 1mm; }
+  .hourRail span:first-child { transform: none; }
+  .hourRail span:last-child { transform: translateY(-100%); }
+  .classEvent { padding: 1mm; gap: 0; border-left-width: 1mm; border-radius: 1mm; box-shadow: none; }
+  .classEvent strong { font-size: var(--print-event-font); line-height: 1.1; }
+  .classEvent span { font-size: calc(var(--print-event-font) - .5pt); line-height: 1.1; }
+}
+
+.paperStamp { display: none; }
+@media print { .paperStamp { display: block; } }

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  profile: assertive # same as the account's UI setting; the repo file overrides it
+  auto_review:
+    enabled: true
+    drafts: true # also review draft PRs
+  # 2026-11-02: archived audit scratch, benchmark records and test files are left out, so a large PR stays under
+  # CodeRabbit's 150-file limit and the review covers the shipped code (round 2's PR #127 was 532 files and skipped)
+  path_filters:
+    - "!docs/**"
+    - "!tests/**"
+    - "!src/**/*.test.mjs"
+    - "!.security-audit/**"

@@ -1,0 +1,748 @@
+{
+  "ua": [
+    [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+      {
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "Windows",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Edg/130.0.2849.56",
+      {
+        "browser": "Edge",
+        "browserVersion": "130",
+        "os": "Windows",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0",
+      {
+        "browser": "Firefox",
+        "browserVersion": "131",
+        "os": "Linux",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15",
+      {
+        "browser": "Safari",
+        "browserVersion": "18",
+        "os": "macOS",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36",
+      {
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "Android",
+        "deviceType": "mobile"
+      }
+    ],
+    [
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1",
+      {
+        "browser": "Safari",
+        "browserVersion": "17",
+        "os": "iOS",
+        "deviceType": "mobile"
+      }
+    ],
+    [
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/130.0.6723.37 Mobile/15E148 Safari/604.1",
+      {
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "iOS",
+        "deviceType": "mobile"
+      }
+    ],
+    [
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) FxiOS/131.0 Mobile/15E148 Safari/605.1.15",
+      {
+        "browser": "Firefox",
+        "browserVersion": "131",
+        "os": "iOS",
+        "deviceType": "mobile"
+      }
+    ],
+    [
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) EdgiOS/130.0.2849.80 Mobile/15E148 Safari/605.1.15",
+      {
+        "browser": "Edge",
+        "browserVersion": "130",
+        "os": "iOS",
+        "deviceType": "mobile"
+      }
+    ],
+    [
+      "Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1",
+      {
+        "browser": "Safari",
+        "browserVersion": "17",
+        "os": "iOS",
+        "deviceType": "tablet"
+      }
+    ],
+    [
+      "Mozilla/5.0 (Linux; Android 13; SM-X710) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+      {
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "Android",
+        "deviceType": "tablet"
+      }
+    ],
+    [
+      "Mozilla/5.0 (Linux; Android 13; SM-S911B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36",
+      {
+        "browser": "Samsung Internet",
+        "browserVersion": "26",
+        "os": "Android",
+        "deviceType": "mobile"
+      }
+    ],
+    [
+      "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+      {
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "ChromeOS",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 OPR/114.0.0.0",
+      {
+        "browser": "Opera",
+        "browserVersion": "114",
+        "os": "Windows",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "Opera/9.80 (Windows NT 6.1) Presto/2.12.388 Version/12.18",
+      {
+        "browser": "Opera",
+        "browserVersion": "9",
+        "os": "Windows",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+      {
+        "browser": "bot",
+        "browserVersion": "",
+        "os": "other",
+        "deviceType": "bot"
+      }
+    ],
+    [
+      "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+      {
+        "browser": "bot",
+        "browserVersion": "",
+        "os": "other",
+        "deviceType": "bot"
+      }
+    ],
+    [
+      "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+      {
+        "browser": "bot",
+        "browserVersion": "",
+        "os": "other",
+        "deviceType": "bot"
+      }
+    ],
+    [
+      "CURL/8.5.0",
+      {
+        "browser": "bot",
+        "browserVersion": "",
+        "os": "other",
+        "deviceType": "bot"
+      }
+    ],
+    [
+      "python-requests/2.32.3",
+      {
+        "browser": "bot",
+        "browserVersion": "",
+        "os": "other",
+        "deviceType": "bot"
+      }
+    ],
+    [
+      "Wget/1.21",
+      {
+        "browser": "bot",
+        "browserVersion": "",
+        "os": "other",
+        "deviceType": "bot"
+      }
+    ],
+    [
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/130.0.0.0 Safari/537.36",
+      {
+        "browser": "Chrome (headless)",
+        "browserVersion": "130",
+        "os": "Linux",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "Mozilla/5.0 Headless browser",
+      {
+        "browser": "bot",
+        "browserVersion": "",
+        "os": "other",
+        "deviceType": "bot"
+      }
+    ],
+    [
+      "nonsense 12345 <script>",
+      {
+        "browser": "other",
+        "browserVersion": "",
+        "os": "other",
+        "deviceType": "other"
+      }
+    ],
+    [
+      "",
+      {
+        "browser": "unknown",
+        "browserVersion": "",
+        "os": "unknown",
+        "deviceType": "other"
+      }
+    ],
+    [
+      "Chrome/999999999999999.1",
+      {
+        "browser": "Chrome",
+        "browserVersion": "999999999999999",
+        "os": "other",
+        "deviceType": "other"
+      }
+    ],
+    [
+      "éChrome/42.0 éWindows NT 10.0",
+      {
+        "browser": "Chrome",
+        "browserVersion": "42",
+        "os": "Windows",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "Mozilla/5.0 (Édition; Linux) Firefox/120.0",
+      {
+        "browser": "Firefox",
+        "browserVersion": "120",
+        "os": "Linux",
+        "deviceType": "desktop"
+      }
+    ],
+    [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx Chrome/130.0",
+      {
+        "browser": "other",
+        "browserVersion": "",
+        "os": "other",
+        "deviceType": "other"
+      }
+    ],
+    [
+      "Mozilla/5.0 (Windows NT 10.0) Chrome/130.0 yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+      {
+        "browser": "Chrome",
+        "browserVersion": "130",
+        "os": "Windows",
+        "deviceType": "desktop"
+      }
+    ]
+  ],
+  "valid_ip": [
+    [
+      "0.0.0.0",
+      "0.0.0.0"
+    ],
+    [
+      "255.255.255.255",
+      "255.255.255.255"
+    ],
+    [
+      "10.0.0.1",
+      "10.0.0.1"
+    ],
+    [
+      "203.0.113.7",
+      "203.0.113.7"
+    ],
+    [
+      "::1",
+      "::1"
+    ],
+    [
+      "fe80::1",
+      "fe80::1"
+    ],
+    [
+      "2001:db8:85a3::8a2e:370:7334",
+      "2001:db8:85a3::8a2e:370:7334"
+    ],
+    [
+      "2001:DB8::1",
+      "2001:db8::1"
+    ],
+    [
+      "1:2:3:4:5:6:7:8",
+      "1:2:3:4:5:6:7:8"
+    ],
+    [
+      "[::1]",
+      "::1"
+    ],
+    [
+      "[::1]:443",
+      "::1"
+    ],
+    [
+      "[2001:DB8::1]:443",
+      "2001:db8::1"
+    ],
+    [
+      "203.0.113.7:5",
+      "203.0.113.7"
+    ],
+    [
+      "  203.0.113.7  ",
+      "203.0.113.7"
+    ],
+    [
+      "1.2.3.4 ",
+      "1.2.3.4"
+    ],
+    [
+      "203.0.113.7 ",
+      "203.0.113.7"
+    ],
+    [
+      "203.0.113.7",
+      null
+    ],
+    [
+      "﻿203.0.113.7",
+      "203.0.113.7"
+    ],
+    [
+      "",
+      null
+    ],
+    [
+      " ",
+      null
+    ],
+    [
+      "256.1.1.1",
+      null
+    ],
+    [
+      "1.2.3.4.5",
+      null
+    ],
+    [
+      "01.2.3.4",
+      null
+    ],
+    [
+      "1.2.3",
+      null
+    ],
+    [
+      "localhost",
+      null
+    ],
+    [
+      "1:2:3:4:5:6:7:8:9",
+      null
+    ],
+    [
+      ":::",
+      null
+    ],
+    [
+      "::1::2",
+      null
+    ],
+    [
+      "g::1",
+      null
+    ],
+    [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      null
+    ],
+    [
+      "1.2.3.4;rm -rf",
+      null
+    ],
+    [
+      "::ffff:1.2.3.4",
+      null
+    ],
+    [
+      "١.٢.٣.٤",
+      null
+    ],
+    [
+      "1.2.3.4\n",
+      "1.2.3.4"
+    ],
+    [
+      "12345::",
+      null
+    ],
+    [
+      "1:2:3:4:5:6:7::",
+      "1:2:3:4:5:6:7::"
+    ],
+    [
+      "[1.2.3.4]",
+      "1.2.3.4"
+    ],
+    [
+      "1.2.3.4:",
+      null
+    ],
+    [
+      null,
+      null
+    ]
+  ],
+  "client_ip": [
+    [
+      {
+        "x-vercel-forwarded-for": "203.0.113.7",
+        "x-real-ip": "198.51.100.9",
+        "x-forwarded-for": "192.0.2.1"
+      },
+      "vercel",
+      {
+        "ip": "203.0.113.7",
+        "ipSource": "x-vercel-forwarded-for"
+      }
+    ],
+    [
+      {
+        "x-vercel-forwarded-for": "203.0.113.7",
+        "x-real-ip": "198.51.100.9",
+        "x-forwarded-for": "192.0.2.1"
+      },
+      "local",
+      {
+        "ip": "local",
+        "ipSource": "local"
+      }
+    ],
+    [
+      {
+        "x-real-ip": "198.51.100.9",
+        "x-forwarded-for": "192.0.2.1"
+      },
+      "vercel",
+      {
+        "ip": "198.51.100.9",
+        "ipSource": "x-real-ip"
+      }
+    ],
+    [
+      {
+        "x-real-ip": "198.51.100.9",
+        "x-forwarded-for": "192.0.2.1"
+      },
+      "local",
+      {
+        "ip": "local",
+        "ipSource": "local"
+      }
+    ],
+    [
+      {
+        "x-forwarded-for": "192.0.2.1"
+      },
+      "vercel",
+      {
+        "ip": "192.0.2.1",
+        "ipSource": "x-forwarded-for"
+      }
+    ],
+    [
+      {
+        "x-forwarded-for": "192.0.2.1"
+      },
+      "local",
+      {
+        "ip": "local",
+        "ipSource": "local"
+      }
+    ],
+    [
+      {
+        "x-forwarded-for": " , junk, 999.1.1.1, 198.51.100.9, 10.0.0.1"
+      },
+      "vercel",
+      {
+        "ip": "198.51.100.9",
+        "ipSource": "x-forwarded-for"
+      }
+    ],
+    [
+      {
+        "x-forwarded-for": " , junk, 999.1.1.1, 198.51.100.9, 10.0.0.1"
+      },
+      "local",
+      {
+        "ip": "local",
+        "ipSource": "local"
+      }
+    ],
+    [
+      {
+        "x-vercel-forwarded-for": "not-an-ip",
+        "x-real-ip": "198.51.100.9"
+      },
+      "vercel",
+      {
+        "ip": "198.51.100.9",
+        "ipSource": "x-real-ip"
+      }
+    ],
+    [
+      {
+        "x-vercel-forwarded-for": "not-an-ip",
+        "x-real-ip": "198.51.100.9"
+      },
+      "local",
+      {
+        "ip": "local",
+        "ipSource": "local"
+      }
+    ],
+    [
+      {
+        "x-vercel-forwarded-for": "[2001:DB8::1]:443"
+      },
+      "vercel",
+      {
+        "ip": "2001:db8::1",
+        "ipSource": "x-vercel-forwarded-for"
+      }
+    ],
+    [
+      {
+        "x-vercel-forwarded-for": "[2001:DB8::1]:443"
+      },
+      "local",
+      {
+        "ip": "local",
+        "ipSource": "local"
+      }
+    ],
+    [
+      {},
+      "vercel",
+      {
+        "ip": null,
+        "ipSource": "missing"
+      }
+    ],
+    [
+      {},
+      "local",
+      {
+        "ip": "local",
+        "ipSource": "local"
+      }
+    ],
+    [
+      {
+        "x-forwarded-for": ""
+      },
+      "vercel",
+      {
+        "ip": null,
+        "ipSource": "missing"
+      }
+    ],
+    [
+      {
+        "x-forwarded-for": ""
+      },
+      "local",
+      {
+        "ip": "local",
+        "ipSource": "local"
+      }
+    ],
+    [
+      {
+        "x-forwarded-for": "<script>alert(1)</script>"
+      },
+      "vercel",
+      {
+        "ip": null,
+        "ipSource": "missing"
+      }
+    ],
+    [
+      {
+        "x-forwarded-for": "<script>alert(1)</script>"
+      },
+      "local",
+      {
+        "ip": "local",
+        "ipSource": "local"
+      }
+    ]
+  ],
+  "cookie": [
+    [
+      "hz_dev=0123456789abcdef0123456789abcdef.8f81db8e4d6097deb66438a264564a2b",
+      "vector-device-key",
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid"
+      }
+    ],
+    [
+      "other=1; hz_dev=0123456789abcdef0123456789abcdef.8f81db8e4d6097deb66438a264564a2b; more=2",
+      "vector-device-key",
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid"
+      }
+    ],
+    [
+      "other=1;\thz_dev=0123456789abcdef0123456789abcdef.8f81db8e4d6097deb66438a264564a2b",
+      "vector-device-key",
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid"
+      }
+    ],
+    [
+      "hz_dev=0123456789abcdef0123456789abcdef.00000000000000000000000000000000",
+      "vector-device-key",
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "bad_signature"
+      }
+    ],
+    [
+      "hz_dev=0123456789abcdef0123456789abcdef.8f81db8e4d6097deb66438a264564a2b",
+      "another-key",
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "bad_signature"
+      }
+    ],
+    [
+      "hz_dev=0123456789abcdef0123456789abcdef.8f81db8e4d6097deb66438a264564a2b",
+      null,
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "bad_signature"
+      }
+    ],
+    [
+      "hz_dev=garbage",
+      "vector-device-key",
+      {
+        "id": null,
+        "idStatus": "bad_signature"
+      }
+    ],
+    [
+      "hz_dev=0123456789abcdef0123456789abcdef",
+      "vector-device-key",
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "bad_signature"
+      }
+    ],
+    [
+      "hz_dev=0123456789abcdef0123456789abcdef.0123456789abcdef0123456789abcdef.x",
+      "vector-device-key",
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "bad_signature"
+      }
+    ],
+    [
+      "hz_dev=xyz.0123456789abcdef0123456789abcdef",
+      "vector-device-key",
+      {
+        "id": null,
+        "idStatus": "bad_signature"
+      }
+    ],
+    [
+      "hz_dev=0123456789ABCDEF0123456789ABCDEF.0123456789abcdef0123456789abcdef",
+      "vector-device-key",
+      {
+        "id": null,
+        "idStatus": "bad_signature"
+      }
+    ],
+    [
+      "hz_dev= 0123456789abcdef0123456789abcdef.8f81db8e4d6097deb66438a264564a2b ",
+      "vector-device-key",
+      {
+        "id": "0123456789abcdef0123456789abcdef",
+        "idStatus": "valid"
+      }
+    ],
+    [
+      "xhz_dev=0123456789abcdef0123456789abcdef.8f81db8e4d6097deb66438a264564a2b",
+      "vector-device-key",
+      {
+        "id": null,
+        "idStatus": "missing"
+      }
+    ],
+    [
+      "",
+      "vector-device-key",
+      {
+        "id": null,
+        "idStatus": "missing"
+      }
+    ],
+    [
+      null,
+      "vector-device-key",
+      {
+        "id": null,
+        "idStatus": "missing"
+      }
+    ],
+    [
+      "other=1",
+      "vector-device-key",
+      {
+        "id": null,
+        "idStatus": "missing"
+      }
+    ]
+  ]
+}

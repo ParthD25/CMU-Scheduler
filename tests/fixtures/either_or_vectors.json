@@ -1,0 +1,2603 @@
+{
+  "_about": "Shared cases for the either-or exempt rule (2026-11-20, the owner): models.Dataset.group_state / fill_options / exempt_rule_questions and their TS twins final-check.ts groupState / fillOptions and exempt-rule.ts cellsNeedingExemptRule. The saved answer is per program AND cell: dataset.exemptRules maps exempt_rule_key(program, cell courses in cell order), \"MSPPM|90-707;90-711;90-777\", to \"whole\" or \"first_only\". Each case gives a tiny dataset and one student; `groups` is the expected [state, course] per placement-group id, `fillOptions` the expected members the engine may spread the student over (only for the groups it names), `keys` the saved-answer key of the student's program for a group, and `asks` the cells the build still asks about (the dataset's own exemptRules taken as saved): key, program, courses and the named courses with how many students. `keyFormat` pins exempt_rule_key / parse_exempt_rule_key. The two languages must agree byte for byte. tests/test_exemption_edges.py and src/lib/either-or-parity.test.mjs read it. `requirements` (review, 2026-11-22) is what the student must end up with, each placed or listed as unplaced, as Mark final counts it (models.Dataset.requirements / final-check.ts requirementsOf): `definite`, the courses owed as themselves, and `cells`, the courses of each either-or cell still owed a course, met by any of them; the build's last step lists whatever of these ended with no course and no row (engine._list_unmet). Round 2: three cases pin the branches no case reached, a cell replaced by a course the student is exempt from, a Master replacement naming an exempt course, and a course owed twice (listed once). `freed` (review, 2026-11-21) is the courses whose units the student's exemptions free (models.Dataset.freed_courses / units.ts freedCourses): an exempt course whose every cell the student still takes a course of (\"remaining\", \"pick\") frees nothing; one that also sits in a cell the exemption waives (\"exempt\") frees its units.",
+  "cases": [
+    {
+      "name": "default: undecided multi-course cell is a blank state (first course applied by required_courses)",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {},
+        "placements": {},
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "stats": [
+          "90-707",
+          "90-711",
+          "90-777"
+        ]
+      },
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-707",
+            "90-711",
+            "90-777"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "exempt, whole rule unanswered: a multi-course exemption waives the whole requirement",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-777"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-777": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "exempt",
+          ""
+        ]
+      },
+      "asks": [
+        {
+          "key": "MSPPM|90-707;90-711;90-777",
+          "program": "MSPPM",
+          "courses": [
+            "90-707",
+            "90-711",
+            "90-777"
+          ],
+          "named": [
+            [
+              "90-777",
+              1
+            ]
+          ]
+        }
+      ],
+      "freed": [
+        "90-777"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "exempt, whole rule set explicitly: still a whole waiver",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-777"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-777": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSPPM|90-707;90-711;90-777": "whole"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "exempt",
+          ""
+        ]
+      },
+      "freed": [
+        "90-777"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "first-only, exempt from the first course: spread over the remaining members",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-707"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-707": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSPPM|90-707;90-711;90-777": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "remaining",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "stats": [
+          "90-711",
+          "90-777"
+        ]
+      },
+      "keys": {
+        "stats": "MSPPM|90-707;90-711;90-777"
+      },
+      "asks": [],
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-707",
+            "90-711",
+            "90-777"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "first-only, exempt from a non-first course (whatever the tab gives): the named course is dropped",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-777"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-777": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSPPM|90-707;90-711;90-777": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "remaining",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "stats": [
+          "90-707",
+          "90-711"
+        ]
+      },
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-707",
+            "90-711",
+            "90-777"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "first-only, exempt from every member: no remaining course, so a whole waiver",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-707",
+            "90-711",
+            "90-777"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-707": "EXEMPT",
+            "course_90-711": "EXEMPT",
+            "course_90-777": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSPPM|90-707;90-711;90-777": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "exempt",
+          ""
+        ]
+      },
+      "asks": [],
+      "freed": [
+        "90-707",
+        "90-711",
+        "90-777"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "a member pick wins over an exemption on another member, whatever the rule",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-707"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-707": "EXEMPT",
+            "course_90-711": "90-711"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSPPM|90-707;90-711;90-777": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "pick",
+          "90-711"
+        ]
+      },
+      "fillOptions": {
+        "stats": [
+          "90-707",
+          "90-711",
+          "90-777"
+        ]
+      },
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-707",
+            "90-711",
+            "90-777"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Erin's pick on the group id names the course",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-710",
+              "90-709",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {},
+        "placements": {
+          "s1": {
+            "econ": "90-709"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "econ",
+            "courses": [
+              "90-710",
+              "90-709"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "econ": [
+          "pick",
+          "90-709"
+        ]
+      },
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-710",
+            "90-709"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "either, fill by seats: spread over every member",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-710",
+              "90-709",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {},
+        "placements": {
+          "s1": {
+            "econ": "ANY"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "econ",
+            "courses": [
+              "90-710",
+              "90-709"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "econ": [
+          "any",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "econ": [
+          "90-710",
+          "90-709"
+        ]
+      },
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-710",
+            "90-709"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "neither: no option offered this term",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-710",
+              "90-709",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {},
+        "placements": {
+          "s1": {
+            "econ": "NONE"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "econ",
+            "courses": [
+              "90-710",
+              "90-709"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "econ": [
+          "neither",
+          ""
+        ]
+      },
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-710",
+            "90-709"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "a replacement under a member column settles the group with the non-member course",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {},
+        "placements": {
+          "s1": {
+            "course_90-707": "95-796"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "replaced",
+          "95-796"
+        ]
+      },
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700",
+          "95-796"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "first-only touches only the student's own program: another program's answer for the same courses leaves this one whole",
+      "dataset": {
+        "programs": [
+          {
+            "name": "HCA",
+            "coreCourses": [
+              "90-819",
+              "95-888",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "HCA"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-819"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-819": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "py",
+            "courses": [
+              "90-819",
+              "95-888"
+            ],
+            "programs": [
+              "HCA"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSPPM|90-819;95-888": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "py": [
+          "exempt",
+          ""
+        ]
+      },
+      "freed": [
+        "90-819"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "per-cell: two cells in one program with different answers (Economics first-only, Policy & Politics whole)",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MS-DA",
+            "coreCourses": [
+              "90-710",
+              "90-709",
+              "90-713",
+              "90-714",
+              "90-819",
+              "95-888",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MS-DA"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-710",
+            "90-713"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-710": "EXEMPT",
+            "course_90-713": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "econ",
+            "courses": [
+              "90-710",
+              "90-709"
+            ],
+            "programs": [
+              "MS-DA"
+            ]
+          },
+          {
+            "id": "policy",
+            "courses": [
+              "90-713",
+              "90-714"
+            ],
+            "programs": [
+              "MS-DA"
+            ]
+          },
+          {
+            "id": "py2",
+            "courses": [
+              "90-819",
+              "95-888"
+            ],
+            "programs": [
+              "MS-DA"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MS-DA|90-710;90-709": "first_only",
+          "MS-DA|90-713;90-714": "whole"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "econ": [
+          "remaining",
+          ""
+        ],
+        "policy": [
+          "exempt",
+          ""
+        ],
+        "py2": [
+          "",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "econ": [
+          "90-709"
+        ],
+        "policy": [
+          "90-713",
+          "90-714"
+        ]
+      },
+      "keys": {
+        "econ": "MS-DA|90-710;90-709",
+        "policy": "MS-DA|90-713;90-714",
+        "py2": "MS-DA|90-819;95-888"
+      },
+      "asks": [],
+      "freed": [
+        "90-713"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-710",
+            "90-709"
+          ],
+          [
+            "90-819",
+            "95-888"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "per-cell: the same two cells with the answers swapped (Economics whole, Policy & Politics first-only)",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MS-DA",
+            "coreCourses": [
+              "90-710",
+              "90-709",
+              "90-713",
+              "90-714",
+              "90-819",
+              "95-888",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MS-DA"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-710",
+            "90-713"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-710": "EXEMPT",
+            "course_90-713": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "econ",
+            "courses": [
+              "90-710",
+              "90-709"
+            ],
+            "programs": [
+              "MS-DA"
+            ]
+          },
+          {
+            "id": "policy",
+            "courses": [
+              "90-713",
+              "90-714"
+            ],
+            "programs": [
+              "MS-DA"
+            ]
+          },
+          {
+            "id": "py2",
+            "courses": [
+              "90-819",
+              "95-888"
+            ],
+            "programs": [
+              "MS-DA"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MS-DA|90-710;90-709": "whole",
+          "MS-DA|90-713;90-714": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "econ": [
+          "exempt",
+          ""
+        ],
+        "policy": [
+          "remaining",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "policy": [
+          "90-714"
+        ]
+      },
+      "asks": [],
+      "freed": [
+        "90-710"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-713",
+            "90-714"
+          ],
+          [
+            "90-819",
+            "95-888"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "per-cell: one cell answered, the other still asks (only the unanswered cell is named)",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MS-DA",
+            "coreCourses": [
+              "90-710",
+              "90-709",
+              "90-713",
+              "90-714",
+              "90-819",
+              "95-888",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MS-DA"
+          },
+          {
+            "andrewId": "s2",
+            "program": "MS-DA"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-710"
+          ],
+          "s2": [
+            "90-713"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-710": "EXEMPT"
+          },
+          "s2": {
+            "course_90-713": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "econ",
+            "courses": [
+              "90-710",
+              "90-709"
+            ],
+            "programs": [
+              "MS-DA"
+            ]
+          },
+          {
+            "id": "policy",
+            "courses": [
+              "90-713",
+              "90-714"
+            ],
+            "programs": [
+              "MS-DA"
+            ]
+          },
+          {
+            "id": "py2",
+            "courses": [
+              "90-819",
+              "95-888"
+            ],
+            "programs": [
+              "MS-DA"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MS-DA|90-710;90-709": "first_only"
+        }
+      },
+      "student": "s2",
+      "groups": {
+        "econ": [
+          "",
+          ""
+        ],
+        "policy": [
+          "exempt",
+          ""
+        ]
+      },
+      "asks": [
+        {
+          "key": "MS-DA|90-713;90-714",
+          "program": "MS-DA",
+          "courses": [
+            "90-713",
+            "90-714"
+          ],
+          "named": [
+            [
+              "90-713",
+              1
+            ]
+          ]
+        }
+      ],
+      "freed": [
+        "90-713"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-710",
+            "90-709"
+          ],
+          [
+            "90-819",
+            "95-888"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "per-cell: a changed cell asks again (the map added 90-777, so the saved key for 90-707;90-711 no longer applies)",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-707"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-707": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSISPM|90-707;90-711": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "exempt",
+          ""
+        ]
+      },
+      "keys": {
+        "stats": "MSISPM|90-707;90-711;90-777"
+      },
+      "asks": [
+        {
+          "key": "MSISPM|90-707;90-711;90-777",
+          "program": "MSISPM",
+          "courses": [
+            "90-707",
+            "90-711",
+            "90-777"
+          ],
+          "named": [
+            [
+              "90-707",
+              1
+            ]
+          ]
+        }
+      ],
+      "freed": [
+        "90-707"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "per-cell: a reordered cell asks again (the first course is the default, so the order is part of the key)",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-707"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-707": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-711",
+              "90-707",
+              "90-777"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSISPM|90-707;90-711;90-777": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "exempt",
+          ""
+        ]
+      },
+      "keys": {
+        "stats": "MSISPM|90-711;90-707;90-777"
+      },
+      "asks": [
+        {
+          "key": "MSISPM|90-711;90-707;90-777",
+          "program": "MSISPM",
+          "courses": [
+            "90-711",
+            "90-707",
+            "90-777"
+          ],
+          "named": [
+            [
+              "90-707",
+              1
+            ]
+          ]
+        }
+      ],
+      "freed": [
+        "90-707"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "per-cell: an unchanged cell keeps its answer while a changed cell of the same program asks again",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "90-710",
+              "90-709",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          },
+          {
+            "andrewId": "s2",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-707"
+          ],
+          "s2": [
+            "90-710"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-707": "EXEMPT"
+          },
+          "s2": {
+            "course_90-710": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          },
+          {
+            "id": "econ",
+            "courses": [
+              "90-710",
+              "90-709"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSPPM|90-707;90-711;90-777": "first_only",
+          "MSPPM|90-710;90-709;90-708": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "remaining",
+          ""
+        ],
+        "econ": [
+          "",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "stats": [
+          "90-711",
+          "90-777"
+        ]
+      },
+      "asks": [
+        {
+          "key": "MSPPM|90-710;90-709",
+          "program": "MSPPM",
+          "courses": [
+            "90-710",
+            "90-709"
+          ],
+          "named": [
+            [
+              "90-710",
+              1
+            ]
+          ]
+        }
+      ],
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-707",
+            "90-711",
+            "90-777"
+          ],
+          [
+            "90-710",
+            "90-709"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "per-cell: students exempt from different courses of one cell are each named; exempt-from-all, a pick and a group-wide EXEMPT are not counted",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          },
+          {
+            "andrewId": "s2",
+            "program": "MSISPM"
+          },
+          {
+            "andrewId": "s3",
+            "program": "MSISPM"
+          },
+          {
+            "andrewId": "s4",
+            "program": "MSISPM"
+          },
+          {
+            "andrewId": "s5",
+            "program": "MSISPM"
+          },
+          {
+            "andrewId": "s6",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-707"
+          ],
+          "s2": [
+            "90-707"
+          ],
+          "s3": [
+            "90-777"
+          ],
+          "s4": [
+            "90-707",
+            "90-711",
+            "90-777"
+          ],
+          "s5": [
+            "90-707"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-707": "EXEMPT"
+          },
+          "s2": {
+            "course_90-707": "EXEMPT"
+          },
+          "s3": {
+            "course_90-777": "EXEMPT"
+          },
+          "s4": {
+            "course_90-707": "EXEMPT",
+            "course_90-711": "EXEMPT",
+            "course_90-777": "EXEMPT"
+          },
+          "s5": {
+            "course_90-707": "EXEMPT",
+            "course_90-711": "90-711"
+          },
+          "s6": {
+            "stats": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ]
+      },
+      "student": "s3",
+      "groups": {
+        "stats": [
+          "exempt",
+          ""
+        ]
+      },
+      "asks": [
+        {
+          "key": "MSISPM|90-707;90-711;90-777",
+          "program": "MSISPM",
+          "courses": [
+            "90-707",
+            "90-711",
+            "90-777"
+          ],
+          "named": [
+            [
+              "90-707",
+              2
+            ],
+            [
+              "90-777",
+              1
+            ]
+          ]
+        }
+      ],
+      "freed": [
+        "90-777"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "per-cell: a single-course requirement never asks (exempt = no course)",
+      "dataset": {
+        "programs": [
+          {
+            "name": "AIM-16",
+            "coreCourses": [
+              "95-796",
+              "95-888",
+              "95-703"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "AIM-16"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "95-888"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_95-888": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "py",
+            "courses": [
+              "90-819",
+              "95-888"
+            ],
+            "programs": [
+              "HCA"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {},
+      "asks": [],
+      "freed": [
+        "95-888"
+      ],
+      "requirements": {
+        "definite": [
+          "95-796",
+          "95-703"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "per-cell: a saved key for a cell no longer in the map is ignored (never applies to another cell)",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-710",
+              "90-709",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-710"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-710": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "econ",
+            "courses": [
+              "90-710",
+              "90-709"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSPPM|90-707;90-711;90-777": "first_only",
+          "MSPPM|90-709;90-710": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "econ": [
+          "exempt",
+          ""
+        ]
+      },
+      "asks": [
+        {
+          "key": "MSPPM|90-710;90-709",
+          "program": "MSPPM",
+          "courses": [
+            "90-710",
+            "90-709"
+          ],
+          "named": [
+            [
+              "90-710",
+              1
+            ]
+          ]
+        }
+      ],
+      "freed": [
+        "90-710"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "a member pick of the course the student is exempt from is not a pick: whole (unanswered) waives the requirement",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-707"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "stats": "90-707"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "exempt",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "stats": [
+          "90-707",
+          "90-711",
+          "90-777"
+        ]
+      },
+      "asks": [
+        {
+          "key": "MSPPM|90-707;90-711;90-777",
+          "program": "MSPPM",
+          "courses": [
+            "90-707",
+            "90-711",
+            "90-777"
+          ],
+          "named": [
+            [
+              "90-707",
+              1
+            ]
+          ]
+        }
+      ],
+      "freed": [
+        "90-707"
+      ],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      }
+    },
+    {
+      "name": "a Master cell naming the course the student is exempt from is not a pick: first-only moves them to the others",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSPPM",
+            "coreCourses": [
+              "90-707",
+              "90-711",
+              "90-777",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSPPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-707"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-711": "90-707"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "stats",
+            "courses": [
+              "90-707",
+              "90-711",
+              "90-777"
+            ],
+            "programs": [
+              "MSPPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSPPM|90-707;90-711;90-777": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "stats": [
+          "remaining",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "stats": [
+          "90-711",
+          "90-777"
+        ]
+      },
+      "asks": [],
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-707",
+            "90-711",
+            "90-777"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "freed units: two cells of one program share the exempt course, one waived (All of them), one first-only: the waived cell frees its units",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-812",
+              "90-819",
+              "95-888",
+              "90-703"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "95-888"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_95-888": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "py1",
+            "courses": [
+              "90-812",
+              "95-888"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          },
+          {
+            "id": "py2",
+            "courses": [
+              "90-819",
+              "95-888"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSISPM|90-812;95-888": "whole",
+          "MSISPM|90-819;95-888": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "py1": [
+          "exempt",
+          ""
+        ],
+        "py2": [
+          "remaining",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "py2": [
+          "90-819"
+        ]
+      },
+      "asks": [],
+      "freed": [
+        "95-888"
+      ],
+      "requirements": {
+        "definite": [
+          "90-703"
+        ],
+        "cells": [
+          [
+            "90-819",
+            "95-888"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "freed units: the same two cells with the answers swapped (first-only, then All of them): still freed",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-812",
+              "90-819",
+              "95-888",
+              "90-703"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "95-888"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_95-888": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "py1",
+            "courses": [
+              "90-812",
+              "95-888"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          },
+          {
+            "id": "py2",
+            "courses": [
+              "90-819",
+              "95-888"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSISPM|90-812;95-888": "first_only",
+          "MSISPM|90-819;95-888": "whole"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "py1": [
+          "remaining",
+          ""
+        ],
+        "py2": [
+          "exempt",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "py1": [
+          "90-812"
+        ]
+      },
+      "asks": [],
+      "freed": [
+        "95-888"
+      ],
+      "requirements": {
+        "definite": [
+          "90-703"
+        ],
+        "cells": [
+          [
+            "90-812",
+            "95-888"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "freed units: both cells first-only: the student takes a course of each, so the exempt course frees nothing",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-812",
+              "90-819",
+              "95-888",
+              "90-703"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "95-888"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_95-888": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "py1",
+            "courses": [
+              "90-812",
+              "95-888"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          },
+          {
+            "id": "py2",
+            "courses": [
+              "90-819",
+              "95-888"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSISPM|90-812;95-888": "first_only",
+          "MSISPM|90-819;95-888": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "py1": [
+          "remaining",
+          ""
+        ],
+        "py2": [
+          "remaining",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "py1": [
+          "90-812"
+        ],
+        "py2": [
+          "90-819"
+        ]
+      },
+      "asks": [],
+      "freed": [],
+      "requirements": {
+        "definite": [
+          "90-703"
+        ],
+        "cells": [
+          [
+            "90-812",
+            "95-888"
+          ],
+          [
+            "90-819",
+            "95-888"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "requirements: three cells, two with the same first course (QUESTIONS.md question 4): each cell is owed a course of its own, and a course two cells share meets both",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-713",
+              "90-812",
+              "90-819",
+              "90-711",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "90-711"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-711": "EXEMPT"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "g1",
+            "courses": [
+              "90-713",
+              "90-812",
+              "90-819"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          },
+          {
+            "id": "g2",
+            "courses": [
+              "90-711",
+              "90-819"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          },
+          {
+            "id": "g3",
+            "courses": [
+              "90-713",
+              "90-812"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ],
+        "exemptRules": {
+          "MSISPM|90-711;90-819": "first_only"
+        }
+      },
+      "student": "s1",
+      "groups": {
+        "g1": [
+          "",
+          ""
+        ],
+        "g2": [
+          "remaining",
+          ""
+        ],
+        "g3": [
+          "",
+          ""
+        ]
+      },
+      "fillOptions": {
+        "g2": [
+          "90-819"
+        ]
+      },
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-713",
+            "90-812",
+            "90-819"
+          ],
+          [
+            "90-711",
+            "90-819"
+          ],
+          [
+            "90-713",
+            "90-812"
+          ]
+        ]
+      },
+      "freed": []
+    },
+    {
+      "name": "requirements: a pick is a cell met by any of its courses; a Master replacement of a core is a course owed as itself, and the core it replaces is not owed",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-713",
+              "90-819",
+              "95-703",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {},
+        "placements": {
+          "s1": {
+            "g1": "90-819",
+            "course_95-703": "95-796"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "g1",
+            "courses": [
+              "90-713",
+              "90-819"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "g1": [
+          "pick",
+          "90-819"
+        ]
+      },
+      "requirements": {
+        "definite": [
+          "94-700",
+          "95-796"
+        ],
+        "cells": [
+          [
+            "90-713",
+            "90-819"
+          ]
+        ]
+      },
+      "freed": []
+    },
+    {
+      "name": "requirements: a cell replaced by a course the student is exempt from owes nothing: the cell is settled, and the replacement is not owed",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-713",
+              "90-819",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "95-796"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_90-713": "95-796"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "g1",
+            "courses": [
+              "90-713",
+              "90-819"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "g1": [
+          "replaced",
+          "95-796"
+        ]
+      },
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": []
+      },
+      "freed": [
+        "95-796"
+      ]
+    },
+    {
+      "name": "requirements: a Master replacement naming a course the student is exempt from owes neither the core it replaces nor the replacement",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-713",
+              "90-819",
+              "95-703",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {
+          "s1": [
+            "95-796"
+          ]
+        },
+        "placements": {
+          "s1": {
+            "course_95-703": "95-796"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "g1",
+            "courses": [
+              "90-713",
+              "90-819"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "g1": [
+          "",
+          ""
+        ]
+      },
+      "requirements": {
+        "definite": [
+          "94-700"
+        ],
+        "cells": [
+          [
+            "90-713",
+            "90-819"
+          ]
+        ]
+      },
+      "freed": [
+        "95-796"
+      ]
+    },
+    {
+      "name": "requirements: a course owed twice is owed once: a replaced cell and a Master replacement naming one course, and a replacement naming a core owed as itself",
+      "dataset": {
+        "programs": [
+          {
+            "name": "MSISPM",
+            "coreCourses": [
+              "90-713",
+              "90-819",
+              "95-703",
+              "95-710",
+              "94-700"
+            ]
+          }
+        ],
+        "students": [
+          {
+            "andrewId": "s1",
+            "program": "MSISPM"
+          }
+        ],
+        "exemptions": {},
+        "placements": {
+          "s1": {
+            "course_90-713": "95-796",
+            "course_95-703": "95-796",
+            "course_95-710": "94-700"
+          }
+        },
+        "placementGroups": [
+          {
+            "id": "g1",
+            "courses": [
+              "90-713",
+              "90-819"
+            ],
+            "programs": [
+              "MSISPM"
+            ]
+          }
+        ]
+      },
+      "student": "s1",
+      "groups": {
+        "g1": [
+          "replaced",
+          "95-796"
+        ]
+      },
+      "requirements": {
+        "definite": [
+          "94-700",
+          "95-796"
+        ],
+        "cells": []
+      },
+      "freed": []
+    }
+  ],
+  "keyFormat": [
+    {
+      "program": "MSISPM",
+      "courses": [
+        "90-707",
+        "90-711",
+        "90-777"
+      ],
+      "key": "MSISPM|90-707;90-711;90-777"
+    },
+    {
+      "program": "MS-DA",
+      "courses": [
+        "90-819",
+        "95-888"
+      ],
+      "key": "MS-DA|90-819;95-888"
+    },
+    {
+      "program": "AIM-16",
+      "courses": [
+        "90-819",
+        "95-888"
+      ],
+      "key": "AIM-16|90-819;95-888"
+    },
+    {
+      "program": "A|B",
+      "courses": [
+        "90-710",
+        "90-709"
+      ],
+      "key": "A|B|90-710;90-709"
+    }
+  ],
+  "keyParse": [
+    {
+      "key": "MSISPM|90-707;90-711;90-777",
+      "parsed": {
+        "program": "MSISPM",
+        "courses": [
+          "90-707",
+          "90-711",
+          "90-777"
+        ]
+      }
+    },
+    {
+      "key": "A|B|90-710;90-709",
+      "parsed": {
+        "program": "A|B",
+        "courses": [
+          "90-710",
+          "90-709"
+        ]
+      }
+    },
+    {
+      "key": "MSPPM",
+      "parsed": null
+    },
+    {
+      "key": "MSPPM|90-707",
+      "parsed": null
+    },
+    {
+      "key": "|90-707;90-711",
+      "parsed": null
+    },
+    {
+      "key": "MSPPM|90-707;",
+      "parsed": null
+    },
+    {
+      "key": "MSPPM|90-707;;90-711",
+      "parsed": null
+    },
+    {
+      "key": "MSPPM| ;90-711",
+      "parsed": null
+    },
+    {
+      "key": "",
+      "parsed": null
+    },
+    {
+      "key": "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP|90-707;90-711",
+      "parsed": null
+    },
+    {
+      "key": "MSPPM|90-700;90-701;90-702;90-703;90-704;90-705;90-706;90-707;90-708;90-709;90-710;90-711;90-712",
+      "parsed": null
+    },
+    {
+      "key": "MSPPM|999999999999999999999;90-711",
+      "parsed": null
+    }
+  ]
+}

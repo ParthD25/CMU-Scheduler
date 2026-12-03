@@ -1,0 +1,153 @@
+{
+ "_note": "A dataset saved before the convert read a program's repeated either-or cell once (round 5, review 2026-11-22): MSISPM lists (90-819; 95-888) and again (95-888; 90-819); MSPPM has its own (95-888; 90-819). s2 has a pick saved for the second listing only; the two listings' saved exempt answers differ. Synthetic ids.",
+ "dataset": {
+  "v": 1,
+  "sections": [
+   {
+    "course": "90-819",
+    "section": "A",
+    "title": "90-819",
+    "units": 12,
+    "mini": "F",
+    "capacity": 40,
+    "enrolled": 0,
+    "meetings": [
+     {
+      "days": "MW",
+      "start": 540,
+      "end": 620
+     }
+    ]
+   },
+   {
+    "course": "95-888",
+    "section": "A",
+    "title": "95-888",
+    "units": 12,
+    "mini": "F",
+    "capacity": 40,
+    "enrolled": 0,
+    "meetings": [
+     {
+      "days": "TR",
+      "start": 540,
+      "end": 620
+     }
+    ]
+   },
+   {
+    "course": "94-700",
+    "section": "A",
+    "title": "94-700",
+    "units": 12,
+    "mini": "F",
+    "capacity": 40,
+    "enrolled": 0,
+    "meetings": [
+     {
+      "days": "MW",
+      "start": 660,
+      "end": 740
+     }
+    ]
+   }
+  ],
+  "students": [
+   {
+    "andrew_id": "s1",
+    "program": "MSISPM",
+    "name": ""
+   },
+   {
+    "andrew_id": "s2",
+    "program": "MSISPM",
+    "name": ""
+   },
+   {
+    "andrew_id": "s3",
+    "program": "MSPPM",
+    "name": ""
+   },
+   {
+    "andrew_id": "s4",
+    "program": "MSISPM",
+    "name": ""
+   }
+  ],
+  "programs": [
+   {
+    "name": "MSISPM",
+    "core_courses": [
+     "90-819",
+     "95-888",
+     "94-700"
+    ],
+    "core_unit_target": 0,
+    "elective_units": 0,
+    "advisor_emails": "",
+    "director_emails": ""
+   },
+   {
+    "name": "MSPPM",
+    "core_courses": [
+     "90-819",
+     "95-888",
+     "94-700"
+    ],
+    "core_unit_target": 0,
+    "elective_units": 0,
+    "advisor_emails": "",
+    "director_emails": ""
+   }
+  ],
+  "exemptions": {
+   "s4": [
+    "90-819"
+   ]
+  },
+  "placements": {
+   "s2": {
+    "choice_MSISPM_7": "95-888"
+   },
+   "s4": {
+    "course_90-819": "EXEMPT"
+   }
+  },
+  "placement_groups": [
+   {
+    "id": "choice_MSISPM_3",
+    "courses": [
+     "90-819",
+     "95-888"
+    ],
+    "programs": [
+     "MSISPM"
+    ]
+   },
+   {
+    "id": "choice_MSISPM_7",
+    "courses": [
+     "95-888",
+     "90-819"
+    ],
+    "programs": [
+     "MSISPM"
+    ]
+   },
+   {
+    "id": "choice_MSPPM_9",
+    "courses": [
+     "95-888",
+     "90-819"
+    ],
+    "programs": [
+     "MSPPM"
+    ]
+   }
+  ],
+  "exempt_rules": {
+   "MSISPM|90-819;95-888": "first_only",
+   "MSISPM|95-888;90-819": "whole"
+  }
+ }
+}

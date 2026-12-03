@@ -1,0 +1,62 @@
+# Dependabot version updates (security T1.5): one weekly pull request per ecosystem for the minor and patch bumps
+# together, majors one by one, all against `testing` (feature branch → PR → testing → main, as every change goes).
+# CI and Trivy run on each pull request once the account's GitHub billing lets them run again; nothing merges itself.
+#   npm             package.json + package-lock.json (the app, the scripts and the test tools)
+#   pip             requirements.in (the runtime pins), requirements-dev.txt, and the two hashed files compiled from
+#                   them: requirements-ci.txt (CI's lock) and requirements.txt (Vercel's install for api/, the
+#                   runtime's part of that lock). A bump must keep all of them in step: when a pull request changes
+#                   one but not the others, src/lib/python-pins.test.mjs fails; regenerate requirements-ci.txt and
+#                   then requirements.txt with the command in each one's header on that branch.
+#   github-actions  the workflows' actions, pinned by commit SHA with the version in a comment
+# A new release waits 7 days before it is proposed (cooldown): most hijacked releases are found and pulled within
+# days. Security updates are not version updates: GitHub opens those against the default branch, with no cooldown,
+# when Dependabot security updates are switched on in the repository settings (a console step, not this file).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: testing
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/New_York
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    directory: /
+    target-branch: testing
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/New_York
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      pip-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: testing
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/New_York
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    groups:
+      actions-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]

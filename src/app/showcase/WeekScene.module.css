@@ -1,0 +1,612 @@
+/* The /showcase scene: "Exploded Teardown", in the app's own tokens (globals.css). The week is a Mon–Fri timetable
+   slab at a high three-quarter angle, left of centre; four workbook sheets sit under it. Stages (data-stage, set by
+   WeekScene.tsx from the scroll): 1 assembled · 2 apart, outside in, leaders to labels · 3 back together, courses land,
+   one Mon–Thu clash moves to its sibling · 4 the figures land · 5 a ~10° turn, one block lifts with its lock.
+   Springs, never fades: things lift, drop, slide, draw and rise from a mask; panels cut. Only transform moves. */
+
+.scene {
+  /* ~10% overshoot over 520 ms (entrances), ~5% over 700 ms (large moves) */
+  --spring: linear(0, 0.18 6%, 0.52 15%, 0.86 26%, 1.06 37%, 1.1 44%, 1.07 52%, 1.01 63%, 0.99 74%, 1);
+  --spring-soft: linear(0, 0.2 9%, 0.56 22%, 0.86 36%, 1.03 50%, 1.05 58%, 1.02 70%, 1);
+  /* 2026-11-14: an ease-out with no overshoot, for every move that comes down onto a surface. A spring there passes
+     through it: a course block landing on the week is 0 px from it, so any overshoot sinks it under the grid. Moves
+     away from a surface keep the spring. */
+  --settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --stagger: 333ms;
+  --k: 0.9; /* the whole rig's scale: the drawing is 560 px wide */
+  --rx: 56deg;
+  --rz: -38deg;
+  --G: 70px; /* the gap between layers when the stack is apart */
+  --lift: 36px; /* how far the course blocks float off the week in stage 2 */
+  position: relative;
+  height: 500vh;
+  border-top: 1px solid var(--rule);
+}
+
+.marker {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 100vh;
+  pointer-events: none;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.visual {
+  position: absolute;
+  inset: 0;
+  perspective: 2400px;
+  perspective-origin: 40% 40%;
+}
+
+/* ------------------------------------------------------------------ the title, bottom-left (the card's title) */
+
+.copy {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: 48px;
+  width: min(480px, 40%);
+}
+
+/* ------------------------------------------------------------------ the rig and its layers */
+
+.rig {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: 560px;
+  height: 300px;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) scale(var(--k)) rotateX(var(--rx)) rotateZ(var(--rz));
+  transition: transform 700ms var(--spring-soft);
+}
+
+.scene[data-stage="5"] .rig {
+  transform: translate(-50%, -50%) scale(var(--k)) rotateX(calc(var(--rx) - 8deg)) rotateZ(calc(var(--rz) + 10deg));
+}
+
+.floor {
+  position: absolute;
+  inset: 6px;
+  background: color-mix(in srgb, var(--ink) 16%, transparent);
+  filter: blur(16px);
+  transform: translateZ(-2px);
+}
+
+.sheet,
+.week {
+  /* --i: 0 the week (top) … 4 Room capacity (bottom); together they are 5 px apart, a stack of paper, and apart
+     they spread evenly above and below the middle sheet */
+  --z: calc((4 - var(--i)) * 5px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 560px;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z));
+  /* 2026-11-14: closing (this rule) eases out with no overshoot. Together the layers are 5 px apart and a 10% spring
+     on these moves is 5.5–14 px, so the spring would pass layers through each other; this curve stays between start
+     and end. The order depends on the direction: layers moving up go top first and layers moving down go bottom
+     first. Closing: the middle sheet first, then outward. */
+  transition: transform 520ms var(--settle);
+  transition-delay: calc(max(2 - var(--i), var(--i) - 2) * var(--stagger));
+}
+
+.scene[data-stage="2"] :is(.sheet, .week) {
+  --z: calc((2 - var(--i)) * var(--G));
+  /* opening: the week and Room capacity first, then inward; each overshoot moves away from the layers still at
+     rest, so opening keeps the spring */
+  transition-timing-function: var(--spring);
+  transition-delay: calc(min(var(--i), 4 - var(--i)) * var(--stagger));
+}
+
+/* each layer's edge: a darker copy just under it */
+.sheet::after,
+.week::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateZ(-3px);
+  background: var(--rule-strong);
+}
+
+.sheet {
+  height: 280px;
+  background: var(--paper-3);
+  border: 1px solid var(--rule);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.band {
+  fill: var(--paper-2);
+}
+
+.hair {
+  stroke: var(--rule-soft);
+  stroke-width: 1;
+}
+
+.bar {
+  fill: var(--rule);
+}
+
+.dot {
+  fill: var(--ink-2);
+}
+
+.accentLine {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.5;
+}
+
+.t,
+.tDim,
+.tNum,
+.tHead,
+.tAccent {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-2);
+}
+
+.tDim {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  fill: var(--ink-3);
+}
+
+.tNum,
+.tAccent {
+  fill: var(--red);
+  font-weight: 500;
+}
+
+.tHead {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+/* the exploded corner each leader starts from (bottom-right: the corner nearest the labels) */
+.anchor {
+  position: absolute;
+  left: 556px;
+  top: 276px;
+  width: 4px;
+  height: 4px;
+  transform: translateZ(calc((2 - var(--i)) * var(--G)));
+  visibility: hidden;
+}
+
+/* ------------------------------------------------------------------ the week (the app's own Timetable) */
+
+.week {
+  height: 300px;
+  background: var(--paper-3);
+}
+
+.week :global(.timetable),
+.week :global(.tt-day) {
+  transform-style: preserve-3d;
+}
+
+.week :global(.timetable) {
+  width: 560px;
+}
+
+.week :global(.tt-corner),
+.week :global(.tt-dayname) {
+  height: 26px;
+}
+
+/* Friday: the tick texture, so it reads differently from Monday to Thursday without a colour */
+.week :global(.tt-day:nth-of-type(5)) {
+  background:
+    var(--texture-ticks),
+    linear-gradient(to bottom, var(--rule) 1px, transparent 1px) 0 0 / 100% var(--hour),
+    var(--paper-2);
+}
+
+/* 2026-11-14: the Timetable's own blocks only (each sits in a .tt-day). The clash overlay's blocks are tt-blocks too,
+   and an unscoped rule here outranks .clash, .ghost and .placed: it pulled 90-819 B to the slab's corner in stage 2. */
+.week :global(.tt-day) :global(.tt-block) {
+  transition: transform 520ms var(--settle);
+}
+
+/* the courses lift off the week while it is apart, and land again one day at a time. 2026-11-14: they land on
+   --settle (above) and lift on the spring, whose overshoot goes up, away from the week */
+.scene[data-stage="2"] .week :global(.tt-day) :global(.tt-block) {
+  transform: translateZ(var(--lift));
+  transition-timing-function: var(--spring);
+}
+
+.week :global(.tt-day:nth-of-type(1)) :global(.tt-block) { transition-delay: 1000ms; }
+.week :global(.tt-day:nth-of-type(2)) :global(.tt-block) { transition-delay: 1140ms; }
+.week :global(.tt-day:nth-of-type(3)) :global(.tt-block) { transition-delay: 1280ms; }
+.week :global(.tt-day:nth-of-type(4)) :global(.tt-block) { transition-delay: 1420ms; }
+.week :global(.tt-day:nth-of-type(5)) :global(.tt-block) { transition-delay: 1560ms; }
+
+.scene[data-stage="2"] .week :global(.tt-day) :global(.tt-block) {
+  transition-delay: 0ms;
+}
+
+.slabFoot {
+  display: flex;
+  justify-content: space-between;
+  height: 20px;
+  padding: 3px 8px 0 32px;
+  font: 10px var(--font-mono);
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-top: 0;
+}
+
+.friday {
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ the clash beat, drawn over the week */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.clash,
+.ghost,
+.placed,
+.chip {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.clash,
+.ghost,
+.placed {
+  width: 102px;
+  height: var(--h);
+  transform: translate3d(var(--x), var(--y), 0);
+}
+
+.clash,
+.ghost {
+  visibility: hidden;
+}
+
+/* 2026-11-14: lands with no overshoot and lifts on the spring, like the week's own blocks */
+.placed {
+  transition: transform 520ms var(--settle) 1000ms;
+}
+
+.scene[data-stage="2"] .placed {
+  transform: translate3d(var(--x), var(--y), var(--lift));
+  transition-timing-function: var(--spring);
+  transition-delay: 0ms;
+}
+
+/* stage 3: 90-819 A lands on Tuesday over 90-777 A1, struck; the sibling section shows as proposed; the block slides
+   there and the proposal becomes the placement */
+.scene[data-stage="3"] .clash { animation: clash 2600ms 1700ms both; }
+.scene[data-stage="3"] .ghost { animation: ghost 2600ms 1700ms both; }
+.scene[data-stage="3"] .placed { animation: placed 2600ms 1700ms both; }
+
+@keyframes clash {
+  0% { visibility: visible; transform: translate3d(var(--x), var(--y), var(--lift)); animation-timing-function: var(--settle); }
+  18% { transform: translate3d(var(--x), var(--y), 0); }
+  55% { transform: translate3d(var(--x), var(--y), 0); animation-timing-function: var(--spring-soft); }
+  85% { visibility: visible; transform: translate3d(var(--tx), var(--ty), 0); }
+  86%, 100% { visibility: hidden; transform: translate3d(var(--tx), var(--ty), 0); }
+}
+
+@keyframes ghost {
+  0%, 30% { visibility: hidden; }
+  31%, 85% { visibility: visible; }
+  86%, 100% { visibility: hidden; }
+}
+
+@keyframes placed {
+  0%, 85% { visibility: hidden; }
+  86%, 100% { visibility: visible; }
+}
+
+/* stage 5: the placed block lifts, its lock chip stands up facing the reader, and the block drops back (2026-11-14:
+   the drop, 70% to 100%, on --settle; 35% to 70% holds still) */
+.scene[data-stage="5"] .placed { animation: lift 1600ms 700ms both; }
+
+@keyframes lift {
+  0% { transform: translate3d(var(--x), var(--y), 0); animation-timing-function: var(--spring); }
+  35%, 70% { transform: translate3d(var(--x), var(--y), 28px); animation-timing-function: var(--settle); }
+  100% { transform: translate3d(var(--x), var(--y), 0); }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  white-space: nowrap;
+  font: 500 11px var(--font-mono);
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: var(--radius);
+  visibility: hidden;
+  /* undo the rig's rotation so the chip faces the reader */
+  transform: translate3d(var(--x), var(--y), 44px) rotateZ(calc(-1 * (var(--rz) + 10deg))) rotateX(calc(-1 * (var(--rx) - 8deg))) scale(0.6);
+  transform-origin: 0 100%;
+  transition: transform 520ms var(--spring) 1000ms, visibility 0s 1000ms;
+}
+
+.scene[data-stage="5"] .chip {
+  visibility: visible;
+  transform: translate3d(var(--x), var(--y), 44px) rotateZ(calc(-1 * (var(--rz) + 10deg))) rotateX(calc(-1 * (var(--rx) - 8deg)));
+}
+
+.scene:not([data-stage="5"]) .chip {
+  transition: none;
+}
+
+/* ------------------------------------------------------------------ the right-hand panels, one per stage */
+
+.panels {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 74%;
+  right: 0;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  visibility: hidden;
+}
+
+.p1,
+.p3,
+.p4,
+.p5 {
+  top: 30%;
+  bottom: auto;
+}
+
+.scene[data-stage="1"] .p1,
+.scene[data-stage="2"] .p2,
+.scene[data-stage="3"] .p3,
+.scene[data-stage="4"] .p4,
+.scene[data-stage="5"] .p5 {
+  visibility: visible;
+}
+
+.eyebrow {
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+
+.say {
+  max-width: 340px;
+  font: 400 22px/1.3 var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+}
+
+.rise {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 520ms var(--spring);
+}
+
+/* a label: number + name, one spec line, and a hairline leader to a dot on its sheet's corner */
+.label {
+  /* 2026-11-14: draws as its sheet lands; a label's --i is its sheet's minus 1, so this is the sheets' opening delay */
+  --label-in: calc(min(var(--i) + 1, 3 - var(--i)) * var(--stagger) + 520ms);
+  position: absolute;
+  left: 0;
+  top: calc(var(--y, calc(30% + var(--i) * 64px)) - 9px);
+}
+
+.leader {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 9px;
+  width: var(--len, 0);
+  height: 1px;
+  background: var(--rule-strong);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 360ms ease-out;
+}
+
+.leader::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--paper-3);
+  border: 1.5px solid var(--ink);
+}
+
+.scene[data-stage="2"] .leader {
+  transform: none;
+  transition-delay: var(--label-in);
+}
+
+.scene[data-stage="2"] .label .rise {
+  transform: none;
+  transition-delay: calc(var(--label-in) + 160ms);
+}
+
+.num {
+  font: 500 12px var(--font-mono);
+  color: var(--red);
+}
+
+.name {
+  font: 600 15px var(--font-sans);
+  color: var(--ink);
+}
+
+.spec {
+  display: block;
+  font: 11px var(--font-mono);
+  color: var(--ink-2);
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 160px));
+  gap: 18px 28px;
+}
+
+.scene[data-stage="4"] .figures .rise {
+  transform: none;
+  transition-delay: calc(var(--i) * 120ms);
+}
+
+.figure,
+.figLabel {
+  display: block;
+}
+
+.figure {
+  font: 500 34px/1.1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.figures > span:nth-child(5) .figure {
+  color: var(--red);
+}
+
+.figLabel {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.source {
+  margin-top: 22px;
+  font: 10.5px var(--font-mono);
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ smaller screens */
+
+@media (max-height: 820px) {
+  .scene { --k: 0.78; --G: 62px; }
+}
+
+@media (max-height: 700px) {
+  .scene { --k: 0.64; --G: 56px; }
+}
+
+@media (max-width: 1180px) {
+  .scene { --k: 0.72; }
+  .say { font-size: 19px; }
+  .figure { font-size: 28px; }
+}
+
+@media (max-width: 980px) {
+  .scene { --k: 0.6; --G: 56px; }
+  .rig { left: 46%; }
+  .panels { left: 70%; }
+}
+
+/* phones: the title sits above the scene, the week is sticky, the panel is under it and has no leaders */
+@media (max-width: 760px) {
+  .scene { --k: 0.5; --G: 60px; }
+  .stage { position: relative; height: 100%; overflow: visible; }
+  .copy { position: static; width: auto; padding: 32px 0 24px; }
+  /* bottom: auto (2026-11-14): the base inset: 0 would hold the sticky box to the viewport's bottom edge and pull it
+     up over the title and its links */
+  .visual { position: sticky; top: 0; bottom: auto; height: 100svh; overflow: hidden; perspective-origin: 50% 30%; }
+  .rig { left: 50%; top: 34%; }
+  .panels { top: 62%; left: 0; }
+  .label { position: static; margin-bottom: 8px; }
+  .leader { display: none; }
+  .p1, .p3, .p4, .p5 { top: 0; }
+  .say { font-size: 18px; }
+  .figures { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
+  .figure { font-size: 22px; }
+  .figLabel { font-size: 11px; }
+}
+
+/* ------------------------------------------------------------------ the static layout
+   Reduced motion and 379 px and narrower: the week flat, the four sheets in a 2 × 2 under it with their numbers,
+   then the figures. Nothing moves and the observer never starts (WeekScene.tsx STATIC_QUERY). */
+@media (prefers-reduced-motion: reduce), (max-width: 379px) {
+  .scene[data-stage] { height: auto; padding-bottom: 56px; }
+  .scene[data-stage] .marker { display: none; }
+  .scene[data-stage] .stage { position: static; height: auto; overflow: visible; }
+  .scene[data-stage] .copy { position: static; width: auto; padding: 32px 0 24px; }
+  .scene[data-stage] .visual { position: static; height: auto; perspective: none; overflow: visible; }
+  .scene[data-stage] .rig {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+  .scene[data-stage] .floor,
+  .scene[data-stage] .anchor,
+  .scene[data-stage] .clash,
+  .scene[data-stage] .ghost,
+  .scene[data-stage] :is(.sheet, .week)::after { display: none; }
+  .scene[data-stage] :is(.sheet, .week) { position: relative; width: auto; transform: none; transition: none; }
+  .scene[data-stage] .sheet { height: auto; }
+  /* the week first, full width, scrolling sideways inside itself if the screen is narrower than it */
+  .scene[data-stage] .week { order: -1; grid-column: 1 / -1; width: fit-content; max-width: 100%; height: auto; overflow-x: auto; }
+  .scene[data-stage] .week > * { min-width: 560px; }
+  .scene[data-stage] .overlay { inset: 0 auto auto 0; width: 560px; height: 280px; }
+  .scene[data-stage] .week :global(.tt-block),
+  .scene[data-stage] .placed { transition: none; animation: none; }
+  .scene[data-stage] .art { height: auto; }
+  .scene[data-stage] .placed { visibility: visible; transform: translate(var(--x), var(--y)); }
+  .scene[data-stage] .chip { visibility: visible; transform: translate(calc(var(--x) + 8px), calc(var(--y) - 22px)); transition: none; }
+  .scene[data-stage] .panels { position: static; padding-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .scene[data-stage] .panel { position: static; visibility: visible; }
+  /* the sheets carry their own names, and the figures follow the scene as text */
+  .scene[data-stage] .p1,
+  .scene[data-stage] .p2,
+  .scene[data-stage] .p4 { display: none; }
+  .scene[data-stage] .rise { transform: none; transition: none; }
+
+  @media (max-width: 760px) {
+    .scene[data-stage] .rig,
+    .scene[data-stage] .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 379px) {
+    .scene[data-stage] .panels { grid-template-columns: 1fr; }
+  }
+}

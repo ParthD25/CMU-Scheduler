@@ -1,0 +1,76 @@
+/* ProblemTable + ProblemsDialog. Tokens: globals.css; the table itself is RuledTable (components.css). */
+
+.table {
+  min-width: 0;
+}
+
+.summary {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  color: var(--ink-2);
+}
+
+.students {
+  padding-left: 18px;
+  margin: 6px 0 0;
+  text-align: left;
+  font-variant-numeric: normal;
+}
+
+.students li {
+  padding: 2px 0;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* an accepted pattern: grey, with the "Accepted by" text saying so (never colour alone) */
+.done td {
+  color: var(--ink-3);
+  background: var(--paper-2);
+}
+
+.done summary {
+  color: inherit;
+}
+
+.dialog {
+  width: min(960px, calc(100vw - 32px));
+  margin: auto;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--rule-strong);
+  border-top: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper-3);
+  color: var(--ink);
+}
+
+.dialog::backdrop {
+  background: rgb(26 25 22 / 0.4);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .actions {
+    flex-direction: column;
+  }
+}

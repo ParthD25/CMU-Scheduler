@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- The in-browser model spike (issue #106). scripts/webgpu-spike.mjs serves this page on 127.0.0.1, drives it with
+     Playwright and scores the answers. It can also be opened by hand: pick a model, paste a system prompt and a
+     request, press Run. Nothing here touches the app or its data; the model weights come from the MLC CDN and are
+     cached by the browser. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Measurement page — not the app</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 20px; max-width: 900px; }
+  textarea { width: 100%; font: 12px/1.3 ui-monospace, monospace; }
+  pre { background: #f4f4f4; padding: 8px; white-space: pre-wrap; }
+  #log { max-height: 240px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>Measurement page — not the app</h1>
+<p>The Ask spike (scripts/webgpu-spike.mjs) runs a model here to score it. Nothing typed here reaches the scheduler.</p>
+<p id="gpu">Checking WebGPU…</p>
+<label>Model id <input id="model" size="48" value="Qwen3-4B-q4f16_1-MLC" /></label>
+<p><label>System<br /><textarea id="system" rows="6"></textarea></label></p>
+<p><label>Request (the user turn)<br /><textarea id="user" rows="6"></textarea></label></p>
+<p><button id="run">Run</button> <span id="status"></span></p>
+<pre id="out"></pre>
+<pre id="log"></pre>
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  const log = (m) => { $("log").textContent += m + "\n"; $("log").scrollTop = 1e9; window.spikeProgress?.(m); };
+
+  async function gpuInfo() {
+    if (!navigator.gpu) return { ok: false, why: "navigator.gpu is missing: this browser has no WebGPU (use Chrome or Edge 113+, or Safari 18+)" };
+    const adapter = await navigator.gpu.requestAdapter().catch(() => null);
+    if (!adapter) return { ok: false, why: "no WebGPU adapter: the GPU is blocklisted or disabled" };
+    const i = adapter.info ?? {};
+    // 2026-10-30: the runner refuses to record a score on a software (fallback) adapter
+    return { ok: true, vendor: i.vendor ?? "", architecture: i.architecture ?? "", device: i.device ?? "", description: i.description ?? "", fallback: !!(i.isFallbackAdapter ?? adapter.isFallbackAdapter), f16: adapter.features.has("shader-f16"), maxBufferSize: adapter.limits.maxBufferSize };
+  }
+
+  // 2026-10-30: pinned to the version the app ships (package.json @mlc-ai/web-llm)
+  const LIB_URL = "https://esm.run/@mlc-ai/web-llm@0.2.86";
+  let engine = null, engineModel = null, lib = null;
+  // 2026-10-31: `record` is the app's pinned ModelRecord (local-model.ts LOCAL_MODELS) when the runner has one, so the
+  // files measured are the files the app downloads; null = the library's prebuilt record
+  const appConfigOf = async (record) => {
+    lib ??= await import(LIB_URL);
+    return record ? { model_list: [record] } : lib.prebuiltAppConfig;
+  };
+  async function cacheState(modelId, record) {
+    const appConfig = await appConfigOf(record);
+    return (await lib.hasModelInCache(modelId, appConfig).catch(() => false)) ? "warm" : "cold";
+  }
+  // What was loaded, read back from the library and the engine (the model's own mlc-chat-config: its template and its
+  // default sampling), so a record says what ran, not what the runner meant to run. `cache`: the files were in this
+  // profile already (warm) or downloaded now (cold).
+  async function load(modelId, opts = {}) {
+    if (engine && engineModel === modelId) return { ms: 0, alreadyLoaded: true };
+    const record = opts.record ?? null;
+    const appConfig = await appConfigOf(record);
+    const cache = await cacheState(modelId, record);
+    const t0 = performance.now();
+    if (engine) { await engine.unload(); engine = null; }
+    engine = await lib.CreateMLCEngine(modelId, { appConfig, initProgressCallback: (p) => log(`load ${modelId}: ${p.text}`) }, opts.ctx ? { context_window_size: opts.ctx } : undefined);
+    engineModel = modelId;
+    const rec = appConfig.model_list.find((m) => m.model_id === modelId) ?? {};
+    const cfg = engine.loadedModelIdToChatConfig?.get?.(modelId) ?? {};
+    const pick = (o, ks) => Object.fromEntries(ks.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+    return {
+      ms: Math.round(performance.now() - t0),
+      alreadyLoaded: false,
+      cache,
+      webllm: { url: LIB_URL, modelVersion: lib.modelVersion ?? null },
+      record: { source: record ? "app-pinned" : "prebuilt", ...pick(rec, ["model_id", "model", "model_lib", "vram_required_MB", "low_resource_required", "overrides"]) },
+      chatConfig: pick(cfg, ["conv_template", "context_window_size", "sliding_window_size", "prefill_chunk_size", "temperature", "top_p", "repetition_penalty", "frequency_penalty", "presence_penalty", "model_type", "quantization"]),
+    };
+  }
+
+  // schema: the reply schema the app sends with this request (assistant-ask.ts requestAskSchema), decoded against
+  // (XGrammar); none when null. The decoding settings come from the runner (the app's own, local-model.ts answer()).
+  // 2026-10-31: a generation past opts.timeoutMs is interrupted and marked cancelled; finish_reason "length" = cut off.
+  async function generate(job, opts = {}) {
+    const t0 = performance.now();
+    let cancelled = false;
+    const timer = opts.timeoutMs ? setTimeout(() => { cancelled = true; engine.interruptGenerate(); }, opts.timeoutMs) : null;
+    try {
+      const r = await engine.chat.completions.create({
+        messages: [{ role: "system", content: job.system }, { role: "user", content: job.user }],
+        temperature: opts.temperature ?? 0,
+        ...(opts.topP !== undefined ? { top_p: opts.topP } : {}),
+        ...(opts.seed !== undefined ? { seed: opts.seed } : {}),
+        max_tokens: opts.maxTokens ?? 600,
+        ...(job.schema ? { response_format: { type: "json_object", schema: JSON.stringify(job.schema) } } : {}),
+        ...(opts.noThinking ? { extra_body: { enable_thinking: false } } : {}),
+      });
+      const c = r.choices?.[0] ?? {};
+      const text = c.message?.content ?? "";
+      log(`#${job.id} ${Math.round(performance.now() - t0)} ms: ${text.slice(0, 160).replace(/\s+/g, " ")}`);
+      return { id: job.id, text, ms: Math.round(performance.now() - t0), finishReason: c.finish_reason ?? null, usage: r.usage ?? null, cancelled };
+    } catch (e) {
+      log(`#${job.id} failed: ${e}`);
+      return { id: job.id, text: "", ms: Math.round(performance.now() - t0), error: String(e), cancelled };
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function storage() {
+    const est = await navigator.storage?.estimate?.().catch(() => null);
+    const m = performance.memory;
+    return { usage: est?.usage ?? null, quota: est?.quota ?? null, jsHeapUsed: m?.usedJSHeapSize ?? null, jsHeapLimit: m?.jsHeapSizeLimit ?? null };
+  }
+  // this origin's copy of one model, in this browser profile only (the runner bounds what the spike's profile keeps)
+  async function evict(modelId, record) {
+    const appConfig = await appConfigOf(record ?? null);
+    if (engineModel === modelId) { await engine.unload(); engine = null; engineModel = null; }
+    await lib.deleteModelAllInfoInCache(modelId, appConfig);
+  }
+  async function browserInfo() {
+    const hints = await navigator.userAgentData?.getHighEntropyValues?.(["fullVersionList", "platformVersion", "architecture"]).catch(() => null);
+    return { userAgent: navigator.userAgent, fullVersionList: hints?.fullVersionList ?? null, platformVersion: hints?.platformVersion ?? null, architecture: hints?.architecture ?? null };
+  }
+
+  // The runner's entry points (2026-10-31: load and generate apart, so a record has the load time on its own).
+  window.spike = { gpuInfo, cacheState, load, generate, storage, evict, browserInfo };
+
+  gpuInfo().then((g) => { $("gpu").textContent = g.ok ? `WebGPU: ${g.vendor} ${g.architecture} · shader-f16 ${g.f16 ? "yes" : "no"}` : `WebGPU: ${g.why}`; });
+  $("run").onclick = async () => {
+    $("status").textContent = "running…";
+    const loaded = await window.spike.load($("model").value.trim());
+    const result = await window.spike.generate({ id: 0, system: $("system").value, user: $("user").value });
+    $("out").textContent = JSON.stringify({ loaded, result }, null, 2);
+    $("status").textContent = "done";
+  };
+</script>
+</body>
+</html>

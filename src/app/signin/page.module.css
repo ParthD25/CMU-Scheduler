@@ -1,0 +1,19 @@
+.page { min-height: 100dvh; display: grid; place-items: center; padding: 48px 20px; background: var(--paper-2); }
+.column { width: min(440px, 100%); }
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.mark { display: grid; place-items: center; width: 44px; height: 44px; background: var(--spine); color: var(--spine-text); font: 26px var(--font-display); border-top: 3px solid var(--red); }
+.college { font-weight: 600; font-size: 17px; }
+.brand :global(.muted) { font-size: 13px; }
+.card { padding: 32px; border: 1px solid var(--rule); border-top: 3px solid var(--red); background: var(--paper); }
+.eyebrow { font: 11px var(--font-mono); letter-spacing: .12em; color: var(--ink-2); margin-bottom: 14px; }
+.card h1 { font: 600 32px/1.15 var(--font-display); letter-spacing: -.02em; }
+.intro { color: var(--ink-2); margin: 14px 0 24px; line-height: 1.6; }
+.google { width: 100%; min-height: 44px; margin-bottom: 16px; }
+.local { border-left: 3px solid var(--ink-2); padding: 12px 14px; margin: 0 0 20px; background: var(--paper-2); font-size: 13px; line-height: 1.6; }
+.local p { margin-top: 6px; }
+.help { color: var(--ink-2); font-size: 12px; line-height: 1.6; margin-top: 10px; }
+.footer { margin-top: 22px; font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.linkButton { padding: 0; color: var(--ink); text-decoration: underline; margin-top: 6px; font-size: inherit; }
+.policy { padding-left: 18px; margin-top: 14px; }
+.policy li + li { margin-top: 6px; }
+@media (max-width: 480px) { .page { padding: 28px 16px; } .card { padding: 24px; } }

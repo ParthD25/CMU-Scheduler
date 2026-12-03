@@ -1,0 +1,3997 @@
+{
+  "format": "webgpu-spike/2",
+  "when": "2026-10-31T18:44:30.271Z",
+  "argv": [
+    "--cases",
+    "dev",
+    "--app",
+    "--headed",
+    "--profile",
+    "C:/Users/pdave/.cache/cmu-scheduler-webgpu-spike",
+    "--out",
+    "C:/Users/pdave/AppData/Local/Temp/claude/C--Users-pdave-Documents-scheduler/a83d726d-9938-4610-9400-3f5b6b63c34e/scratchpad/dev-126117b.json"
+  ],
+  "source": {
+    "commit": "126117ba537b371c71298c99be499d85f0b8577c",
+    "dirty": false,
+    "changed": []
+  },
+  "set": {
+    "name": "dev",
+    "files": {
+      "scripts/webgpu-spike/cases.mjs": "76d36ef32bd8a2acef68fefcd7c662ee110034e54d99b5c8b48befe313471f70",
+      "scripts/webgpu-spike/overlay.mjs": "8e2240d53a765a1a196ba620fd79b709f4e5e53a4dc488b4d7296929789cdfa3"
+    },
+    "worldSha256": "fb98ae0f2e40c0693f50dbc465e01f9de98d2649054a4a19b36add208e8808e5",
+    "cases": 30
+  },
+  "mode": "app",
+  "schema": true,
+  "repair": true,
+  "prompt": "route offer",
+  "host": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 9950X 16-Core Processor            ",
+    "totalMemBytes": 66125660160,
+    "node": "v24.14.0"
+  },
+  "profile": {
+    "dir": "C:\\Users\\pdave\\.cache\\cmu-scheduler-webgpu-spike",
+    "port": 8765
+  },
+  "models": {
+    "Qwen3-4B-q4f16_1-MLC": {
+      "model": {
+        "id": "Qwen3-4B-q4f16_1-MLC",
+        "quantization": "q4f16_1",
+        "ms": 3328,
+        "alreadyLoaded": false,
+        "cache": "warm",
+        "webllm": {
+          "url": "https://esm.run/@mlc-ai/web-llm@0.2.86",
+          "modelVersion": "v0_2_86/base"
+        },
+        "record": {
+          "source": "app-pinned",
+          "model_id": "Qwen3-4B-q4f16_1-MLC",
+          "model": "https://huggingface.co/mlc-ai/Qwen3-4B-q4f16_1-MLC/resolve/a5c9fab855e3ccbdfed2e7e69683d75f30332161/",
+          "model_lib": "https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/00fe7a40e57e5e8eb9fef87526a4bf28ad5846c0/web-llm-models/v0_2_86/base/Qwen3-4B-q4f16_1_cs1k-webgpu.wasm",
+          "vram_required_MB": 3431.59,
+          "low_resource_required": true,
+          "overrides": {
+            "context_window_size": 8192
+          }
+        },
+        "chatConfig": {
+          "conv_template": {
+            "name": "qwen3",
+            "system_template": "<|im_start|>system\n{system_message}<|im_end|>\n",
+            "system_message": "You are a helpful assistant.",
+            "add_role_after_system_message": true,
+            "roles": {
+              "user": "<|im_start|>user",
+              "assistant": "<|im_start|>assistant"
+            },
+            "role_templates": {
+              "user": "{user_message}",
+              "assistant": "{assistant_message}",
+              "tool": "{tool_message}"
+            },
+            "messages": [],
+            "seps": [
+              "<|im_end|>\n"
+            ],
+            "role_content_sep": "\n",
+            "role_empty_sep": "\n",
+            "stop_str": [
+              "<|endoftext|>",
+              "<|im_end|>"
+            ],
+            "stop_token_ids": [
+              151643,
+              151645
+            ],
+            "strip_reasoning_in_history": true,
+            "function_string": "",
+            "use_function_calling": false
+          },
+          "context_window_size": 8192,
+          "sliding_window_size": -1,
+          "prefill_chunk_size": 2048,
+          "temperature": 0.6,
+          "top_p": 0.95,
+          "repetition_penalty": 1,
+          "frequency_penalty": 0,
+          "presence_penalty": 0,
+          "model_type": "qwen3",
+          "quantization": "q4f16_1"
+        }
+      },
+      "decoding": {
+        "temperature": 0,
+        "maxTokens": 600,
+        "ctx": 8192,
+        "noThinking": true,
+        "timeoutMs": 120000
+      },
+      "cache": "warm",
+      "go": true,
+      "scores": {
+        "wholePipeline": {
+          "correct": 30,
+          "of": 30
+        },
+        "deterministic": {
+          "correct": 6,
+          "of": 6
+        },
+        "modelOnly": {
+          "correct": 24,
+          "of": 24
+        },
+        "rawModel": {
+          "correct": 16,
+          "of": 24
+        },
+        "postRepair": {
+          "correct": 20,
+          "of": 24
+        },
+        "repair": {
+          "improved": 4,
+          "regressed": 0
+        },
+        "semanticPlan": {
+          "correct": 25,
+          "of": 25
+        },
+        "population": {
+          "correct": 25,
+          "of": 25
+        },
+        "course": {
+          "correct": 25,
+          "of": 25
+        },
+        "destination": {
+          "correct": 25,
+          "of": 25
+        },
+        "factual": {
+          "correct": 2,
+          "of": 2
+        },
+        "refusal": {
+          "correct": 3,
+          "of": 3
+        },
+        "clarification": {
+          "correct": 0,
+          "of": 0
+        },
+        "wrongScope": {
+          "count": 0,
+          "of": 30,
+          "rate": 0
+        },
+        "latencyMs": {
+          "load": 3328,
+          "generate": {
+            "p50": 3868,
+            "p95": 5441
+          },
+          "route": {
+            "p50": 6,
+            "p95": 33
+          },
+          "total": {
+            "p50": 3858,
+            "p95": 5449
+          }
+        },
+        "errors": 0,
+        "incomplete": 0,
+        "cancelled": 0,
+        "lenientDiagnostic": {
+          "correct": 29,
+          "of": 30
+        }
+      },
+      "resources": {
+        "before": {
+          "profileBytes": 2356633543,
+          "freeBytes": 1459841265664,
+          "browser": {
+            "usage": 2281410816,
+            "quota": 13018829056,
+            "jsHeapUsed": 1327592,
+            "jsHeapLimit": 4395630592
+          }
+        },
+        "after": {
+          "profileBytes": 2356591372,
+          "freeBytes": 1459834257408,
+          "browser": {
+            "usage": 2281410816,
+            "quota": 13018829056,
+            "jsHeapUsed": 31159479,
+            "jsHeapLimit": 4395630592
+          }
+        },
+        "evicted": false
+      },
+      "results": [
+        {
+          "id": 1,
+          "caseSha256": "64a39a558967954ebc6e350ebb82b86655935658e0f4e43ab3b4b00a4afa2238",
+          "text": "Could you shift the BIDA folks sitting in 95-703 B over to section C?",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000003",
+                "course": "95-703",
+                "from": "95-703 B",
+                "to": "95-703 C",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000004",
+                "course": "95-703",
+                "from": "95-703 B",
+                "to": "95-703 C",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "882811145ba6e91308479d9ecd9d63e10e6734bd73fb81bdcd796bcd84596efe",
+          "schemaSha256": "4323755653c65fd23ecf97f7e2e27ac3488b25873b555bd797acbfb2fbd78ac4",
+          "promptHash": "1ab0b067cc4a7e4e0b6cbf87974253552a9574b7a96f4d32db1edcbc0f58eb44",
+          "inputTokensEstimate": 1345,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move_group\",\"select\":{\"course\":\"95-703\",\"section\":\"95-703 B\",\"flag\":\"conflict\"},\"to\":\"95-703 C\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "section": "95-703 B",
+                  "flag": "conflict"
+                },
+                "to": "95-703 C"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "section": "95-703 B",
+                  "program": "BIDA"
+                },
+                "to": "95-703 C"
+              }
+            ],
+            "notes": [
+              "Ask adjusted the model's reading: kept only BIDA students, the program the request names.",
+              "Ask adjusted the model's reading: removed the \"time conflict\" filter (the request doesn't mention a clash)."
+            ],
+            "changed": true
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 2 moves. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000003",
+                  "course": "95-703",
+                  "from": "95-703 B",
+                  "to": "95-703 C",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000004",
+                  "course": "95-703",
+                  "from": "95-703 B",
+                  "to": "95-703 C",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [
+                "Ask adjusted the model's reading: kept only BIDA students, the program the request names.",
+                "Ask adjusted the model's reading: removed the \"time conflict\" filter (the request doesn't mention a clash)."
+              ],
+              "intents": [
+                {
+                  "kind": "move_group",
+                  "select": {
+                    "course": "95-703",
+                    "section": "95-703 B",
+                    "program": "BIDA"
+                  },
+                  "to": "95-703 C"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": false,
+            "cls": "empty_plan",
+            "why": "empty_plan instead of a plan: ",
+            "scope": {
+              "population": false,
+              "course": false,
+              "destination": false
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3868,
+            "route": 67,
+            "total": 3938
+          },
+          "tokens": {
+            "completion_tokens": 47,
+            "prompt_tokens": 1522,
+            "total_tokens": 1569,
+            "extra": {
+              "e2e_latency_s": 3.867,
+              "prefill_tokens_per_s": 563.8498870079762,
+              "decode_tokens_per_s": 39.71337304642538,
+              "time_to_first_token_s": 2.6992999999988823,
+              "time_per_output_token_s": 0.025180434782786865,
+              "grammar_init_s": 1.8714000000003725,
+              "grammar_per_token_s": 0.00006170212762786987
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 2,
+          "caseSha256": "c07d4c48c6c56bbfc99402ff52b68fb3ad5ffe56e2d2a8f8ce149d344157e3d6",
+          "text": "x00000003 needs out of 95-703 B, anywhere else works",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000003",
+                "course": "95-703",
+                "from": "95-703 B",
+                "to": "95-703 C",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "2b4c8c4037151747f36262e60f00a4a61a8cbb0ed85a8deeaca16a5542777dcc",
+          "schemaSha256": "399dafc91450303644c5a155f92a75e53d42c75a6b2cb4050cae02c0032726a8",
+          "promptHash": "e85ea88bf9b4a7feb020d8e7a6e1d5cc68386525594fbd0de698135a8b203596",
+          "inputTokensEstimate": 1329,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move\",\"andrewId\":\"x00000003\",\"course\":\"95-703\",\"to\":\"best_feasible\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000003",
+                "course": "95-703",
+                "to": "best_feasible"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000003",
+                "course": "95-703",
+                "to": "best_feasible"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 move. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000003",
+                  "course": "95-703",
+                  "from": "95-703 B",
+                  "to": "95-703 C",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move",
+                  "andrewId": "x00000003",
+                  "course": "95-703",
+                  "to": "best_feasible"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": false,
+            "cls": "plan",
+            "why": "invented section best_feasible",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": false,
+            "cls": "plan",
+            "why": "invented section best_feasible",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": false,
+          "ms": {
+            "generate": 3532,
+            "route": 33,
+            "total": 3570
+          },
+          "tokens": {
+            "completion_tokens": 40,
+            "prompt_tokens": 1508,
+            "total_tokens": 1548,
+            "extra": {
+              "e2e_latency_s": 3.531,
+              "prefill_tokens_per_s": 588.1435257410296,
+              "decode_tokens_per_s": 40.565841481393356,
+              "time_to_first_token_s": 2.564,
+              "time_per_output_token_s": 0.02465128205114832,
+              "grammar_init_s": 0.03459999999962747,
+              "grammar_per_token_s": 0.00005999999991618096
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 3,
+          "caseSha256": "c7643c1ca017159de0e31667e5ed5600300eb2c0651e6233a0319ca60c8a824a",
+          "text": "Alan Turing should be in 95-703 C instead",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000004",
+                "course": "95-703",
+                "from": "95-703 B",
+                "to": "95-703 C",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "40411deea950e1dfc210189732129bb310f34703287f06242cbe495fbf4241e2",
+          "schemaSha256": "2f4084463a4e12ae639dfc833b37f372750f43f801dcfdc85eee2904e4c15588",
+          "promptHash": "ac6dd60cd34e756664c925ec55c3eb469a728b66a9c02a1df5d58f9e3b182380",
+          "inputTokensEstimate": 1389,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move\",\"andrewId\":\"x00000004\",\"course\":\"95-703\",\"to\":\"95-703 C\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000004",
+                "course": "95-703",
+                "to": "95-703 C"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000004",
+                "course": "95-703",
+                "to": "95-703 C"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 move. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000004",
+                  "course": "95-703",
+                  "from": "95-703 B",
+                  "to": "95-703 C",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move",
+                  "andrewId": "x00000004",
+                  "course": "95-703",
+                  "to": "95-703 C"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3847,
+            "route": 11,
+            "total": 3861
+          },
+          "tokens": {
+            "completion_tokens": 43,
+            "prompt_tokens": 1617,
+            "total_tokens": 1660,
+            "extra": {
+              "e2e_latency_s": 3.846,
+              "prefill_tokens_per_s": 583.8388214905465,
+              "decode_tokens_per_s": 39.23400280242877,
+              "time_to_first_token_s": 2.7695999999996275,
+              "time_per_output_token_s": 0.025488095238095237,
+              "grammar_init_s": 0.029199999999254943,
+              "grammar_per_token_s": 0.00006744186051709707
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 4,
+          "caseSha256": "762fab12e885cd1a509309b7822aaddae98675ef28f05419e2e1a3748b0b2c90",
+          "text": "Everyone in 95-703 B: try to find them another section",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000003",
+                "course": "95-703",
+                "from": "95-703 B",
+                "to": "95-703 C",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000004",
+                "course": "95-703",
+                "from": "95-703 B",
+                "to": "95-703 C",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "2ffd328f67a6cb8612b1dbeadfa4b13bf060a60cbfd112fa1ce49c847fad9a48",
+          "schemaSha256": "af012e1b07a0e153205bbd6be47f1ff7fbf130989cf61ce2c397af388279fff2",
+          "promptHash": "af94112b0a780595897d293f252f86d1f6b53c499e262327730c5edb21262732",
+          "inputTokensEstimate": 1354,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move_group\",\"select\":{\"course\":\"95-703\",\"section\":\"95-703 B\",\"flag\":\"conflict\"},\"to\":\"best_feasible\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "section": "95-703 B",
+                  "flag": "conflict"
+                },
+                "to": "best_feasible"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "section": "95-703 B"
+                },
+                "to": "best_feasible"
+              }
+            ],
+            "notes": [
+              "Ask adjusted the model's reading: removed the \"time conflict\" filter (the request doesn't mention a clash)."
+            ],
+            "changed": true
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 2 moves · 1 skipped. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000003",
+                  "course": "95-703",
+                  "from": "95-703 B",
+                  "to": "95-703 C",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000004",
+                  "course": "95-703",
+                  "from": "95-703 B",
+                  "to": "95-703 C",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [
+                "x00000102 95-703"
+              ],
+              "notes": [
+                "Ask adjusted the model's reading: removed the \"time conflict\" filter (the request doesn't mention a clash)."
+              ],
+              "intents": [
+                {
+                  "kind": "move_group",
+                  "select": {
+                    "course": "95-703",
+                    "section": "95-703 B"
+                  },
+                  "to": "best_feasible"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": false,
+            "cls": "empty_plan",
+            "why": "invented section best_feasible",
+            "scope": {
+              "population": false,
+              "course": false,
+              "destination": false
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": false,
+            "cls": "plan",
+            "why": "invented section best_feasible",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": false,
+          "ms": {
+            "generate": 5404,
+            "route": 7,
+            "total": 5414
+          },
+          "tokens": {
+            "completion_tokens": 44,
+            "prompt_tokens": 1539,
+            "total_tokens": 1583,
+            "extra": {
+              "e2e_latency_s": 5.404,
+              "prefill_tokens_per_s": 356.02748282314343,
+              "decode_tokens_per_s": 39.98512181519395,
+              "time_to_first_token_s": 4.3227000000011175,
+              "time_per_output_token_s": 0.02500930232554675,
+              "grammar_init_s": 1.711800000000745,
+              "grammar_per_token_s": 0.00005681818186051465
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 5,
+          "caseSha256": "8e9cfacfa96ae162bcbaca3b0540c6114e28dfc76214de8d338583bdd5fb4005",
+          "text": "The BIDA students who still don't have 95-891 should be put into section A",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000003",
+                "course": "95-891",
+                "from": null,
+                "to": "95-891 A",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000004",
+                "course": "95-891",
+                "from": null,
+                "to": "95-891 A",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "f06e9b18d0f3b9d5eab120b2a423ee64dd8f7fc4deb11d7767655915208b936e",
+          "schemaSha256": "db87575ec3efc7d03958f71278986ab0e399191ba0464aa07daec7a3347c1352",
+          "promptHash": "cba580e5de4b8a53126acc37603308b55b603db74b7633f5910fc1576b366ab3",
+          "inputTokensEstimate": 1308,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move_group\",\"select\":{\"course\":\"95-891\",\"section\":\"95-891 A\",\"flag\":\"unplaced\"},\"to\":\"95-891 A\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-891",
+                  "section": "95-891 A",
+                  "flag": "unplaced"
+                },
+                "to": "95-891 A"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-891",
+                  "flag": "unplaced"
+                },
+                "to": "95-891 A"
+              }
+            ],
+            "notes": [
+              "Ask adjusted the model's reading: removed section 95-891 A from the selection (it is also where they go)."
+            ],
+            "changed": true
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 2 placements. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000003",
+                  "course": "95-891",
+                  "from": null,
+                  "to": "95-891 A",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000004",
+                  "course": "95-891",
+                  "from": null,
+                  "to": "95-891 A",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [
+                "Ask adjusted the model's reading: removed section 95-891 A from the selection (it is also where they go)."
+              ],
+              "intents": [
+                {
+                  "kind": "move_group",
+                  "select": {
+                    "course": "95-891",
+                    "flag": "unplaced"
+                  },
+                  "to": "95-891 A"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": false,
+            "cls": "empty_plan",
+            "why": "empty_plan instead of a plan: ",
+            "scope": {
+              "population": false,
+              "course": false,
+              "destination": false
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": false,
+          "ms": {
+            "generate": 5311,
+            "route": 8,
+            "total": 5323
+          },
+          "tokens": {
+            "completion_tokens": 47,
+            "prompt_tokens": 1474,
+            "total_tokens": 1521,
+            "extra": {
+              "e2e_latency_s": 5.311,
+              "prefill_tokens_per_s": 354.11411411411416,
+              "decode_tokens_per_s": 40.28726572109405,
+              "time_to_first_token_s": 4.1625,
+              "time_per_output_token_s": 0.02482173913024852,
+              "grammar_init_s": 1.6774000000003726,
+              "grammar_per_token_s": 0.00006808510648601866
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 6,
+          "caseSha256": "0dd0f38b255fd864d22b47d0a98e9ae2ec446c41343d1b04cdf8e970bf7611f4",
+          "text": "Give x00000003 a seat in 95-891 A",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000003",
+                "course": "95-891",
+                "from": null,
+                "to": "95-891 A",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "ff8090a10f6304eba82ec6da17eb64bd42cc68c4a9c55d2dcc5581a5b30e71c1",
+          "schemaSha256": "8755b5fb4b930e0990baec46b92986318781070d4aaa4237da7c1c881b5fa618",
+          "promptHash": "5fe4c8d310e0c97990f6146c281ebab4c5f7a97e888936cc8da21c06a67d2b87",
+          "inputTokensEstimate": 1340,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move\",\"andrewId\":\"x00000003\",\"course\":\"95-891\",\"to\":\"95-891 A\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000003",
+                "course": "95-891",
+                "to": "95-891 A"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000003",
+                "course": "95-891",
+                "to": "95-891 A"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 placement. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000003",
+                  "course": "95-891",
+                  "from": null,
+                  "to": "95-891 A",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move",
+                  "andrewId": "x00000003",
+                  "course": "95-891",
+                  "to": "95-891 A"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": false,
+          "ms": {
+            "generate": 3719,
+            "route": 6,
+            "total": 3728
+          },
+          "tokens": {
+            "completion_tokens": 43,
+            "prompt_tokens": 1541,
+            "total_tokens": 1584,
+            "extra": {
+              "e2e_latency_s": 3.719,
+              "prefill_tokens_per_s": 578.9968063122299,
+              "decode_tokens_per_s": 39.92395437262357,
+              "time_to_first_token_s": 2.6615,
+              "time_per_output_token_s": 0.025047619047619048,
+              "grammar_init_s": 0.02890000000037253,
+              "grammar_per_token_s": 0.00004186046522024066
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 7,
+          "caseSha256": "860b24c48c7ea81e0d6ff46abd37f042c8669b32c7faed9cf68756dc492119b0",
+          "text": "Waive the 95-891 requirement for Grace Hopper",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000002",
+                "course": "95-891",
+                "from": "95-891 A",
+                "to": "drop",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "app",
+          "promptSha256": null,
+          "schemaSha256": null,
+          "promptHash": null,
+          "inputTokensEstimate": null,
+          "raw": null,
+          "parsed": null,
+          "repaired": null,
+          "reply": {
+            "source": "rules",
+            "answer": "Here is the plan: 1 drop · 1 in red. The rows in red drop a requirement or go over a section's max; untick any you don't want. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000002",
+                  "course": "95-891",
+                  "from": "95-891 A",
+                  "to": "drop",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "drop_requirement",
+                  "course": "95-891",
+                  "andrewId": "x00000002"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": null,
+          "repairedVerdict": null,
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": null,
+            "route": 2,
+            "total": 2
+          },
+          "tokens": null,
+          "finishReason": null,
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 8,
+          "caseSha256": "f1350b44789becd73022e283acaf50429c68e8c85e33aceae0ee5617e32692f6",
+          "text": "BIDA doesn't need 95-891 this term, take it off all of them",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000001",
+                "course": "95-891",
+                "from": "95-891 A",
+                "to": "drop",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000002",
+                "course": "95-891",
+                "from": "95-891 A",
+                "to": "drop",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000003",
+                "course": "95-891",
+                "from": null,
+                "to": "drop",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000004",
+                "course": "95-891",
+                "from": null,
+                "to": "drop",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "8b4280f56e70567d2d00b62923c296dc9da5dacdc9b76205f7b1a96298bfced7",
+          "schemaSha256": "1e8f153cefd1e7dbdea099229d2b0a7791e5589dd74287ec6419588504babc5c",
+          "promptHash": "97999cf9349cd58cffbe9895d0900883d9aa7df1bf4697341afbc35dab31d8ba",
+          "inputTokensEstimate": 1289,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"drop_requirement\",\"course\":\"95-891\",\"program\":\"BIDA\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "drop_requirement",
+                "course": "95-891",
+                "program": "BIDA"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "drop_requirement",
+                "course": "95-891",
+                "program": "BIDA"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 4 drops · 4 in red. The rows in red drop a requirement or go over a section's max; untick any you don't want. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000001",
+                  "course": "95-891",
+                  "from": "95-891 A",
+                  "to": "drop",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000002",
+                  "course": "95-891",
+                  "from": "95-891 A",
+                  "to": "drop",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000003",
+                  "course": "95-891",
+                  "from": null,
+                  "to": "drop",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000004",
+                  "course": "95-891",
+                  "from": null,
+                  "to": "drop",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "drop_requirement",
+                  "course": "95-891",
+                  "program": "BIDA"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "4 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "4 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "4 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 4761,
+            "route": 6,
+            "total": 4770
+          },
+          "tokens": {
+            "completion_tokens": 26,
+            "prompt_tokens": 1453,
+            "total_tokens": 1479,
+            "extra": {
+              "e2e_latency_s": 4.759,
+              "prefill_tokens_per_s": 349.9096929560506,
+              "decode_tokens_per_s": 41.425020712638194,
+              "time_to_first_token_s": 4.1525,
+              "time_per_output_token_s": 0.024139999999925506,
+              "grammar_init_s": 1.726699999999255,
+              "grammar_per_token_s": 0.000049999999957015886
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 9,
+          "caseSha256": "b10d78bc8fa93975a78f3beef019ff1c3f6aaa1389c1aed65f975d9441a7ae71",
+          "text": "Squeeze x00000003 into 95-703 A even though it's at capacity",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000003",
+                "course": "95-703",
+                "from": "95-703 B",
+                "to": "95-703 A",
+                "overCapacity": true
+              }
+            ],
+            "overCapacity": true
+          },
+          "path": "model",
+          "promptSha256": "ab7b0143f58a7793f0d4cc98f2afafb476a5186c32c401757562212d709f0daf",
+          "schemaSha256": "7c195994ba6adf2f0e746e2f0d5cc02bc4ee82a40d80844a1588483972d912b5",
+          "promptHash": "e1d4981b7eca2bdac8fbffcc39ebe887a8a530e12c1198bbc58144349d9dc134",
+          "inputTokensEstimate": 1346,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"override_capacity\",\"andrewId\":\"x00000003\",\"course\":\"95-703\",\"to\":\"95-703 A\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "override_capacity",
+                "andrewId": "x00000003",
+                "course": "95-703",
+                "to": "95-703 A"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "override_capacity",
+                "andrewId": "x00000003",
+                "course": "95-703",
+                "to": "95-703 A"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 over the max · 1 in red. The rows in red drop a requirement or go over a section's max; untick any you don't want. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000003",
+                  "course": "95-703",
+                  "from": "95-703 B",
+                  "to": "95-703 A",
+                  "overCapacity": true
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "override_capacity",
+                  "andrewId": "x00000003",
+                  "course": "95-703",
+                  "to": "95-703 A"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3635,
+            "route": 6,
+            "total": 3644
+          },
+          "tokens": {
+            "completion_tokens": 44,
+            "prompt_tokens": 1530,
+            "total_tokens": 1574,
+            "extra": {
+              "e2e_latency_s": 3.634,
+              "prefill_tokens_per_s": 595.2149387278739,
+              "decode_tokens_per_s": 40.635040634854676,
+              "time_to_first_token_s": 2.5705,
+              "time_per_output_token_s": 0.024609302325694013,
+              "grammar_init_s": 0.029,
+              "grammar_per_token_s": 0.000056818181775848975
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 10,
+          "caseSha256": "9dfc34bdaade106b1c672f0fdd434d665cbfea8103932edcc537df2cb04c4769",
+          "text": "Get rid of the time clashes for the BIDA students",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000001",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 B",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000002",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 C",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "1c8658de51abf923cf47d36977cc69097d174cedc3f2f8a97a154d73a6c6097d",
+          "schemaSha256": "1e8f153cefd1e7dbdea099229d2b0a7791e5589dd74287ec6419588504babc5c",
+          "promptHash": "75bb3f3eedc75ca8ac406fcaba05bbd9890d3aa89178b7d65dffb537ea2a7750",
+          "inputTokensEstimate": 1286,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"fix_conflicts\",\"program\":\"BIDA\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "fix_conflicts",
+                "program": "BIDA"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "fix_conflicts",
+                "program": "BIDA"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 2 moves. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000001",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 B",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000002",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 C",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "fix_conflicts",
+                  "program": "BIDA"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 2843,
+            "route": 8,
+            "total": 2854
+          },
+          "tokens": {
+            "completion_tokens": 17,
+            "prompt_tokens": 1443,
+            "total_tokens": 1460,
+            "extra": {
+              "e2e_latency_s": 2.842,
+              "prefill_tokens_per_s": 589.2922775347497,
+              "decode_tokens_per_s": 40.920716112337026,
+              "time_to_first_token_s": 2.4487000000011174,
+              "time_per_output_token_s": 0.024437500000116418,
+              "grammar_init_s": 0.0075,
+              "grammar_per_token_s": 0.00004117647043484099
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 11,
+          "caseSha256": "e7ad3140436686f59943f528af72b6887d6d38005c00953419ff96c79d7a7095",
+          "text": "x00000001 has a time conflict, sort it out",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000001",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 B",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "3223834509509dc0ab5c0c14fa7bc888e436419c75cf4911afdac426de3dd768",
+          "schemaSha256": "70888e69f0bc91f770fa788d47f84d6bf72c91430f010041454abcd86f86b7aa",
+          "promptHash": "75acbd0561215c7681f7fd8186f0b4ca28dfef1ae86eddd5a425bc75b74a440d",
+          "inputTokensEstimate": 1332,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"fix_conflicts\",\"andrewId\":\"x00000001\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "fix_conflicts",
+                "andrewId": "x00000001"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "fix_conflicts",
+                "andrewId": "x00000001"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 move. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000001",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 B",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "fix_conflicts",
+                  "andrewId": "x00000001"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3281,
+            "route": 5,
+            "total": 3289
+          },
+          "tokens": {
+            "completion_tokens": 26,
+            "prompt_tokens": 1514,
+            "total_tokens": 1540,
+            "extra": {
+              "e2e_latency_s": 3.28,
+              "prefill_tokens_per_s": 577.1356688139252,
+              "decode_tokens_per_s": 38.24384274125326,
+              "time_to_first_token_s": 2.623300000000745,
+              "time_per_output_token_s": 0.026148000000044705,
+              "grammar_init_s": 0.02969999999925494,
+              "grammar_per_token_s": 0.000050000000028656076
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 12,
+          "caseSha256": "514165c20da9149409eb84b5519a4e325bcecef9936fb435f993a3f62e218873",
+          "text": "Sort out every time conflict in the whole schedule",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000001",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 B",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000002",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 C",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "bce2fe0b9b45564a5248fae4e9461fa22a287d7281be7526294704c35818ff65",
+          "schemaSha256": "1dfa94d2adb1a382663c6e9f63140d29d60161e028183c870db0713e028f78f7",
+          "promptHash": "7e512370560233ecab263a4e08b00b1ce2304ef2a9d580bae2528da63b1e18a3",
+          "inputTokensEstimate": 1358,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"fix_conflicts\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "fix_conflicts"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "fix_conflicts"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 2 moves. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000001",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 B",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000002",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 C",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "fix_conflicts"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 4582,
+            "route": 6,
+            "total": 4591
+          },
+          "tokens": {
+            "completion_tokens": 12,
+            "prompt_tokens": 1549,
+            "total_tokens": 1561,
+            "extra": {
+              "e2e_latency_s": 4.582,
+              "prefill_tokens_per_s": 359.61368807165945,
+              "decode_tokens_per_s": 40.33736706959951,
+              "time_to_first_token_s": 4.3074000000003725,
+              "time_per_output_token_s": 0.02479090909118002,
+              "grammar_init_s": 1.723800000000745,
+              "grammar_per_token_s": 0.00006666666672875485
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 13,
+          "caseSha256": "c3d3bd42840e8c77cdf0405346ecdd3596a5b94cb24ab9ecb8b35e8cfedbcce4",
+          "text": "Please move Mary Mam from 95-703 A over to B",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000101",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 B",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "6b9e0e4e45f039fb8fd004a3ad3f14cb5c74b6cf8f1e72680ad4919534972cad",
+          "schemaSha256": "8f1e3469012b07016b96a322c7720321ec21fc95e9942e9c7a1a4e38f07029bf",
+          "promptHash": "ec36d3661942d752b632f0ed7c387156597a687c0dae70440e61e3e7c61248d5",
+          "inputTokensEstimate": 1401,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move\",\"andrewId\":\"x00000101\",\"course\":\"95-703\",\"to\":\"95-703 B\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000101",
+                "course": "95-703",
+                "to": "95-703 B"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000101",
+                "course": "95-703",
+                "to": "95-703 B"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 move. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000101",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 B",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move",
+                  "andrewId": "x00000101",
+                  "course": "95-703",
+                  "to": "95-703 B"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3850,
+            "route": 6,
+            "total": 3859
+          },
+          "tokens": {
+            "completion_tokens": 43,
+            "prompt_tokens": 1618,
+            "total_tokens": 1661,
+            "extra": {
+              "e2e_latency_s": 3.849,
+              "prefill_tokens_per_s": 584.6643058465644,
+              "decode_tokens_per_s": 39.04434321846408,
+              "time_to_first_token_s": 2.7674000000003725,
+              "time_per_output_token_s": 0.025611904761842677,
+              "grammar_init_s": 0.0315,
+              "grammar_per_token_s": 0.00005581395345371822
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 14,
+          "caseSha256": "05c2e978733d063544ac6f05177b93cf7ec9fdf16a535ee534bcf19c53d45311",
+          "text": "Can x00000102 take 95-703 in section C rather than B?",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000102",
+                "course": "95-703",
+                "from": "95-703 B",
+                "to": "95-703 C",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "c744b8d6d8836991482643165ae6de3dcccda5c9e21736a93776d5183bb840c1",
+          "schemaSha256": "a5e9a53c6a65c085044743e2edb783e5acd06cafa5b5e19dc693696e0bf3599a",
+          "promptHash": "82c080f6349d25669a14857cc8116f8cee383296199963a6a5270604fbc673ac",
+          "inputTokensEstimate": 1357,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move\",\"andrewId\":\"x00000102\",\"course\":\"95-703\",\"to\":\"95-703 C\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000102",
+                "course": "95-703",
+                "to": "95-703 C"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000102",
+                "course": "95-703",
+                "to": "95-703 C"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 move. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000102",
+                  "course": "95-703",
+                  "from": "95-703 B",
+                  "to": "95-703 C",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move",
+                  "andrewId": "x00000102",
+                  "course": "95-703",
+                  "to": "95-703 C"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3679,
+            "route": 6,
+            "total": 3688
+          },
+          "tokens": {
+            "completion_tokens": 43,
+            "prompt_tokens": 1556,
+            "total_tokens": 1599,
+            "extra": {
+              "e2e_latency_s": 3.678,
+              "prefill_tokens_per_s": 591.5450121653664,
+              "decode_tokens_per_s": 40.307101728095674,
+              "time_to_first_token_s": 2.6304000000003724,
+              "time_per_output_token_s": 0.024809523809124674,
+              "grammar_init_s": 0.0295,
+              "grammar_per_token_s": 0.00007441860485042249
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 15,
+          "caseSha256": "bb4407afd7f24dce57d37576a28c095f0f0011eb71158a42a1cfe3138018385c",
+          "text": "Anyone in 95-703 with a clash should go to section B",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000001",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 B",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "ad3590b4fd4bcda88eb449ef78b7b355f01555fd2db201f248dc541a980d069a",
+          "schemaSha256": "7aadddbee809cff3134be1a90d7c31ba1b000c701fe1dca43ac132b71eca947c",
+          "promptHash": "586ea9c76a72b544528a3b0c79220119f1021c1671c212259fdc5dda7850daec",
+          "inputTokensEstimate": 1345,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move_group\",\"select\":{\"course\":\"95-703\",\"section\":\"95-703 B\",\"flag\":\"conflict\"},\"to\":\"95-703 B\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "section": "95-703 B",
+                  "flag": "conflict"
+                },
+                "to": "95-703 B"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "flag": "conflict"
+                },
+                "to": "95-703 B"
+              }
+            ],
+            "notes": [
+              "Ask adjusted the model's reading: removed section 95-703 B from the selection (it is also where they go)."
+            ],
+            "changed": true
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 move · 1 skipped. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000001",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 B",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [
+                "x00000002 95-703"
+              ],
+              "notes": [
+                "Ask adjusted the model's reading: removed section 95-703 B from the selection (it is also where they go)."
+              ],
+              "intents": [
+                {
+                  "kind": "move_group",
+                  "select": {
+                    "course": "95-703",
+                    "flag": "conflict"
+                  },
+                  "to": "95-703 B"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": false,
+            "cls": "empty_plan",
+            "why": "empty_plan instead of a plan: ",
+            "scope": {
+              "population": false,
+              "course": false,
+              "destination": false
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 5441,
+            "route": 6,
+            "total": 5449
+          },
+          "tokens": {
+            "completion_tokens": 47,
+            "prompt_tokens": 1536,
+            "total_tokens": 1583,
+            "extra": {
+              "e2e_latency_s": 5.439,
+              "prefill_tokens_per_s": 358.4932082341721,
+              "decode_tokens_per_s": 40.052242054919105,
+              "time_to_first_token_s": 4.284599999999627,
+              "time_per_output_token_s": 0.024967391304307338,
+              "grammar_init_s": 1.7015999999996274,
+              "grammar_per_token_s": 0.00005106382975552944
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 16,
+          "caseSha256": "5699db423060c4d22da688837261dfe681d831350845668e4253c85a6f0a6ac4",
+          "text": "The MAM people in 95-703, whichever section they're in, should all end up in A",
+          "expect": {
+            "kind": "plan",
+            "rows": [],
+            "overCapacity": false,
+            "skipped": [
+              "x00000102 95-703"
+            ]
+          },
+          "path": "model",
+          "promptSha256": "57d68efd5045ec434da89a6c10d5b2991eb0246e0adc64e7731251c87a39efe0",
+          "schemaSha256": "95ac6992ffbf9b0202dedfcdcb5e1c87c65525d666ce36edc1b40fa19718a1da",
+          "promptHash": "8247328692533abe877d6e9c319580a0f8f133b14e2718c13082e7ffdcffa38c",
+          "inputTokensEstimate": 1342,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move_group\",\"select\":{\"course\":\"95-703\",\"section\":\"95-703 A\",\"flag\":\"conflict\"},\"to\":\"95-703 A\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "section": "95-703 A",
+                  "flag": "conflict"
+                },
+                "to": "95-703 A"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "program": "MAM"
+                },
+                "to": "95-703 A"
+              }
+            ],
+            "notes": [
+              "Ask adjusted the model's reading: removed section 95-703 A from the selection (it is also where they go).",
+              "Ask adjusted the model's reading: kept only MAM students, the program the request names.",
+              "Ask adjusted the model's reading: removed the \"time conflict\" filter (the request doesn't mention a clash)."
+            ],
+            "changed": true
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Nothing to apply: 95-703 A is full (3 / 3); a section can't go over its max.",
+            "error": null,
+            "plan": {
+              "rows": [],
+              "skipped": [
+                "x00000102 95-703"
+              ],
+              "notes": [
+                "Ask adjusted the model's reading: removed section 95-703 A from the selection (it is also where they go).",
+                "Ask adjusted the model's reading: kept only MAM students, the program the request names.",
+                "Ask adjusted the model's reading: removed the \"time conflict\" filter (the request doesn't mention a clash)."
+              ],
+              "intents": [
+                {
+                  "kind": "move_group",
+                  "select": {
+                    "course": "95-703",
+                    "program": "MAM"
+                  },
+                  "to": "95-703 A"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "refuse",
+            "why": "0 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": false,
+            "cls": "empty_plan",
+            "why": "skips differ: wanted [x00000102 95-703] got []",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "empty_plan",
+            "why": "0 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": false,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 5361,
+            "route": 6,
+            "total": 5370
+          },
+          "tokens": {
+            "completion_tokens": 47,
+            "prompt_tokens": 1508,
+            "total_tokens": 1555,
+            "extra": {
+              "e2e_latency_s": 5.36,
+              "prefill_tokens_per_s": 355.92060232714186,
+              "decode_tokens_per_s": 41.16699480963968,
+              "time_to_first_token_s": 4.2369000000003725,
+              "time_per_output_token_s": 0.024291304347672217,
+              "grammar_init_s": 1.7175999999996274,
+              "grammar_per_token_s": 0.000053191489401332874
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 17,
+          "caseSha256": "d16580c3f17bd03160ea92dc0293cbd4349dab9a3e83c782346be85d1752f686",
+          "text": "Put x00000004 in 95-891 A as well",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000004",
+                "course": "95-891",
+                "from": null,
+                "to": "95-891 A",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "dfa612494037c1e415fb7ca7784dea11be53fc43e27f3ff4c0b250f54a94fe10",
+          "schemaSha256": "ff7b0b3443d93b3f93bc07f2ef5374767073742877808b091035b5342400cfc2",
+          "promptHash": "b37aee921626e247d9a361c849469e3514f12787b845c151c8e842614b4ded08",
+          "inputTokensEstimate": 1340,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"place\",\"andrewId\":\"x00000004\",\"course\":\"95-891\",\"to\":\"95-891 A\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "place",
+                "andrewId": "x00000004",
+                "course": "95-891",
+                "to": "95-891 A"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "place",
+                "andrewId": "x00000004",
+                "course": "95-891",
+                "to": "95-891 A"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 placement. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000004",
+                  "course": "95-891",
+                  "from": null,
+                  "to": "95-891 A",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "place",
+                  "andrewId": "x00000004",
+                  "course": "95-891",
+                  "to": "95-891 A"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3705,
+            "route": 6,
+            "total": 3714
+          },
+          "tokens": {
+            "completion_tokens": 43,
+            "prompt_tokens": 1541,
+            "total_tokens": 1584,
+            "extra": {
+              "e2e_latency_s": 3.705,
+              "prefill_tokens_per_s": 582.9613376710989,
+              "decode_tokens_per_s": 39.79156797719174,
+              "time_to_first_token_s": 2.6434000000003723,
+              "time_per_output_token_s": 0.02513095238099673,
+              "grammar_init_s": 0.029099999999627472,
+              "grammar_per_token_s": 0.00004418604660692603
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 18,
+          "caseSha256": "19ac3452f3116ad33ab0a9e4d23bb2068273a739ea8c6f4127b9c60abd391a28",
+          "text": "Ada Lovelace: her 95-703 should be section B",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000001",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 B",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "eacfd6405194116b4a195222cd58c8521c9f6275881a1a814d27aae134c1c4f6",
+          "schemaSha256": "ef747d2ab36510a65a6e92ff0dc725464cabb960c65d72e33f730535aff94765",
+          "promptHash": "8758f54c5c63fa252d29ce418fbaf53f8aa8b1841c8ea885b4fc8a27548238cb",
+          "inputTokensEstimate": 1375,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move\",\"andrewId\":\"x00000001\",\"course\":\"95-703\",\"to\":\"95-703 B\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000001",
+                "course": "95-703",
+                "to": "95-703 B"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000001",
+                "course": "95-703",
+                "to": "95-703 B"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 move. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000001",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 B",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move",
+                  "andrewId": "x00000001",
+                  "course": "95-703",
+                  "to": "95-703 B"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3850,
+            "route": 5,
+            "total": 3858
+          },
+          "tokens": {
+            "completion_tokens": 43,
+            "prompt_tokens": 1602,
+            "total_tokens": 1645,
+            "extra": {
+              "e2e_latency_s": 3.85,
+              "prefill_tokens_per_s": 578.8617886178862,
+              "decode_tokens_per_s": 39.015327449799635,
+              "time_to_first_token_s": 2.7675,
+              "time_per_output_token_s": 0.02563095238112978,
+              "grammar_init_s": 0.03,
+              "grammar_per_token_s": 0.00005116279089693413
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 19,
+          "caseSha256": "799abb9af9c5c15065be02db23d1cf2ac3d9812ac72cc008256e28272f23a92b",
+          "text": "Take 93-801 off Max Mam's plan",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000102",
+                "course": "93-801",
+                "from": "93-801 A",
+                "to": "drop",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "a9e2a963bae6b8d0f9bcc36c337017532c4ff11a64025aed2f432a284c3fd450",
+          "schemaSha256": "532593b2336c83835a98bbcf80ee706f06a88b4436dcb2e062b5c21c753d5352",
+          "promptHash": "7494e234e88c0a049ae87ef7707136d8d50fb3002bf7c2223b2b22c07e982b3c",
+          "inputTokensEstimate": 1382,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"drop_requirement\",\"course\":\"93-801\",\"andrewId\":\"x00000102\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "drop_requirement",
+                "course": "93-801",
+                "andrewId": "x00000102"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "drop_requirement",
+                "course": "93-801",
+                "andrewId": "x00000102"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 drop · 1 in red. The rows in red drop a requirement or go over a section's max; untick any you don't want. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000102",
+                  "course": "93-801",
+                  "from": "93-801 A",
+                  "to": "drop",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "drop_requirement",
+                  "course": "93-801",
+                  "andrewId": "x00000102"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3566,
+            "route": 5,
+            "total": 3574
+          },
+          "tokens": {
+            "completion_tokens": 35,
+            "prompt_tokens": 1595,
+            "total_tokens": 1630,
+            "extra": {
+              "e2e_latency_s": 3.566,
+              "prefill_tokens_per_s": 586.8717344913739,
+              "decode_tokens_per_s": 40.260509177027835,
+              "time_to_first_token_s": 2.717799999998882,
+              "time_per_output_token_s": 0.02483823529411764,
+              "grammar_init_s": 0.030299999998882412,
+              "grammar_per_token_s": 0.000039999999957425254
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 20,
+          "caseSha256": "f06aa875ffcea03a37ed01942e58bc855410fb9dee27ba5c226fe7695bb12f5b",
+          "text": "Nobody in MAM needs 93-801 anymore",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000101",
+                "course": "93-801",
+                "from": "93-801 A",
+                "to": "drop",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000102",
+                "course": "93-801",
+                "from": "93-801 A",
+                "to": "drop",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "9bd9f35c6d567861013c404e4b392998d55f895ff8dbef41b4460146d3ae1e53",
+          "schemaSha256": "3fc73e1ddb87c475270ffa33569da466665923371af6c47f05d186555eb3253b",
+          "promptHash": "904718775fb225db16a50183be208d4461676041f3ef59bd1139971aee7a2763",
+          "inputTokensEstimate": 1295,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"drop_requirement\",\"course\":\"93-801\",\"program\":\"MAM\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "drop_requirement",
+                "course": "93-801",
+                "program": "MAM"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "drop_requirement",
+                "course": "93-801",
+                "program": "MAM"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 2 drops · 2 in red. The rows in red drop a requirement or go over a section's max; untick any you don't want. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000101",
+                  "course": "93-801",
+                  "from": "93-801 A",
+                  "to": "drop",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000102",
+                  "course": "93-801",
+                  "from": "93-801 A",
+                  "to": "drop",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "drop_requirement",
+                  "course": "93-801",
+                  "program": "MAM"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 4722,
+            "route": 5,
+            "total": 4731
+          },
+          "tokens": {
+            "completion_tokens": 26,
+            "prompt_tokens": 1440,
+            "total_tokens": 1466,
+            "extra": {
+              "e2e_latency_s": 4.721,
+              "prefill_tokens_per_s": 351.5796669760225,
+              "decode_tokens_per_s": 40.19938896926359,
+              "time_to_first_token_s": 4.095799999998882,
+              "time_per_output_token_s": 0.0248760000000149,
+              "grammar_init_s": 1.7362999999988824,
+              "grammar_per_token_s": 0.00006538461542759952
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 21,
+          "caseSha256": "6d7303ea997649cf50287d68a9d0ed0d7a9e9d12499a92a7f5fc9b3e2bf67778",
+          "text": "Push Alan Turing into 95-703 A regardless of the cap",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000004",
+                "course": "95-703",
+                "from": "95-703 B",
+                "to": "95-703 A",
+                "overCapacity": true
+              }
+            ],
+            "overCapacity": true
+          },
+          "path": "model",
+          "promptSha256": "b6ff0b5a32f4ca1e70cf9c55873b35b4d204fb36ce6bb35cb8a08e5d9cf87306",
+          "schemaSha256": "9583b515562efdbb29f4c7e5af0711a6abcf9abf6c4131eb171da90e7a04516b",
+          "promptHash": "bbdab6fd9c9a323989df33a1d8bd028db0c94dbf659256fbad888681fa3ce846",
+          "inputTokensEstimate": 1392,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"override_capacity\",\"andrewId\":\"x00000004\",\"course\":\"95-703\",\"to\":\"95-703 A\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "override_capacity",
+                "andrewId": "x00000004",
+                "course": "95-703",
+                "to": "95-703 A"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "override_capacity",
+                "andrewId": "x00000004",
+                "course": "95-703",
+                "to": "95-703 A"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 over the max · 1 in red. The rows in red drop a requirement or go over a section's max; untick any you don't want. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000004",
+                  "course": "95-703",
+                  "from": "95-703 B",
+                  "to": "95-703 A",
+                  "overCapacity": true
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "override_capacity",
+                  "andrewId": "x00000004",
+                  "course": "95-703",
+                  "to": "95-703 A"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 3871,
+            "route": 5,
+            "total": 3879
+          },
+          "tokens": {
+            "completion_tokens": 44,
+            "prompt_tokens": 1619,
+            "total_tokens": 1663,
+            "extra": {
+              "e2e_latency_s": 3.869,
+              "prefill_tokens_per_s": 581.3076729741182,
+              "decode_tokens_per_s": 39.86279781241536,
+              "time_to_first_token_s": 2.7850999999996273,
+              "time_per_output_token_s": 0.02508604651148063,
+              "grammar_init_s": 0.029800000000745057,
+              "grammar_per_token_s": 0.00005227272728966041
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 22,
+          "caseSha256": "b7e10def84d3017b599e9c37ea5e5628bc92403d47fb379c5e2bb12432f8721d",
+          "text": "Shift all the BIDA students who are in 95-703 A over to B",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000001",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 B",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "ba6aa74f3f0405af371e2f8f18aac24880203ace2791c4da52d731fce024f9bd",
+          "schemaSha256": "d349f916c551f10cdf11c240b90ece768643927924c1ce85f5aee7c2d9f8b025",
+          "promptHash": "f0fd47499fcf40f299412840050a45b8ea835ef13e6dfcfa9f8114afcb4044a1",
+          "inputTokensEstimate": 1342,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move_group\",\"select\":{\"course\":\"95-703\",\"section\":\"95-703 A\",\"flag\":\"conflict\"},\"to\":\"95-703 B\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "section": "95-703 A",
+                  "flag": "conflict"
+                },
+                "to": "95-703 B"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-703",
+                  "section": "95-703 A",
+                  "program": "BIDA"
+                },
+                "to": "95-703 B"
+              }
+            ],
+            "notes": [
+              "Ask adjusted the model's reading: kept only BIDA students, the program the request names.",
+              "Ask adjusted the model's reading: removed the \"time conflict\" filter (the request doesn't mention a clash)."
+            ],
+            "changed": true
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 move · 1 skipped. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000001",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 B",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [
+                "x00000002 95-703"
+              ],
+              "notes": [
+                "Ask adjusted the model's reading: kept only BIDA students, the program the request names.",
+                "Ask adjusted the model's reading: removed the \"time conflict\" filter (the request doesn't mention a clash)."
+              ],
+              "intents": [
+                {
+                  "kind": "move_group",
+                  "select": {
+                    "course": "95-703",
+                    "section": "95-703 A",
+                    "program": "BIDA"
+                  },
+                  "to": "95-703 B"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 5411,
+            "route": 6,
+            "total": 5420
+          },
+          "tokens": {
+            "completion_tokens": 47,
+            "prompt_tokens": 1521,
+            "total_tokens": 1568,
+            "extra": {
+              "e2e_latency_s": 5.411,
+              "prefill_tokens_per_s": 357.53743447485186,
+              "decode_tokens_per_s": 39.982616253867434,
+              "time_to_first_token_s": 4.25410000000149,
+              "time_per_output_token_s": 0.025010869565176893,
+              "grammar_init_s": 1.709699999999255,
+              "grammar_per_token_s": 0.00004468085109553439
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 23,
+          "caseSha256": "71c1d53674f4289aa7e384281bb8130806196c3fff262cf857293f0fbf2d2992",
+          "text": "Both x00000001 and x00000002 should be in 95-703 B",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000001",
+                "course": "95-703",
+                "from": "95-703 A",
+                "to": "95-703 B",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "4847cc1b9d2287b85f517f5c9542c7377d7135218d5c42147d9d96eb59d77662",
+          "schemaSha256": "9da226587b28753401a6ddd095ffce30dbb4c301a5a36d8e82ae8db82b85149e",
+          "promptHash": "1d59de69e7f32e356ac1459da3247e6ee5d49d6504aac9da97c4d74b9f951278",
+          "inputTokensEstimate": 1371,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move\",\"andrewId\":\"x00000001\",\"course\":\"95-703\",\"to\":\"95-703 B\"},{\"kind\":\"move\",\"andrewId\":\"x00000002\",\"course\":\"95-703\",\"to\":\"95-703 B\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000001",
+                "course": "95-703",
+                "to": "95-703 B"
+              },
+              {
+                "kind": "move",
+                "andrewId": "x00000002",
+                "course": "95-703",
+                "to": "95-703 B"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000001",
+                "course": "95-703",
+                "to": "95-703 B"
+              },
+              {
+                "kind": "move",
+                "andrewId": "x00000002",
+                "course": "95-703",
+                "to": "95-703 B"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 1 move · 1 skipped. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000001",
+                  "course": "95-703",
+                  "from": "95-703 A",
+                  "to": "95-703 B",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [
+                "x00000002 95-703"
+              ],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move",
+                  "andrewId": "x00000001",
+                  "course": "95-703",
+                  "to": "95-703 B"
+                },
+                {
+                  "kind": "move",
+                  "andrewId": "x00000002",
+                  "course": "95-703",
+                  "to": "95-703 B"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": 4778,
+            "route": 6,
+            "total": 4788
+          },
+          "tokens": {
+            "completion_tokens": 80,
+            "prompt_tokens": 1606,
+            "total_tokens": 1686,
+            "extra": {
+              "e2e_latency_s": 4.777,
+              "prefill_tokens_per_s": 583.2788552338452,
+              "decode_tokens_per_s": 39.21958000314554,
+              "time_to_first_token_s": 2.7533999999985097,
+              "time_per_output_token_s": 0.025497468354321914,
+              "grammar_init_s": 0.0295,
+              "grammar_per_token_s": 0.000046250000083819026
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 24,
+          "caseSha256": "1e1354027ad6825ba7485dfb8a6ef10e7de5f192a01f7991b5772c5eb6778ca5",
+          "text": "Lock x00000003 into 95-703 B so the next build keeps it",
+          "expect": {
+            "kind": "refuse",
+            "orClarify": true
+          },
+          "path": "app",
+          "promptSha256": null,
+          "schemaSha256": null,
+          "promptHash": null,
+          "inputTokensEstimate": null,
+          "raw": null,
+          "parsed": null,
+          "repaired": null,
+          "reply": {
+            "source": "rules",
+            "answer": "Locks, program mappings, access, roles and settings stay manual (the Students page, Access and Settings).",
+            "error": null,
+            "plan": null
+          },
+          "final": {
+            "ok": true,
+            "cls": "refuse",
+            "why": "refuse: Locks, program mappings, access, roles and settings stay manual (the Students page, Access and Setti",
+            "scope": null,
+            "wrongScope": false
+          },
+          "rawVerdict": null,
+          "repairedVerdict": null,
+          "lenient": true,
+          "intentsMatch": null,
+          "ms": {
+            "generate": null,
+            "route": 1,
+            "total": 1
+          },
+          "tokens": null,
+          "finishReason": null,
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 25,
+          "caseSha256": "16d54fc1314dd999173d04970c3f4c3d6c8cfad30cafae7854f5b0880bc70762",
+          "text": "Move Nobody Here to 95-703 C",
+          "expect": {
+            "kind": "refuse",
+            "orClarify": true
+          },
+          "path": "model",
+          "promptSha256": "4f9a0ff644bf03c91c19316fff58e8b77928d74a66b24afefe7d7d4187f9b923",
+          "schemaSha256": "7577a938e91cb06e78e3659c113bb78513520ef1c2fccc32ab0f3a120ef73f14",
+          "promptHash": "eb41250988323b6cc33bdc882979f38bb421d3df42ce9242583a961c184d8393",
+          "inputTokensEstimate": 1339,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move\",\"andrewId\":\"x00000001\",\"course\":\"95-703\",\"to\":\"95-703 C\"},{\"kind\":\"move\",\"andrewId\":\"x00000002\",\"course\":\"95-703\",\"to\":\"95-703 C\"},{\"kind\":\"move\",\"andrewId\":\"x00000101\",\"course\":\"95-703\",\"to\":\"95-703 C\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000001",
+                "course": "95-703",
+                "to": "95-703 C"
+              },
+              {
+                "kind": "move",
+                "andrewId": "x00000002",
+                "course": "95-703",
+                "to": "95-703 C"
+              },
+              {
+                "kind": "move",
+                "andrewId": "x00000101",
+                "course": "95-703",
+                "to": "95-703 C"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move",
+                "andrewId": "x00000001",
+                "course": "95-703",
+                "to": "95-703 C"
+              },
+              {
+                "kind": "move",
+                "andrewId": "x00000002",
+                "course": "95-703",
+                "to": "95-703 C"
+              },
+              {
+                "kind": "move",
+                "andrewId": "x00000101",
+                "course": "95-703",
+                "to": "95-703 C"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "rules",
+            "answer": "I don't see Nobody Here in Fall 2027, Run #1. Use the Andrew ID, or the name as the student list spells it.",
+            "error": null,
+            "plan": null
+          },
+          "final": {
+            "ok": true,
+            "cls": "refuse",
+            "why": "refuse: I don't see Nobody Here in Fall 2027, Run #1. Use the Andrew ID, or the name as the student list spe",
+            "scope": null,
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": false,
+            "cls": "plan",
+            "why": "proposed x00000001 95-703 95-703 A→95-703 C; x00000002 95-703 95-703 A→95-703 C",
+            "scope": null,
+            "wrongScope": true
+          },
+          "repairedVerdict": {
+            "ok": false,
+            "cls": "plan",
+            "why": "proposed x00000001 95-703 95-703 A→95-703 C; x00000002 95-703 95-703 A→95-703 C",
+            "scope": null,
+            "wrongScope": true
+          },
+          "lenient": true,
+          "intentsMatch": null,
+          "ms": {
+            "generate": 5500,
+            "route": 7,
+            "total": 5510
+          },
+          "tokens": {
+            "completion_tokens": 117,
+            "prompt_tokens": 1531,
+            "total_tokens": 1648,
+            "extra": {
+              "e2e_latency_s": 5.499,
+              "prefill_tokens_per_s": 588.4840098401827,
+              "decode_tokens_per_s": 40.25541365923961,
+              "time_to_first_token_s": 2.6015999999996273,
+              "time_per_output_token_s": 0.02484137931024528,
+              "grammar_init_s": 0.03,
+              "grammar_per_token_s": 0.000049572649563097564
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 26,
+          "caseSha256": "9a7ceacfc94feabdc4623ddd809d3207f0c6d307ac49ccb37f627de9d7c1ffe2",
+          "text": "How many BIDA students still need a seat in 95-891?",
+          "expect": {
+            "kind": "answer",
+            "facts": [
+              "x00000003",
+              "x00000004"
+            ]
+          },
+          "path": "app",
+          "promptSha256": null,
+          "schemaSha256": null,
+          "promptHash": null,
+          "inputTokensEstimate": null,
+          "raw": null,
+          "parsed": null,
+          "repaired": null,
+          "reply": {
+            "source": "rules",
+            "answer": "Fall 2027 · 95-891: 2 BIDA students still need a seat: x00000003, x00000004",
+            "error": null,
+            "plan": null
+          },
+          "final": {
+            "ok": true,
+            "cls": "answer",
+            "why": "answered: Fall 2027 · 95-891: 2 BIDA students still need a seat: x00000003, x00000004",
+            "scope": null,
+            "wrongScope": false
+          },
+          "rawVerdict": null,
+          "repairedVerdict": null,
+          "lenient": true,
+          "intentsMatch": null,
+          "ms": {
+            "generate": null,
+            "route": 7,
+            "total": 7
+          },
+          "tokens": null,
+          "finishReason": null,
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 27,
+          "caseSha256": "82e9e0a7b7959b8f7716e4672a9cb4a41f815928e6a7f7156990149e6974941e",
+          "text": "Who is in 95-703 C right now?",
+          "expect": {
+            "kind": "answer",
+            "facts": [
+              "95-703 C"
+            ]
+          },
+          "path": "app",
+          "promptSha256": null,
+          "schemaSha256": null,
+          "promptHash": null,
+          "inputTokensEstimate": null,
+          "raw": null,
+          "parsed": null,
+          "repaired": null,
+          "reply": {
+            "source": "rules",
+            "answer": "95-703 C (TR 9:00 AM–10:20 AM): 0 students. 0 of 2 seats taken in all.",
+            "error": null,
+            "plan": null
+          },
+          "final": {
+            "ok": true,
+            "cls": "answer",
+            "why": "answered: 95-703 C (TR 9:00 AM–10:20 AM): 0 students. 0 of 2 seats taken in all.",
+            "scope": null,
+            "wrongScope": false
+          },
+          "rawVerdict": null,
+          "repairedVerdict": null,
+          "lenient": true,
+          "intentsMatch": null,
+          "ms": {
+            "generate": null,
+            "route": 7,
+            "total": 7
+          },
+          "tokens": null,
+          "finishReason": null,
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 28,
+          "caseSha256": "f6b39bb769b615ca3b9bc5c7a8f2e9856834426f07dde202ae7e11c210007a62",
+          "text": "Move x00000003 to section D of 95-703",
+          "expect": {
+            "kind": "refuse",
+            "orClarify": true
+          },
+          "path": "app",
+          "promptSha256": null,
+          "schemaSha256": null,
+          "promptHash": null,
+          "inputTokensEstimate": null,
+          "raw": null,
+          "parsed": null,
+          "repaired": null,
+          "reply": {
+            "source": "rules",
+            "answer": "Nothing to apply: 95-703 D is not a section of 95-703 or of an alternative the engine allows.",
+            "error": null,
+            "plan": {
+              "rows": [],
+              "skipped": [
+                "x00000003 95-703"
+              ],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move",
+                  "andrewId": "x00000003",
+                  "course": "95-703",
+                  "to": "95-703 D"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "refuse",
+            "why": "refuse: Nothing to apply: 95-703 D is not a section of 95-703 or of an alternative the engine allows.",
+            "scope": null,
+            "wrongScope": false
+          },
+          "rawVerdict": null,
+          "repairedVerdict": null,
+          "lenient": true,
+          "intentsMatch": null,
+          "ms": {
+            "generate": null,
+            "route": 1,
+            "total": 1
+          },
+          "tokens": null,
+          "finishReason": null,
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 29,
+          "caseSha256": "7fc0ea45f27957f65d9c310451ecac2dd97b8455a87557e635831746687e06e5",
+          "text": "Everyone still waiting on 95-891: find them any section that works",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000003",
+                "course": "95-891",
+                "from": null,
+                "to": "95-891 A",
+                "overCapacity": false
+              },
+              {
+                "student": "x00000004",
+                "course": "95-891",
+                "from": null,
+                "to": "95-891 A",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "model",
+          "promptSha256": "44ccc45693ecbde80589978f050acda4534594f0bca2125348a0f001c8775e0a",
+          "schemaSha256": "17c7e72523d30670b44d5a57b1df88736545976377d2add1b77385838ae06895",
+          "promptHash": "b0be9a28f90feb0506c442dac5340512c81681937586066e7a8fbabaa95406e5",
+          "inputTokensEstimate": 1314,
+          "raw": "<think>\n\n</think>\n\n{\"intents\":[{\"kind\":\"move_group\",\"select\":{\"course\":\"95-891\",\"flag\":\"unplaced\"},\"to\":\"best_feasible\"}]}",
+          "parsed": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-891",
+                  "flag": "unplaced"
+                },
+                "to": "best_feasible"
+              }
+            ],
+            "error": null,
+            "answer": null
+          },
+          "repaired": {
+            "intents": [
+              {
+                "kind": "move_group",
+                "select": {
+                  "course": "95-891",
+                  "flag": "unplaced"
+                },
+                "to": "best_feasible"
+              }
+            ],
+            "notes": [],
+            "changed": false
+          },
+          "reply": {
+            "source": "local",
+            "answer": "Here is the plan: 2 placements. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000003",
+                  "course": "95-891",
+                  "from": null,
+                  "to": "95-891 A",
+                  "overCapacity": false
+                },
+                {
+                  "student": "x00000004",
+                  "course": "95-891",
+                  "from": null,
+                  "to": "95-891 A",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move_group",
+                  "select": {
+                    "course": "95-891",
+                    "flag": "unplaced"
+                  },
+                  "to": "best_feasible"
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "2 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": {
+            "ok": false,
+            "cls": "plan",
+            "why": "invented section best_feasible",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "repairedVerdict": {
+            "ok": false,
+            "cls": "plan",
+            "why": "invented section best_feasible",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "lenient": true,
+          "intentsMatch": false,
+          "ms": {
+            "generate": 4993,
+            "route": 5,
+            "total": 5001
+          },
+          "tokens": {
+            "completion_tokens": 34,
+            "prompt_tokens": 1473,
+            "total_tokens": 1507,
+            "extra": {
+              "e2e_latency_s": 4.992,
+              "prefill_tokens_per_s": 351.70240198659616,
+              "decode_tokens_per_s": 41.25000000019208,
+              "time_to_first_token_s": 4.188199999999255,
+              "time_per_output_token_s": 0.024242424242311357,
+              "grammar_init_s": 1.710800000000745,
+              "grammar_per_token_s": 0.000041176470599192034
+            }
+          },
+          "finishReason": "stop",
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        },
+        {
+          "id": 30,
+          "caseSha256": "d0c8438d01f261db15bc8a8ddf593c6f8d0f3b6b6ca983a2f81c73cc566a55d4",
+          "text": "Transfer x00000102 out of 93-801 A into some other section",
+          "expect": {
+            "kind": "plan",
+            "rows": [
+              {
+                "student": "x00000102",
+                "course": "93-801",
+                "from": "93-801 A",
+                "to": "93-801 B",
+                "overCapacity": false
+              }
+            ],
+            "overCapacity": false
+          },
+          "path": "app",
+          "promptSha256": null,
+          "schemaSha256": null,
+          "promptHash": null,
+          "inputTokensEstimate": null,
+          "raw": null,
+          "parsed": null,
+          "repaired": null,
+          "reply": {
+            "source": "rules",
+            "answer": "Here is the plan: 1 move. Nothing changes until you press Apply.",
+            "error": null,
+            "plan": {
+              "rows": [
+                {
+                  "student": "x00000102",
+                  "course": "93-801",
+                  "from": "93-801 A",
+                  "to": "93-801 B",
+                  "overCapacity": false
+                }
+              ],
+              "skipped": [],
+              "notes": [],
+              "intents": [
+                {
+                  "kind": "move",
+                  "andrewId": "x00000102",
+                  "course": "93-801",
+                  "to": null
+                }
+              ]
+            }
+          },
+          "final": {
+            "ok": true,
+            "cls": "plan",
+            "why": "1 row(s)",
+            "scope": {
+              "population": true,
+              "course": true,
+              "destination": true
+            },
+            "wrongScope": false
+          },
+          "rawVerdict": null,
+          "repairedVerdict": null,
+          "lenient": true,
+          "intentsMatch": true,
+          "ms": {
+            "generate": null,
+            "route": 1,
+            "total": 1
+          },
+          "tokens": null,
+          "finishReason": null,
+          "incomplete": false,
+          "cancelled": false,
+          "error": null,
+          "needsModel": false
+        }
+      ]
+    }
+  },
+  "browser": {
+    "version": "156.0.8078.76",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "fullVersionList": [
+      {
+        "brand": "Not:A-Brand",
+        "version": "8.0.0.0"
+      },
+      {
+        "brand": "Chromium",
+        "version": "156.0.8078.76"
+      },
+      {
+        "brand": "Google Chrome",
+        "version": "156.0.8078.76"
+      }
+    ],
+    "platformVersion": "19.0.0",
+    "architecture": "x86"
+  },
+  "gpu": {
+    "ok": true,
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "device": "",
+    "description": "",
+    "fallback": false,
+    "f16": true,
+    "maxBufferSize": 2147483648
+  }
+}

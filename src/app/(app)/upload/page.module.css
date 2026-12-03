@@ -1,0 +1,204 @@
+/* /upload page-local layout. Tokens and primitives: globals.css + components.css. */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.card {
+  justify-content: flex-start;
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cardTitle {
+  padding: 0;
+  font-weight: 600;
+  text-align: left;
+}
+
+.cardTitle:hover {
+  text-decoration: underline;
+}
+
+.ok {
+  color: var(--success);
+}
+
+.warn {
+  color: var(--warning-ink);
+}
+
+.bad {
+  color: var(--red);
+}
+
+.pending {
+  color: var(--ink-3);
+}
+
+.fname {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+/* <label class="btn"> around a visually hidden file input; the label shows the focus ring */
+.fileBtn {
+  position: relative;
+}
+
+.fileBtn input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.fileBtn:focus-within {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.fieldSelect {
+  width: 184px;
+  min-height: 30px;
+  padding: 3px 8px;
+}
+
+@media (max-width: 600px) {
+  .narrowHide {
+    display: none;
+  }
+
+  .fieldSelect {
+    width: 150px;
+  }
+}
+
+/* "Confirm" matches: amber border and fill, never amber text */
+.confirm {
+  border-color: var(--warning);
+  background: var(--warning-tint);
+}
+
+.pad {
+  padding: 14px 20px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 20px 14px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.footActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.nameInput {
+  width: 200px;
+  min-height: 34px;
+}
+
+.empty {
+  padding: 28px 20px;
+  background: var(--texture-timetable);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.loc {
+  font-weight: 400;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.actions:empty {
+  display: none;
+}
+
+/* the opened issue: its CSV row, or the "Enter time" form */
+.expand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+.inlineForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.fixLine {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+}
+
+.pseudo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bundleWarn {
+  margin-top: 12px;
+}
+
+.bundleWarn summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--warning-ink);
+}
+
+.advanced {
+  margin-top: 8px;
+}
+
+.advanced > summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+}
+
+.advanced[open] > summary {
+  margin-bottom: 12px;
+}
+
+.bundleList {
+  margin: 8px 0 0;
+  padding-left: 1.2rem;
+  max-height: 220px;
+  overflow: auto;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}

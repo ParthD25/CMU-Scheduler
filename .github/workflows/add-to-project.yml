@@ -1,0 +1,30 @@
+name: Add to team project
+
+# Adds every new issue / PR to the team GitHub Project.
+# Setup (one time): create a classic personal access token with `project` and `repo`
+# scopes and save it as the repository secret ADD_TO_PROJECT_PAT.
+on:
+  issues:
+    types: [opened, reopened, transferred]
+  # pull_request, not pull_request_target (2026-11-02, SEC-006): PRs from this private repo's own branches still get the
+  # token; a fork's PR never runs with it. The token itself should be a fine-grained one limited to the project.
+  pull_request:
+    types: [opened, reopened]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  add-to-project:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/add-to-project@244f685bbc3b7adfa8466e08b698b5577571133e # v1.0.2
+        if: ${{ env.HAS_TOKEN == 'true' }}
+        with:
+          project-url: https://github.com/users/ParthD25/projects/4
+          github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
+    env:
+      HAS_TOKEN: ${{ secrets.ADD_TO_PROJECT_PAT != '' }}

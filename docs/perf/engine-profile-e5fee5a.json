@@ -1,0 +1,694 @@
+[
+ {
+  "workload": "school-200",
+  "ms": {
+   "convert": 124.1,
+   "validate+prepare": 132.8,
+   "build (schedule op)": 51.7,
+   "report": 15.1,
+   "export preflight": 17.3,
+   "export schedule.xlsx": 162.9,
+   "export assignments.xlsx": 123.4,
+   "export s3_rosters.xlsx": 75.3,
+   "export section_capacity.xlsx": 27.6,
+   "export conflict_sheets.xlsx": 35.5,
+   "export section_rosters.zip": 274.9
+  },
+  "engine_stage_ms": {
+   "inputs": 2.8,
+   "place": 26.4,
+   "second_pass": 0.0,
+   "rebalance": 3.7,
+   "verify": 2.2,
+   "reports": 14.2
+  },
+  "students": 200,
+  "sections": 45,
+  "assignments": 1065,
+  "unplaced": 0,
+  "hard_conflicts": 0,
+  "hot_spots_build": [
+   {
+    "profiled_total_ms": 163.0
+   },
+   {
+    "function": "engine.py:166(_personal_cost)",
+    "calls": 2966,
+    "tottime_ms": 31.5,
+    "cumtime_ms": 60.2,
+    "self_pct": 19.3
+   },
+   {
+    "function": "models.py:52(conflicts_with)",
+    "calls": 13593,
+    "tottime_ms": 9.7,
+    "cumtime_ms": 21.1,
+    "self_pct": 5.9
+   },
+   {
+    "function": "~:0(<built-in method builtins.sum>)",
+    "calls": 16443,
+    "tottime_ms": 9.1,
+    "cumtime_ms": 23.0,
+    "self_pct": 5.6
+   },
+   {
+    "function": "~:0(<method 'get' of 'dict' objects>)",
+    "calls": 65887,
+    "tottime_ms": 6.9,
+    "cumtime_ms": 6.9,
+    "self_pct": 4.2
+   },
+   {
+    "function": "metrics.py:170(student_report)",
+    "calls": 2,
+    "tottime_ms": 6.4,
+    "cumtime_ms": 26.9,
+    "self_pct": 3.9
+   },
+   {
+    "function": "~:0(<method 'setdefault' of 'dict' objects>)",
+    "calls": 51655,
+    "tottime_ms": 5.2,
+    "cumtime_ms": 5.2,
+    "self_pct": 3.2
+   },
+   {
+    "function": "models.py:49(minis)",
+    "calls": 54612,
+    "tottime_ms": 5.2,
+    "cumtime_ms": 5.2,
+    "self_pct": 3.2
+   },
+   {
+    "function": "models.py:24(overlaps)",
+    "calls": 14721,
+    "tottime_ms": 5.2,
+    "cumtime_ms": 5.2,
+    "self_pct": 3.2
+   },
+   {
+    "function": "~:0(<built-in method builtins.min>)",
+    "calls": 46737,
+    "tottime_ms": 4.9,
+    "cumtime_ms": 70.0,
+    "self_pct": 3.0
+   },
+   {
+    "function": "models.py:177(required_courses)",
+    "calls": 1383,
+    "tottime_ms": 4.5,
+    "cumtime_ms": 11.2,
+    "self_pct": 2.8
+   },
+   {
+    "function": "models.py:162(groups_for)",
+    "calls": 1783,
+    "tottime_ms": 4.4,
+    "cumtime_ms": 5.7,
+    "self_pct": 2.7
+   },
+   {
+    "function": "~:0(<built-in method builtins.max>)",
+    "calls": 45187,
+    "tottime_ms": 4.0,
+    "cumtime_ms": 5.7,
+    "self_pct": 2.5
+   },
+   {
+    "function": "models.py:55(<genexpr>)",
+    "calls": 28017,
+    "tottime_ms": 3.7,
+    "cumtime_ms": 8.9,
+    "self_pct": 2.3
+   },
+   {
+    "function": "engine.py:142(_soft_constraint_cost)",
+    "calls": 1183,
+    "tottime_ms": 2.8,
+    "cumtime_ms": 13.5,
+    "self_pct": 1.7
+   },
+   {
+    "function": "engine.py:115(conflicts)",
+    "calls": 2715,
+    "tottime_ms": 2.7,
+    "cumtime_ms": 16.7,
+    "self_pct": 1.6
+   }
+  ]
+ },
+ {
+  "workload": "school-666",
+  "ms": {
+   "convert": 248.5,
+   "validate+prepare": 288.4,
+   "build (schedule op)": 172.8,
+   "report": 40.7,
+   "export preflight": 81.6,
+   "export schedule.xlsx": 498.4,
+   "export assignments.xlsx": 403.9,
+   "export s3_rosters.xlsx": 183.6,
+   "export section_capacity.xlsx": 97.9,
+   "export conflict_sheets.xlsx": 98.7,
+   "export section_rosters.zip": 581.6
+  },
+  "engine_stage_ms": {
+   "inputs": 10.9,
+   "place": 83.9,
+   "second_pass": 0.0,
+   "rebalance": 23.2,
+   "verify": 7.1,
+   "reports": 36.4
+  },
+  "students": 666,
+  "sections": 45,
+  "assignments": 3542,
+  "unplaced": 0,
+  "hard_conflicts": 0,
+  "hot_spots_build": [
+   {
+    "profiled_total_ms": 518.7
+   },
+   {
+    "function": "engine.py:166(_personal_cost)",
+    "calls": 9626,
+    "tottime_ms": 97.2,
+    "cumtime_ms": 186.2,
+    "self_pct": 18.7
+   },
+   {
+    "function": "models.py:52(conflicts_with)",
+    "calls": 54241,
+    "tottime_ms": 37.5,
+    "cumtime_ms": 82.2,
+    "self_pct": 7.2
+   },
+   {
+    "function": "~:0(<built-in method builtins.sum>)",
+    "calls": 53824,
+    "tottime_ms": 28.6,
+    "cumtime_ms": 72.9,
+    "self_pct": 5.5
+   },
+   {
+    "function": "~:0(<method 'get' of 'dict' objects>)",
+    "calls": 214348,
+    "tottime_ms": 22.4,
+    "cumtime_ms": 22.4,
+    "self_pct": 4.3
+   },
+   {
+    "function": "models.py:24(overlaps)",
+    "calls": 59167,
+    "tottime_ms": 20.8,
+    "cumtime_ms": 20.8,
+    "self_pct": 4.0
+   },
+   {
+    "function": "metrics.py:170(student_report)",
+    "calls": 2,
+    "tottime_ms": 20.0,
+    "cumtime_ms": 77.9,
+    "self_pct": 3.9
+   },
+   {
+    "function": "models.py:49(minis)",
+    "calls": 197726,
+    "tottime_ms": 18.2,
+    "cumtime_ms": 18.2,
+    "self_pct": 3.5
+   },
+   {
+    "function": "~:0(<method 'setdefault' of 'dict' objects>)",
+    "calls": 169009,
+    "tottime_ms": 16.4,
+    "cumtime_ms": 16.4,
+    "self_pct": 3.2
+   },
+   {
+    "function": "~:0(<built-in method builtins.min>)",
+    "calls": 151966,
+    "tottime_ms": 15.2,
+    "cumtime_ms": 216.6,
+    "self_pct": 2.9
+   },
+   {
+    "function": "models.py:55(<genexpr>)",
+    "calls": 112409,
+    "tottime_ms": 14.2,
+    "cumtime_ms": 35.0,
+    "self_pct": 2.7
+   },
+   {
+    "function": "models.py:162(groups_for)",
+    "calls": 5812,
+    "tottime_ms": 14.2,
+    "cumtime_ms": 18.4,
+    "self_pct": 2.7
+   },
+   {
+    "function": "models.py:177(required_courses)",
+    "calls": 4480,
+    "tottime_ms": 13.8,
+    "cumtime_ms": 35.2,
+    "self_pct": 2.7
+   },
+   {
+    "function": "~:0(<built-in method builtins.max>)",
+    "calls": 147384,
+    "tottime_ms": 12.6,
+    "cumtime_ms": 18.1,
+    "self_pct": 2.4
+   },
+   {
+    "function": "engine.py:115(conflicts)",
+    "calls": 10722,
+    "tottime_ms": 10.9,
+    "cumtime_ms": 71.1,
+    "self_pct": 2.1
+   },
+   {
+    "function": "~:0(<built-in method builtins.sorted>)",
+    "calls": 11108,
+    "tottime_ms": 9.1,
+    "cumtime_ms": 23.5,
+    "self_pct": 1.8
+   }
+  ]
+ },
+ {
+  "workload": "synth-607",
+  "ms": {
+   "validate+prepare": 8.2,
+   "build (schedule op)": 606.9,
+   "report": 29.8,
+   "export preflight": 57.6,
+   "export schedule.xlsx": 396.3,
+   "export assignments.xlsx": 363.6,
+   "export s3_rosters.xlsx": 157.4,
+   "export section_capacity.xlsx": 69.4,
+   "export conflict_sheets.xlsx": 90.3,
+   "export section_rosters.zip": 529.1
+  },
+  "engine_stage_ms": {
+   "inputs": 2.5,
+   "place": 269.7,
+   "second_pass": 0.3,
+   "rebalance": 294.3,
+   "verify": 3.8,
+   "reports": 28.2
+  },
+  "students": 607,
+  "sections": 55,
+  "assignments": 2739,
+  "unplaced": 4,
+  "hard_conflicts": 0,
+  "hot_spots_build": [
+   {
+    "profiled_total_ms": 2318.7
+   },
+   {
+    "function": "engine.py:166(_personal_cost)",
+    "calls": 54124,
+    "tottime_ms": 578.3,
+    "cumtime_ms": 1116.9,
+    "self_pct": 24.9
+   },
+   {
+    "function": "engine.py:532(quality)",
+    "calls": 22114,
+    "tottime_ms": 197.7,
+    "cumtime_ms": 897.0,
+    "self_pct": 8.5
+   },
+   {
+    "function": "~:0(<built-in method builtins.sum>)",
+    "calls": 271064,
+    "tottime_ms": 166.2,
+    "cumtime_ms": 370.7,
+    "self_pct": 7.2
+   },
+   {
+    "function": "models.py:52(conflicts_with)",
+    "calls": 177806,
+    "tottime_ms": 127.0,
+    "cumtime_ms": 267.0,
+    "self_pct": 5.5
+   },
+   {
+    "function": "~:0(<method 'get' of 'dict' objects>)",
+    "calls": 1080213,
+    "tottime_ms": 116.1,
+    "cumtime_ms": 116.1,
+    "self_pct": 5.0
+   },
+   {
+    "function": "models.py:49(minis)",
+    "calls": 990944,
+    "tottime_ms": 106.6,
+    "cumtime_ms": 106.6,
+    "self_pct": 4.6
+   },
+   {
+    "function": "~:0(<built-in method builtins.min>)",
+    "calls": 913222,
+    "tottime_ms": 106.1,
+    "cumtime_ms": 910.3,
+    "self_pct": 4.6
+   },
+   {
+    "function": "~:0(<built-in method builtins.max>)",
+    "calls": 895282,
+    "tottime_ms": 80.4,
+    "cumtime_ms": 80.4,
+    "self_pct": 3.5
+   },
+   {
+    "function": "~:0(<method 'setdefault' of 'dict' objects>)",
+    "calls": 620305,
+    "tottime_ms": 69.7,
+    "cumtime_ms": 69.7,
+    "self_pct": 3.0
+   },
+   {
+    "function": "models.py:24(overlaps)",
+    "calls": 148944,
+    "tottime_ms": 61.4,
+    "cumtime_ms": 61.4,
+    "self_pct": 2.6
+   },
+   {
+    "function": "engine.py:115(conflicts)",
+    "calls": 54107,
+    "tottime_ms": 55.8,
+    "cumtime_ms": 322.0,
+    "self_pct": 2.4
+   },
+   {
+    "function": "~:0(<built-in method builtins.sorted>)",
+    "calls": 18022,
+    "tottime_ms": 55.7,
+    "cumtime_ms": 97.8,
+    "self_pct": 2.4
+   },
+   {
+    "function": "engine.py:521(_shorten_days)",
+    "calls": 1,
+    "tottime_ms": 46.8,
+    "cumtime_ms": 1141.9,
+    "self_pct": 2.0
+   },
+   {
+    "function": "models.py:55(<genexpr>)",
+    "calls": 297282,
+    "tottime_ms": 44.1,
+    "cumtime_ms": 105.5,
+    "self_pct": 1.9
+   },
+   {
+    "function": "engine.py:186(<genexpr>)",
+    "calls": 483204,
+    "tottime_ms": 41.0,
+    "cumtime_ms": 41.0,
+    "self_pct": 1.8
+   }
+  ]
+ },
+ {
+  "workload": "synth-666",
+  "ms": {
+   "validate+prepare": 10.3,
+   "build (schedule op)": 761.5,
+   "report": 34.4,
+   "export preflight": 69.4,
+   "export schedule.xlsx": 435.9,
+   "export assignments.xlsx": 342.1,
+   "export s3_rosters.xlsx": 197.9,
+   "export section_capacity.xlsx": 85.9,
+   "export conflict_sheets.xlsx": 105.7,
+   "export section_rosters.zip": 484.6
+  },
+  "engine_stage_ms": {
+   "inputs": 3.3,
+   "place": 311.6,
+   "second_pass": 0.3,
+   "rebalance": 403.9,
+   "verify": 4.4,
+   "reports": 33.4
+  },
+  "students": 665,
+  "sections": 55,
+  "assignments": 3001,
+  "unplaced": 4,
+  "hard_conflicts": 0,
+  "hot_spots_build": [
+   {
+    "profiled_total_ms": 2465.3
+   },
+   {
+    "function": "engine.py:166(_personal_cost)",
+    "calls": 64086,
+    "tottime_ms": 612.7,
+    "cumtime_ms": 1189.4,
+    "self_pct": 24.9
+   },
+   {
+    "function": "engine.py:532(quality)",
+    "calls": 29016,
+    "tottime_ms": 229.5,
+    "cumtime_ms": 1040.8,
+    "self_pct": 9.3
+   },
+   {
+    "function": "~:0(<built-in method builtins.sum>)",
+    "calls": 325674,
+    "tottime_ms": 183.0,
+    "cumtime_ms": 396.3,
+    "self_pct": 7.4
+   },
+   {
+    "function": "models.py:52(conflicts_with)",
+    "calls": 217776,
+    "tottime_ms": 138.4,
+    "cumtime_ms": 286.8,
+    "self_pct": 5.6
+   },
+   {
+    "function": "~:0(<method 'get' of 'dict' objects>)",
+    "calls": 1333592,
+    "tottime_ms": 124.2,
+    "cumtime_ms": 124.2,
+    "self_pct": 5.0
+   },
+   {
+    "function": "~:0(<built-in method builtins.min>)",
+    "calls": 1121085,
+    "tottime_ms": 114.5,
+    "cumtime_ms": 899.3,
+    "self_pct": 4.6
+   },
+   {
+    "function": "models.py:49(minis)",
+    "calls": 1223772,
+    "tottime_ms": 112.5,
+    "cumtime_ms": 112.5,
+    "self_pct": 4.6
+   },
+   {
+    "function": "~:0(<built-in method builtins.max>)",
+    "calls": 1101411,
+    "tottime_ms": 88.8,
+    "cumtime_ms": 88.9,
+    "self_pct": 3.6
+   },
+   {
+    "function": "~:0(<method 'setdefault' of 'dict' objects>)",
+    "calls": 739518,
+    "tottime_ms": 72.7,
+    "cumtime_ms": 72.7,
+    "self_pct": 2.9
+   },
+   {
+    "function": "models.py:24(overlaps)",
+    "calls": 182426,
+    "tottime_ms": 63.5,
+    "cumtime_ms": 63.5,
+    "self_pct": 2.6
+   },
+   {
+    "function": "engine.py:115(conflicts)",
+    "calls": 65123,
+    "tottime_ms": 60.2,
+    "cumtime_ms": 347.4,
+    "self_pct": 2.4
+   },
+   {
+    "function": "~:0(<built-in method builtins.sorted>)",
+    "calls": 19753,
+    "tottime_ms": 56.3,
+    "cumtime_ms": 97.7,
+    "self_pct": 2.3
+   },
+   {
+    "function": "engine.py:521(_shorten_days)",
+    "calls": 1,
+    "tottime_ms": 52.7,
+    "cumtime_ms": 1325.4,
+    "self_pct": 2.1
+   },
+   {
+    "function": "models.py:55(<genexpr>)",
+    "calls": 363104,
+    "tottime_ms": 47.1,
+    "cumtime_ms": 110.6,
+    "self_pct": 1.9
+   },
+   {
+    "function": "engine.py:186(<genexpr>)",
+    "calls": 572829,
+    "tottime_ms": 44.9,
+    "cumtime_ms": 44.9,
+    "self_pct": 1.8
+   }
+  ]
+ },
+ {
+  "workload": "synth-1332",
+  "ms": {
+   "validate+prepare": 12.3,
+   "build (schedule op)": 2422.2,
+   "report": 68.9,
+   "export preflight": 341.4,
+   "export schedule.xlsx": 961.8,
+   "export assignments.xlsx": 794.5,
+   "export s3_rosters.xlsx": 400.1,
+   "export section_capacity.xlsx": 231.3,
+   "export conflict_sheets.xlsx": 253.4,
+   "export section_rosters.zip": 928.2
+  },
+  "engine_stage_ms": {
+   "inputs": 5.9,
+   "place": 604.0,
+   "second_pass": 0.4,
+   "rebalance": 1571.7,
+   "verify": 9.2,
+   "reports": 57.6
+  },
+  "students": 1333,
+  "sections": 55,
+  "assignments": 6007,
+  "unplaced": 4,
+  "hard_conflicts": 0,
+  "hot_spots_build": [
+   {
+    "profiled_total_ms": 7687.1
+   },
+   {
+    "function": "engine.py:166(_personal_cost)",
+    "calls": 189503,
+    "tottime_ms": 1895.6,
+    "cumtime_ms": 3674.3,
+    "self_pct": 24.7
+   },
+   {
+    "function": "engine.py:532(quality)",
+    "calls": 119265,
+    "tottime_ms": 939.1,
+    "cumtime_ms": 4269.7,
+    "self_pct": 12.2
+   },
+   {
+    "function": "~:0(<built-in method builtins.sum>)",
+    "calls": 1018862,
+    "tottime_ms": 586.2,
+    "cumtime_ms": 1188.6,
+    "self_pct": 7.6
+   },
+   {
+    "function": "~:0(<method 'get' of 'dict' objects>)",
+    "calls": 4570047,
+    "tottime_ms": 437.6,
+    "cumtime_ms": 437.6,
+    "self_pct": 5.7
+   },
+   {
+    "function": "models.py:52(conflicts_with)",
+    "calls": 644960,
+    "tottime_ms": 426.0,
+    "cumtime_ms": 889.2,
+    "self_pct": 5.5
+   },
+   {
+    "function": "models.py:49(minis)",
+    "calls": 4018292,
+    "tottime_ms": 365.2,
+    "cumtime_ms": 365.2,
+    "self_pct": 4.8
+   },
+   {
+    "function": "~:0(<built-in method builtins.min>)",
+    "calls": 3880250,
+    "tottime_ms": 358.5,
+    "cumtime_ms": 1885.1,
+    "self_pct": 4.7
+   },
+   {
+    "function": "~:0(<built-in method builtins.max>)",
+    "calls": 3840654,
+    "tottime_ms": 306.5,
+    "cumtime_ms": 306.6,
+    "self_pct": 4.0
+   },
+   {
+    "function": "~:0(<method 'setdefault' of 'dict' objects>)",
+    "calls": 2298145,
+    "tottime_ms": 226.9,
+    "cumtime_ms": 226.9,
+    "self_pct": 3.0
+   },
+   {
+    "function": "engine.py:521(_shorten_days)",
+    "calls": 1,
+    "tottime_ms": 209.9,
+    "cumtime_ms": 5431.1,
+    "self_pct": 2.7
+   },
+   {
+    "function": "models.py:24(overlaps)",
+    "calls": 555390,
+    "tottime_ms": 200.4,
+    "cumtime_ms": 200.4,
+    "self_pct": 2.6
+   },
+   {
+    "function": "engine.py:115(conflicts)",
+    "calls": 186339,
+    "tottime_ms": 180.7,
+    "cumtime_ms": 1081.0,
+    "self_pct": 2.4
+   },
+   {
+    "function": "models.py:55(<genexpr>)",
+    "calls": 1110132,
+    "tottime_ms": 148.1,
+    "cumtime_ms": 348.5,
+    "self_pct": 1.9
+   },
+   {
+    "function": "~:0(<built-in method builtins.sorted>)",
+    "calls": 39297,
+    "tottime_ms": 144.1,
+    "cumtime_ms": 225.6,
+    "self_pct": 1.9
+   },
+   {
+    "function": "engine.py:186(<genexpr>)",
+    "calls": 1761903,
+    "tottime_ms": 135.4,
+    "cumtime_ms": 135.4,
+    "self_pct": 1.8
+   }
+  ]
+ }
+]

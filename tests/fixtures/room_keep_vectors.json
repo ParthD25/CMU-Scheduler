@@ -1,0 +1,70 @@
+{
+  "about": "Which locked rows a room past its seats keeps (the owner, 2026-11-20). Read by tests/test_room_keep.py (scheduler/room_keep.py protected_pairs) and src/lib/room-keep.test.mjs (src/lib/room-keep.ts protectedRowIds). Each row is [andrewId, course, sectionKey, locked]; roomConfirmed maps 'andrewId|course' to the section key a save confirmed; protected lists 'andrewId|course|sectionKey'.",
+  "cases": [
+    {
+      "name": "locked at the Master seed's section",
+      "rows": [["s1", "95-703", "95-703 A", true]],
+      "masterSeed": [["s1", "95-703", "95-703 A"]],
+      "roomConfirmed": {},
+      "protected": ["s1|95-703|95-703 A"]
+    },
+    {
+      "name": "locked at the section a room confirm named",
+      "rows": [["s2", "95-703", "95-703 A", true]],
+      "masterSeed": [],
+      "roomConfirmed": {"s2|95-703": "95-703 A"},
+      "protected": ["s2|95-703|95-703 A"]
+    },
+    {
+      "name": "locked at another section than the seed names",
+      "rows": [["s3", "95-703", "95-703 B", true]],
+      "masterSeed": [["s3", "95-703", "95-703 A"]],
+      "roomConfirmed": {},
+      "protected": []
+    },
+    {
+      "name": "unlocked at the seed's section",
+      "rows": [["s4", "95-703", "95-703 A", false]],
+      "masterSeed": [["s4", "95-703", "95-703 A"]],
+      "roomConfirmed": {"s4|95-703": "95-703 A"},
+      "protected": []
+    },
+    {
+      "name": "a marker for another section",
+      "rows": [["s5", "95-703", "95-703 C", true]],
+      "masterSeed": [],
+      "roomConfirmed": {"s5|95-703": "95-703 A"},
+      "protected": []
+    },
+    {
+      "name": "a seed row and a marker for a pair the rows do not hold",
+      "rows": [["s6", "95-703", "95-703 A", true]],
+      "masterSeed": [["s7", "95-703", "95-703 A"]],
+      "roomConfirmed": {"s8|95-703": "95-703 A"},
+      "protected": []
+    },
+    {
+      "name": "a hand lock with neither",
+      "rows": [["s9", "95-703", "95-703 A", true]],
+      "masterSeed": [],
+      "roomConfirmed": {},
+      "protected": []
+    },
+    {
+      "name": "duplicates and a mix",
+      "rows": [["a1", "90-710", "90-710 A", true], ["a1", "95-703", "95-703 B", true], ["a2", "90-710", "90-710 A", true],
+               ["a3", "90-710", "90-710 B", true], ["a4", "90-710", "90-710 A", false]],
+      "masterSeed": [["a1", "90-710", "90-710 A"], ["a1", "90-710", "90-710 A"], ["a2", "90-710", "90-710 B"],
+                     ["a4", "90-710", "90-710 A"]],
+      "roomConfirmed": {"a1|95-703": "95-703 B", "a2|90-710": "90-710 A", "a3|90-710": "90-710 A"},
+      "protected": ["a1|90-710|90-710 A", "a1|95-703|95-703 B", "a2|90-710|90-710 A"]
+    },
+    {
+      "name": "nothing sent",
+      "rows": [["b1", "90-710", "90-710 A", true]],
+      "masterSeed": null,
+      "roomConfirmed": null,
+      "protected": []
+    }
+  ]
+}

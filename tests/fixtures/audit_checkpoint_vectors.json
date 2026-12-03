@@ -1,0 +1,66 @@
+[
+  {
+    "name": "first_check",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "checkpoint": {
+      "seq": 42,
+      "hash": "a83c330b90048104c0b66378228322d9c376e4ba509ac2430690d7901927e19d",
+      "at": "2026-10-22T15:04:05.678Z",
+      "by": "owner@example.edu",
+      "lastFullAt": "2026-10-22T15:04:05.678Z",
+      "full": null
+    },
+    "body": "{\"at\":\"2026-10-22T15:04:05.678Z\",\"by\":\"owner@example.edu\",\"full\":null,\"hash\":\"a83c330b90048104c0b66378228322d9c376e4ba509ac2430690d7901927e19d\",\"lastFullAt\":\"2026-10-22T15:04:05.678Z\",\"seq\":42}",
+    "sig": "6791e5d9768be02752bdc4162f48b7db6a47942b302a5ab52f81004b738446dc"
+  },
+  {
+    "name": "re_check_in_progress",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "checkpoint": {
+      "seq": 70000,
+      "hash": "5a0f6d8974aaab341c165d6a11904e7e90e68b22fcf06d6faa08ab5617581418",
+      "at": "2026-10-15T12:00:00.000Z",
+      "by": "owner@example.edu",
+      "lastFullAt": "2026-10-15T12:00:00.000Z",
+      "full": {
+        "seq": 2000,
+        "hash": "6b7388722b543bbbe168429b7e8a2f3d123bf4ab6919b9f5a8c7ed7dc97d2a5d",
+        "startedAt": "2026-10-22T15:04:05.678Z"
+      }
+    },
+    "body": "{\"at\":\"2026-10-15T12:00:00.000Z\",\"by\":\"owner@example.edu\",\"full\":{\"hash\":\"6b7388722b543bbbe168429b7e8a2f3d123bf4ab6919b9f5a8c7ed7dc97d2a5d\",\"seq\":2000,\"startedAt\":\"2026-10-22T15:04:05.678Z\"},\"hash\":\"5a0f6d8974aaab341c165d6a11904e7e90e68b22fcf06d6faa08ab5617581418\",\"lastFullAt\":\"2026-10-15T12:00:00.000Z\",\"seq\":70000}",
+    "sig": "7cf5ea65b330282d7d2a004bf5c64511467ebbc6039d465f5cc3164a18a37609"
+  },
+  {
+    "name": "never_fully_walked",
+    "key_hex": "2222222222222222222222222222222222222222222222222222222222222222",
+    "checkpoint": {
+      "seq": 2000,
+      "hash": "6b7388722b543bbbe168429b7e8a2f3d123bf4ab6919b9f5a8c7ed7dc97d2a5d",
+      "at": "2026-10-22T15:04:05.678Z",
+      "by": "owner@example.edu",
+      "lastFullAt": null,
+      "full": {
+        "seq": 2000,
+        "hash": "6b7388722b543bbbe168429b7e8a2f3d123bf4ab6919b9f5a8c7ed7dc97d2a5d",
+        "startedAt": "2026-10-22T15:04:05.678Z"
+      }
+    },
+    "body": "{\"at\":\"2026-10-22T15:04:05.678Z\",\"by\":\"owner@example.edu\",\"full\":{\"hash\":\"6b7388722b543bbbe168429b7e8a2f3d123bf4ab6919b9f5a8c7ed7dc97d2a5d\",\"seq\":2000,\"startedAt\":\"2026-10-22T15:04:05.678Z\"},\"hash\":\"6b7388722b543bbbe168429b7e8a2f3d123bf4ab6919b9f5a8c7ed7dc97d2a5d\",\"lastFullAt\":null,\"seq\":2000}",
+    "sig": "3793741507dc4ff82d022399001c7e94ae5c0aa20540ef6ebb1c2f7751088c32"
+  },
+  {
+    "name": "empty_log",
+    "key_hex": "1111111111111111111111111111111111111111111111111111111111111111",
+    "checkpoint": {
+      "seq": 0,
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "at": "2026-10-22T15:04:05.678Z",
+      "by": "owner@example.edu",
+      "lastFullAt": "2026-10-22T15:04:05.678Z",
+      "full": null
+    },
+    "body": "{\"at\":\"2026-10-22T15:04:05.678Z\",\"by\":\"owner@example.edu\",\"full\":null,\"hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"lastFullAt\":\"2026-10-22T15:04:05.678Z\",\"seq\":0}",
+    "sig": "2f2323c868b204206e0adcc34d22c77072fdadbfc4326f9ec620bfea1d820455"
+  }
+]
